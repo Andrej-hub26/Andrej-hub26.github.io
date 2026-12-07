@@ -4,7 +4,7 @@ const SPR={};
 function sprite(name,size,stops){if(SPR[name])return SPR[name];const cv=D.createElement('canvas');cv.width=cv.height=size;const c=cv.getContext('2d');const h=size/2;c.fillStyle=rg(c,h,h,0,h,stops);c.fillRect(0,0,size,size);SPR[name]=cv;return cv}
 function spr(c,name,x,y,r){const s=SPRDEF[name]();c.drawImage(s,x-r,y-r,r*2,r*2)}
 const SPRDEF={
-  flame:()=>sprite('flame',64,[0,'rgba(255,252,215,1)',.22,'rgba(255,222,100,.95)',.5,'rgba(255,128,24,.55)',1,'rgba(210,40,0,0)']),
+  flame:()=>sprite('flame',64,[0,'rgba(255,236,160,.95)',.22,'rgba(255,190,60,.85)',.5,'rgba(250,105,18,.5)',1,'rgba(200,35,0,0)']),
   flame2:()=>sprite('flame2',64,[0,'rgba(255,150,40,.9)',.45,'rgba(225,60,12,.5)',1,'rgba(130,10,0,0)']),
   glow:()=>sprite('glow',128,[0,'rgba(255,160,50,.55)',.35,'rgba(255,100,25,.25)',1,'rgba(255,60,0,0)']),
   blue:()=>sprite('blue',64,[0,'rgba(200,230,255,1)',.2,'rgba(80,150,255,.7)',1,'rgba(30,80,255,0)']),
@@ -99,6 +99,7 @@ function truck(c,x,y,s,kind,o){o=o||{};const t=o.t||0;c.save();c.translate(x,y);
   if(kind==='tech'){c.fillStyle='#e58a1e';c.save();c.translate(-120,top-6);rr(c,0,-12,190,14,4);c.fill();c.fillStyle='#c46c10';rr(c,20,-26,150,12,4);c.fill();c.fillStyle='#3a3d42';c.fillRect(-14,-20,24,22);c.fillStyle='#f2c215';c.fillRect(160,-30,12,32);c.restore();
     c.fillStyle='#4a4e55';c.fillRect(196,-64,10,12)}
   if(kind==='reb'){c.fillStyle='#3a3d42';rr(c,-80,top-22,76,22,6);c.fill();c.fillStyle='#55595f';c.fillRect(-60,top-30,36,10);
+    if(!o.noLad){c.save();c.translate(-40,top-30);c.fillStyle='#e2b524';c.fillRect(-140,-8,370,4);c.fillRect(-140,3,370,4);c.fillStyle='#c9cdd2';for(let xx=-136;xx<226;xx+=13)c.fillRect(xx,-4,2.4,7);c.fillStyle='#41454b';circ(c,0,0,10);c.fill();c.restore()}
     const out=o.out||0;if(out>0){[-176,70].forEach(ox=>{c.fillStyle='#d8dce0';c.fillRect(ox,-50,14,50*out-4);c.fillStyle='#2b2d31';c.fillRect(ox-8,-50+50*out-6,30,6)})}}
   // svetlá
   const ph=o.lights?(Math.floor(t*6)%2):-1;

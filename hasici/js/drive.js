@@ -1,6 +1,6 @@
 'use strict';
 /* ===== Jazda k zásahu ===== */
-const LANE=[560,640],YOFF=[-34,34],CARCOL=['#3f7fd0','#e2e2e2','#2f8f4e','#f2c215','#7a3fb0','#1f2a3a','#d0782a','#9aa3ad'];
+const LANE=[560,640],YOFF=[-46,46],CARCOL=['#3f7fd0','#e2e2e2','#2f8f4e','#f2c215','#7a3fb0','#1f2a3a','#d0782a','#9aa3ad'];
 SCN.drive={
   enter(){const d=M.drive,A=isA();this.len=d.len;this.x=0;this.v=0;this.lane=1;this.ly=LANE[1];this.siren=0;this.tm=0;this.end=0;this.hint={};this.cool=0;this.shk=0;
     this.cars=[];const n=d.cars;for(let i=0;i<n;i++){const ln=Math.random()<.5?0:1;this.cars.push({x:650+i*(this.len-1300)/n+rnd(-80,80),lane:ln,off:0,v:rnd(130,200),v0:0,col:pick(CARCOL),yld:A||Math.random()<(d.yld==null?1:d.yld),ys:0,hn:0})}
@@ -37,8 +37,8 @@ SCN.drive={
       this.obs.forEach(o=>{if(o.lane===c.lane&&o.x-c.x<260&&o.x-c.x>0&&!c.ys)tv=0});
       c.v+=clamp(tv-c.v,-300*dt,200*dt);c.x+=Math.max(0,c.v)*dt;
       const cy=LANE[c.lane]+c.off;
-      if(Math.abs(ahead)<150&&Math.abs(cy-this.ly)<38&&ahead>0&&this.cool<=0){this.hit(c.x-152);if(!A){if(!this.siren)this.say1('s','Zapni sirénu, autá ti potom uhnú!');else if(!c.yld)this.say1('y','Tento vodič sirénu nepočuje. Prejdi do druhého pruhu!');}c.hn=0}
-      if(!A&&!c.yld&&ahead>150&&ahead<420&&Math.abs(cy-this.ly)<38&&!c.hinted){c.hinted=1;sayQ('Pozor, auto pred tebou! Prejdi do druhého pruhu.',.6)}}
+      if(ahead<150&&Math.abs(cy-this.ly)<30&&ahead>0&&this.cool<=0){this.hit(c.x-152);if(!A){if(!this.siren)this.say1('s','Zapni sirénu, autá ti potom uhnú!');else if(!c.yld)this.say1('y','Tento vodič sirénu nepočuje. Prejdi do druhého pruhu!');}c.hn=0}
+      if(!A&&!c.yld&&ahead>150&&ahead<420&&Math.abs(cy-this.ly)<30&&!c.hinted){c.hinted=1;sayQ('Pozor, auto pred tebou! Prejdi do druhého pruhu.',.6)}}
     for(const o of this.obs){if(Math.abs(LANE[o.lane]-this.ly)<38&&this.x+97>o.x-10&&this.x-97<o.x+o.w&&this.cool<=0){this.hit(o.x-110);this.say1('c'+o.x,'Rozkopaná cesta! Prejdi do druhého pruhu.')}
       if(!A&&!o.h&&o.x-this.x<700&&o.x-this.x>200&&Math.abs(LANE[o.lane]-this.ly)<38){o.h=1;sayQ('Pozor, zátarasa! Zmeň pruh.',.6)}}
     // koniec

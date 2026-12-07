@@ -13,7 +13,7 @@ function mkWin(x,y,w,h,f){return{x,y,w,h,f}}
 SCN.site={
   enter(){const m=M,A=isA();this.A=A;this.tm=0;this.won=0;this.wt=0;this.night=m.night;this.se=m.se;this.kind=m.t;
     this.wind=m.wind?(Math.random()<.5?-1:1)*rnd(.75,1):0;this.F=[];this.FP=[];this.SP=[];this.WP=[];this.PP=[];this.foam=[];this.said={};
-    this.ts=.82;this.TX=240;this.tank=m.tank?.35:1;this.hyd=m.tank?{x:44,con:0}:null;this.ppl=[];this.cat=null;this.wires=[];this.cut=null;
+    this.ts=.82;this.TX=240;this.tank=m.tank?.35:1;this.hyd=m.tank?{x:44,con:0}:null;this.ppl=[];this.cat=null;this.wires=[];this.cut=null;this.tree=null;this.poles=null;this.bld=null;this.lad=null;this.door=null;this.pers=null;this.girl=null;this.unl=0;this.fin=0;this.emit=0;this.wr=0;
     this.ffp={x:440,aim:-.5};this.aimP={x:VW*.7,y:400};this.ptr=null;this.autoF=null;this.auto=null;this.flareT=0;this.zapT=0;
     const r=srand(MI*31+7+(A?99:0));
     if(m.t==='fire'||m.t==='people'){this.bld=m.bld==='shed'?this.mkShed():m.bld==='block'?this.mkBlock(m.floors):this.mkHouse()}
@@ -21,9 +21,9 @@ SCN.site={
     if(m.t==='people'){const wins=this.bld.wins.filter(w=>w.f>=1).sort(()=>Math.random()-.5);for(let i=0;i<m.people;i++){const w=wins[i];this.ppl.push({w,st:'win',x:w.x,y:w.y+w.h/2,shirt:pick(['#e0463a','#4f8fd6','#f2c215','#3ea43a','#b05fd0','#f08a3a']),hair:pick(['#5a3a22','#2a1e16','#d9b26a','#9a9a9a']),kid:Math.random()<.35,long:Math.random()<.5,t:0})}
       for(let i=0;i<(m.fires||0);i++){const w=wins[m.people+i];if(w)this.addFire({x:w.x,y:w.y,r:44,win:w},.8)}
       this.TX=Math.min(300,VW*.24)}
-    if(m.t==='cat'){const tx=VW*.7;this.tree={x:tx};const spots=[[tx-120,BY-245],[tx+80,BY-372],[tx-40,BY-455]];this.cspots=m.spots.map(i=>spots[i]);
-      this.cat={x:this.cspots[0][0],y:this.cspots[0][1],st:'tree',si:0,jumped:!m.jump,t:0};this.girl={x:52};
-      if(m.wires){const p1=VW*.43,y1=BY-205;this.poles=[p1,VW+20];this.wires=[[[p1,y1],[p1+(VW-p1)*.33,y1+16]],[[p1+(VW-p1)*.33,y1+16],[p1+(VW-p1)*.66,y1+16]],[[p1+(VW-p1)*.66,y1+16],[VW+20,y1]]];this.TX=VW*.43}
+    if(m.t==='cat'){this.bld=this.mkHouse();const tx=VW*.7;this.tree={x:tx};const spots=[[tx-120,BY-245],[tx+80,BY-372],[tx-40,BY-455]];this.cspots=m.spots.map(i=>spots[i]);
+      this.cat={x:this.cspots[0][0],y:this.cspots[0][1],st:'tree',si:0,jumped:!m.jump,t:0};this.girl={x:VW*.9};
+      if(m.wires){const p1=VW*.43,y1=BY-180;this.poles=[p1,VW+20];this.wires=[[[p1,y1],[p1+(VW-p1)*.33,y1+16]],[[p1+(VW-p1)*.33,y1+16],[p1+(VW-p1)*.66,y1+16]],[[p1+(VW-p1)*.66,y1+16],[VW+20,y1]]];this.TX=VW*.43}
       else this.TX=Math.min(320,VW*.3)}
     if(m.t==='car'){this.CX=VW*.6;this.cs=1.1;const C=this.CX,s=this.cs;
       this.addFire({x:C+80*s,y:GY-52*s,r:46,fuel:1},.9);this.addFire({x:C-30*s,y:GY-8,r:52,fuel:1},.85);this.addFire({x:C+150*s,y:GY-6,r:40,fuel:1},.8);
@@ -98,14 +98,14 @@ SCN.site={
   bc(){const l=this.lad,t=this.tip(l.a,l.L);return[t[0],t[1]+24]},
   nozzle(){const f=this.ffp,s=.95,a=f.aim;return[f.x+(2+Math.cos(a)*54)*s,GY+(-98+Math.sin(a)*54)*s]},
   hasWater(){return!this.hyd||this.hyd.con>=1||this.tank>0},
-  sprayOn(){if(this.won||this.tool==='ladder'||this.tool==='shears')return false;if(this.A)return!!this.autoF;return!!(this.ptr&&this.ptr.sp)},
+  sprayOn(){if(this.won||this.tool==='shears')return false;if(this.A)return!!this.autoF;if(this.tool==='ladder')return false;return!!(this.ptr&&this.ptr.sp)},
   nearFire(p,R){let b=null,bd=R;this.F.forEach(f=>{if(f.out)return;const d=dist(p.x,p.y,f.x,f.y);if(d<bd){bd=d;b=f}});return b},
   /* ---------- vstup ---------- */
   down(p,id){if(this.won)return;
     if(this.hyd&&this.hyd.con===0&&dist(p.x,p.y,this.hyd.x,GY-40)<70){this.hyd.con=.01;SFX.clank();say('Hadica pripojená! Voda tečie.');return}
     if(this.cut&&this.cut.on){for(let i=0;i<2;i++)if(this.cut.p[i]<1&&dist(p.x,p.y,this.cut.pts[i][0],this.cut.pts[i][1])<55){this.cut.act=i;this.ptr={id};return}return}
     if(this.A){if(this.tool==='ladder'||this.kind==='people'){const tg=this.kind==='cat'?(this.cat.st==='tree'&&dist(p.x,p.y,this.cat.x,this.cat.y-20)<160?this.cat:null):this.ppl.find(q=>q.st==='win'&&dist(p.x,p.y,q.w.x,q.w.y)<90);
-        if(tg){this.tool='ladder';this.auto=tg;SFX.pop();return}}
+        const f0=this.nearFire(p,260);if(tg&&!(f0&&dist(p.x,p.y,f0.x,f0.y)<dist(p.x,p.y,tg.w?tg.w.x:tg.x,tg.w?tg.w.y:tg.y))){this.tool='ladder';this.auto=tg;SFX.pop();return}}
       const f=this.nearFire(p,260);if(f&&this.tools.some(t=>t!=='ladder')){this.tool=this.tools.find(t=>t!=='ladder');this.autoF=f}return}
     this.ptr={id,x:p.x,y:p.y,sp:this.tool!=='ladder'};if(this.tool==='ladder'&&this.lad)this.lad.tgt={x:p.x,y:p.y}},
   move(p,id){if(this.ptr&&this.ptr.id===id){this.ptr.x=p.x;this.ptr.y=p.y;if(this.tool==='ladder'&&this.lad)this.lad.tgt={x:p.x,y:p.y}}},
@@ -120,7 +120,7 @@ SCN.site={
     {const f=this.ffp,sx=f.x+2,sy=GY-93,dx=this.aimP.x-sx,dy=this.aimP.y-sy,Tf=.3+Math.hypot(dx,dy)/1500,vx=dx/Tf,vy=dy/Tf-.5*GRAV*Tf;const want=Math.atan2(vy,vx);f.aim+=(clamp(want,-1.5,.3)-f.aim)*Math.min(1,dt*10)}
     // striekanie
     const sp=this.sprayOn();let flow=0;
-    if(sp){if(this.hasWater()){flow=1;this.emit=(this.emit||0)+dt*(A?70:90);const n=this.nozzle(),k=this.tool==='water'||this.tool==='hose'?'w':'f';
+    if(sp){if(this.hasWater()){flow=1;this.emit=(this.emit||0)+dt*(A?90:130);const n=this.nozzle(),k=this.tool==='water'||this.tool==='hose'?'w':'f';
         while(this.emit>=1){this.emit--;const tx=this.aimP.x+rnd(-10,10),ty=this.aimP.y+rnd(-10,10),Tf=(.3+dist(n[0],n[1],tx,ty)/1500)*rnd(.96,1.04);
           this.WP.push({x:n[0],y:n[1],vx:(tx-n[0])/Tf-this.wind*110*Tf,vy:(ty-n[1])/Tf-.5*GRAV*Tf,t:0,T:Tf,k})}
         if(this.hyd&&this.hyd.con<1){this.tank=Math.max(0,this.tank-dt*.06);if(this.tank<=0)this.say1('empty','Došla voda! Ťukni na hydrant a pripoj hadicu.')}}
@@ -162,7 +162,7 @@ SCN.site={
     for(const f of this.F){if(f.out)continue;if(dist(p.x,p.y,f.x,f.y)<f.r*(A?1.8:1.15)){hit=true;
         if(p.k==='w'&&f.fuel){f.hp=Math.min(1,f.hp+.006);if(T-this.flareT>.35){this.flareT=T;SFX.whoosh();for(let i=0;i<14;i++)this.FP.push({x:f.x+rnd(-30,30),y:f.y,vx:rnd(-60,60),vy:-rnd(160,300),t:0,L:rnd(.5,.9),r:f.r*rnd(.7,1.1)})}
           this.say1('fuel','Voda benzín nezhasí, oheň sa ešte viac rozhorí! Skús penu.')}
-        else f.hp-=A?.03:.009;break}}
+        else f.hp-=A?.03:.0055;break}}
     if(p.k==='f'){if(this.foam.length<160)this.foam.push({x:p.x+rnd(-6,6),y:Math.min(p.y,GY+4),r:rnd(9,17),a:1})}
     if(Math.random()<.35)this.PP.push({x:p.x,y:p.y,vx:rnd(-80,80),vy:-rnd(60,160),t:0,L:.35,r:rnd(3,6),c:p.k==='f'?'#fff':'#bfe3ff'})},
   spread(f){const c=this.bld?this.bld.spots.filter(s=>!this.F.some(q=>dist(q.x,q.y,s.x,s.y)<10)&&dist(s.x,s.y,f.x,f.y)<240&&!this.ppl.some(p=>p.w===s.win)):[];if(!c.length)return;const s=pick(c);this.addFire(s,.35);SFX.whoosh();sayQ('Pozor, oheň sa šíri!',1)},
@@ -180,7 +180,7 @@ SCN.site={
     const tries=[[da,dL],[0,dL],[da,0]];for(const t of tries){if(!t[0]&&!t[1])continue;const r=this.ladOk(l.a+t[0],l.L+t[1]);if(r===1){
         // horúčava
         const nb=this.tip(l.a+t[0],l.L+t[1]),ob=this.tip(l.a,l.L);const hot=this.F.find(f=>!f.out&&f.hp>.2&&dist(nb[0],nb[1]+24,f.x,f.y)<75&&dist(nb[0],nb[1]+24,f.x,f.y)<dist(ob[0],ob[1]+24,f.x,f.y));
-        if(hot){this.say1('hot','Tam je oheň! Najprv ho uhas hadicou.');continue}
+        if(hot&&!A){this.say1('hot','Tam je oheň! Najprv ho uhas hadicou.');continue}
         l.a+=t[0];l.L+=t[1];lset('lad',.05,90+l.L*.08,'sawtooth',90,500);setTimeout(()=>{if(LOOPS.lad)LOOPS.lad.set(0)},120);return}
       else if(r!==0&&T-this.zapT>.7){this.zapT=T;SFX.zap();for(let i=0;i<10;i++)this.PP.push({x:r[0],y:r[1],vx:rnd(-200,200),vy:rnd(-250,50),t:0,L:.4,r:rnd(2,4),c:'#fff6a0',g:500,sp:1});this.say1('wire','Pozor, elektrické drôty! Rebrík cez ne nesmie. Cúvni autom šípkou, aby rebrík išiel ponad drôty.')}}},
   updCat(dt){const c=this.cat,l=this.lad;c.t+=dt;const b=this.bc();
@@ -229,7 +229,7 @@ SCN.site={
     if(this.hyd){const h=this.hyd;if(h.con>0){X.strokeStyle='#e9e1c9';X.lineWidth=7;X.beginPath();X.moveTo(h.x+20,GY-40);X.quadraticCurveTo(h.x+40,GY+8,this.TX-190*this.ts,GY-60*this.ts);X.stroke()}
       hydrant(X,h.x,GY,1,h.con>0);if(!h.con&&this.tank<.25&&!A){X.save();X.globalCompositeOperation='lighter';spr(X,'glow',h.x,GY-40,70+Math.sin(T*8)*14);X.restore()}}
     // auto, rebrík
-    const l=this.lad;truck(X,this.TX,GY,this.ts,M.veh,{lights:1,t:T,out:l?l.out:0,wrot:this.wr||0});
+    const l=this.lad;truck(X,this.TX,GY,this.ts,M.veh,{lights:1,t:T,out:l?l.out:0,wrot:this.wr||0,noLad:1});
     if(l){const p=this.pivot();ladder(X,p[0],p[1],l.a,l.L,1);const b=this.bc();l.cargo.forEach((q,i)=>person(X,b[0]-14+i*26,b[1]+8,.42,{upper:1,shirt:q.shirt,hair:q.hair,long:q.long}));
       ff(X,b[0]+(l.cargo.length?-30:0)+(l.cargo.length?0:-6),b[1]+12,.38,{helm:HELM[WHO],point:0});const t=this.tip(l.a,l.L);basket(X,t[0],t[1],1)
       ;l.cargo.forEach((q,i)=>person(X,b[0]-12+i*26,b[1]+12,.4,{upper:1,shirt:q.shirt,hair:q.hair,long:q.long}))}
@@ -249,9 +249,9 @@ SCN.site={
     X.globalCompositeOperation='lighter';
     this.F.forEach(f=>{if(!f.out){X.globalAlpha=n?.9:.55;spr(X,'glow',f.x,f.y,f.r*(3.2+f.hp)+Math.sin(T*13+f.id)*6)}});X.globalAlpha=1;
     if(n){spr(X,'light',this.TX+170*this.ts,GY-80,150)}
-    for(const p of this.FP){const k=p.t/p.L;X.globalAlpha=(1-k)*.95;spr(X,k<.45?'flame':'flame2',p.x,p.y,p.r*(1-k*.55))}
+    for(const p of this.FP){const k=p.t/p.L;X.globalAlpha=(1-k)*.85;spr(X,k<.45?'flame':'flame2',p.x,p.y,p.r*(1-k*.55))}
     X.globalAlpha=1;this.PP.forEach(p=>{if(p.sp)spr(X,'spark',p.x,p.y,p.r*3)});X.restore();
-    if(n){truck(X,this.TX,GY,this.ts,M.veh,{lights:1,t:T,out:l?l.out:0,wrot:this.wr||0});if(l){const p=this.pivot();ladder(X,p[0],p[1],l.a,l.L,1)}}
+    if(n){truck(X,this.TX,GY,this.ts,M.veh,{lights:1,t:T,out:l?l.out:0,wrot:this.wr||0,noLad:1});if(l){const p=this.pivot();ladder(X,p[0],p[1],l.a,l.L,1)}}
     // ukazovatele
     if(this.cut&&this.cut.on)this.cut.pts.forEach((q,i)=>{if(this.cut.p[i]>=1)return;X.strokeStyle='#ffd23a';X.lineWidth=5;circ(X,q[0],q[1],20+Math.sin(T*6)*4);X.stroke();if(this.cut.p[i]>0){X.strokeStyle='#fff';X.lineWidth=6;X.beginPath();X.arc(q[0],q[1],30,-PI/2,-PI/2+TAU*this.cut.p[i]);X.stroke()}});
     if(A&&!this.won){if(this.kind==='cat'&&this.cat.st==='tree'&&!this.auto)this.hand(this.cat.x,this.cat.y-20);else if(this.kind==='people'&&!this.auto&&!this.lad.cargo.length){const q=this.ppl.find(z=>z.st==='win');if(q)this.hand(q.w.x,q.w.y);else{const f=this.F.find(z=>!z.out);if(f&&!this.autoF)this.hand(f.x,f.y)}}
@@ -262,7 +262,7 @@ SCN.site={
     if(this.wind){X.save();X.translate(VW/2,40);X.fillStyle='rgba(0,0,0,.35)';rr(X,-70,-24,140,48,24);X.fill();X.strokeStyle='#fff';X.lineWidth=4;X.lineCap='round';for(let i=0;i<3;i++){const o=((T*60*Math.sign(this.wind)+i*30)%90+90)%90-45;X.beginPath();X.moveTo(o-14,-10+i*10);X.lineTo(o+14,-10+i*10);X.stroke()}
       X.fillStyle='#fff';X.beginPath();const d=Math.sign(this.wind);X.moveTo(d*56,0);X.lineTo(d*40,-10);X.lineTo(d*40,10);X.fill();X.restore()}
     // nádrž
-    if(this.hyd&&!this.won){const x=VW-60,y=150;X.fillStyle='rgba(0,0,0,.4)';rr(X,x-26,y-10,52,220,16);X.fill();const k=this.hyd.con>=1?Math.max(this.tank,.999*Math.min(1,this.tank)):this.tank;X.fillStyle=k<.25?'#ff6a55':'#4fa8f0';rr(X,x-16,y+200-190*k,32,190*k,8);X.fill();X.save();X.translate(x,y+232);ico(X,'water',18,{});X.restore()}
+    if(this.hyd&&!this.won){const x=48,y=110;X.fillStyle='rgba(0,0,0,.4)';rr(X,x-26,y-10,52,200,16);X.fill();const k=this.hyd.con>=1?Math.max(this.tank,.999*Math.min(1,this.tank)):this.tank;X.fillStyle=k<.25?'#ff6a55':'#4fa8f0';rr(X,x-16,y+150-140*k,32,140*k,8);X.fill();X.save();X.translate(x,y+170);X.scale(.7,.7);ico(X,'water',18,{});X.restore()}
     // tlačidlá
     if(!this.won){btn(48,44,30,'home',()=>{quiet();hush();go('map')},{col:'dark'});
       if(!A&&this.tools.length>1&&!(this.cut&&this.cut.on)){this.tools.forEach((t,i)=>{const ic=t==='hose'?'water':t;btn(VW-80-i*128,VH-80,52,ic,()=>{this.tool=t;this.ptr=null;if(this.lad)this.lad.tgt=null},{col:t==='foam'?'white':t==='ladder'?'yellow':'blue',on:this.tool===t,pulse:t==='foam'&&this.said.fuel&&this.tool!=='foam'})})}

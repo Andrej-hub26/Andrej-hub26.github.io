@@ -56,7 +56,7 @@ SCN.title={enter(){this.t=0;this.tx=-300},
     blit(bg);truck(X,this.tx,672,.62,'cas',{lights:1,t:T,wrot:this.tx/18});
     X.save();X.textAlign='center';X.font='900 84px -apple-system,Helvetica,Arial';X.lineJoin='round';X.lineWidth=16;X.strokeStyle='#5a0f0a';X.strokeText('HASIČI NA POMOC!',VW/2,140);
     X.fillStyle=lg(X,0,80,0,150,[0,'#fff1a8',.5,'#ffc531',1,'#f07a12']);X.fillText('HASIČI NA POMOC!',VW/2,140);X.restore();
-    btn(VW/2,300,74,'play',()=>{go('select')},{pulse:1,col:'red'});
+    btn(VW/2,250,70,'play',()=>{go('select')},{pulse:1,col:'red'});
     btn(VW-56,56,34,SAVE.snd?'snd':'mute',()=>setSnd(!SAVE.snd),{col:'dark'})}};
 
 /* ---------- výber hráča ---------- */
@@ -123,7 +123,7 @@ SCN.station={enter(){this.t=0;this.pick=null;this.wrong=0;this.shake={};SFX.bell
       X.fillStyle='rgba(255,240,200,.08)';X.beginPath();X.moveTo(bx-30,y0+36);X.lineTo(bx+30,y0+36);X.lineTo(bx+bw/2,y0+bh);X.lineTo(bx-bw/2,y0+bh);X.fill();
       const sk=this.shake[v]?Math.sin(this.t*60)*6*this.shake[v]:0,sel=this.pick===v,dx=sel?Math.min(1,this.pt/1.4)*(VW):0,s=bw/430;
       X.translate(sk+dx,0);
-      if(v==='heli')heli(X,bx,y0+bh-90,s*1.05,{t:sel?T:0,pilot:sel});else truck(X,bx,y0+bh-6,s,v,{lights:sel,t:T,wrot:dx/20,driver:sel?HELM[WHO]:null});
+      if(v==='heli')heli(X,bx,y0+bh-110,s*1.35,{t:sel?T:0,pilot:sel});else truck(X,bx,y0+bh-6,s,v,{lights:sel,t:T,wrot:dx/20,driver:sel?HELM[WHO]:null});
       X.restore();
       if(isA()&&ok&&!this.pick){X.save();X.globalCompositeOperation='lighter';spr(X,'glow',bx,y0+bh-80,bw*.7+Math.sin(T*6)*20);X.restore()}
       if(isA()&&!ok){X.fillStyle='rgba(0,0,0,.45)';X.fillRect(bx-bw/2,y0,bw,bh)}
