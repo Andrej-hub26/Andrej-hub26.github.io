@@ -94,6 +94,8 @@ body.hraj{overflow:hidden;-webkit-user-select:none;user-select:none}
 .hrac.makke .partia{color:var(--soft)}
 .hrac.strec .partia{color:#d6a8e6}
 .hrac.strec .cas-bar i{background:#d6a8e6}
+.hrac.bank .partia{color:#f0a487}
+.hrac.bank .cas-bar i{background:#f0a487}
 .detail{white-space:pre-line}
 .hrac.blok .detail{line-height:1.4;max-width:none;columns:2 22ch;column-gap:2.5em}
 .hrac.makke .cas-bar i{background:var(--soft)}
@@ -1208,7 +1210,7 @@ PLANY.push({
    ['body', [[x,y,číslo],…]] tlakové body · ['kruzky', x1,y1,x2,y2,n,r] krúžky (rozotieranie) od 1. bodu k 2.
    ['vlna', x1,y1,x2,y2,amp,n] vlnovité hnetenie · ['cik', x1,y1,x2,y2,amp,n] hnetenie · ['es', x1,y1,x2,y2] esíčko
    ['oblúk', cx,cy,r,a1,a2,oboma] pohyb kĺbu / rotácia · ['x', cx,cy,r] uvoľnenie „do X“ · ['uchop', cx,cy,r] úchop / položené dlane
-   ['tep', x1,y1,x2,y2,n] tepanie · ['osem', cx,cy,rx,ry] osmička · ['zrk', prvok] to isté na druhej strane tela. */
+   ['tep', x1,y1,x2,y2,n] tepanie · ['osem', cx,cy,rx,ry] osmička · ['banka', cx,cy,r] banka (okraj a ventil) · ['zrk', prvok] to isté na druhej strane tela. */
 const obe = (...pp) => pp.flatMap(p => [p, ['zrk', p]]);
 function zrkPrvok(p, W) {
   const m = x => W - x;
@@ -1216,7 +1218,7 @@ function zrkPrvok(p, W) {
     case 'cesta': return ['cesta', p[1].map((v, i) => i % 2 ? v : m(v))];
     case 'body': return ['body', p[1].map(([x, y, t]) => [m(x), y, t])];
     case 'oblúk': return ['oblúk', m(p[1]), p[2], p[3], 180 - p[4], 180 - p[5], p[6]];
-    case 'x': case 'uchop': case 'osem': return [p[0], m(p[1]), ...p.slice(2)];
+    case 'x': case 'uchop': case 'osem': case 'banka': return [p[0], m(p[1]), ...p.slice(2)];
     default: return [p[0], m(p[1]), p[2], m(p[3]), ...p.slice(4)];
   }
 }
@@ -1278,6 +1280,11 @@ function kresba(pp, W) {
         const [cx, cy, r] = q;
         c.push({d: `M${cx - r} ${cy} A${r} ${r} 0 1 0 ${cx + r} ${cy} A${r} ${r} 0 1 0 ${cx - r} ${cy}`, k: false, dlan: true});
         bod(cx - r, cy - r); bod(cx + r, cy + r); break;
+      }
+      case 'banka': {
+        const [cx, cy, r] = q;
+        c.push({d: `M${cx - r} ${cy} A${r} ${r} 0 1 0 ${cx + r} ${cy} A${r} ${r} 0 1 0 ${cx - r} ${cy}`, k: false, dlan: true});
+        b.push([cx, cy, '•']); bod(cx - r, cy - r); bod(cx + r, cy + r); break;
       }
       case 'tep': { const n = q[4] || 5; for (let i = 0; i < n; i++) { const [x, y] = P(n > 1 ? i / (n - 1) : 0.5, 0); b.push([x, y, '•']); } break; }
       case 'osem': {
@@ -1769,8 +1776,8 @@ function VLOZ_STRECING(id, vlozenia, minT) {
   const povodne = sum(pl.kroky);
   const kk = pl.kroky.map(k => ({...k}));
   [...vlozenia].sort((a, b) => b[0] - a[0]).forEach(([i, nove]) => kk.splice(i + 1, 0, ...nove.map(k => ({...k}))));
-  const pevne = kk.filter(k => !k.oddiel && (k.strec || k.presun));
-  const ostatne = kk.filter(k => !k.oddiel && !k.strec && !k.presun);
+  const pevne = kk.filter(k => !k.oddiel && (k.strec || k.bank || k.presun));
+  const ostatne = kk.filter(k => !k.oddiel && !k.strec && !k.bank && !k.presun);
   const ciel = povodne - sum(pevne), s0 = sum(ostatne);
   ostatne.forEach(k => { k.t = Math.max(minT, Math.round(k.t * ciel / s0 / 5) * 5); });
   let zv = ciel - sum(ostatne);
@@ -1827,6 +1834,46 @@ VLOZ_STRECING('hk-brucho', [[41, [O(ON), STR.lopatka()]]], 10);
 VLOZ_STRECING('hk-chrbat', [[43, [O(OC), STR.tahRuka()]]], 10);
 VLOZ_STRECING('tvar', [[19, [O(OC), STR.trakcia(), ...trapezPL()]]], 10);
 
+/* ---------- Bankovanie (kurz Bankovanie VCM 13. 12. 2026, pokyn 14. 12. 2026) ----------
+   Len suché statické bankovanie plastovými bankami s pumpičkou (Fabulo). Prvý raz slabé: 1 až 2 stlačenia pumpičky, 5 minút.
+   Až po mäkkých technikách a po oleji, keď je oblasť zahriata. Nie na tŕne chrbtice, kosti, zákolennú jamu, znamienka, kŕčové žily.
+   Pred prvým nasadením otázky na kontraindikácie: riedenie krvi, vysoký tlak alebo srdce, kardiostimulátor, horúčka, alkohol,
+   tehotenstvo, menštruácia (nie na chrbát), koža, operácia v mieste, strach. Ak niečo platí, kroky bankovania preskoč.
+   Celkový čas plánu ostáva, ostatné kroky sa pomerne skrátia. Kresba: okraj banky v skutočnej veľkosti (asi 7 px na 1 cm). */
+const BK = (oblast, h, d, t, im, z, k) => ({p: `Bankovanie · ${oblast}`, h, d, t, bank: true, im, kr: {z, k}});
+function BANKY(oblast, im, z, k, kde, tNas) {
+  return [
+    O('Bankovanie – suché, slabé'),
+    BK(oblast, 'Nasadenie baniek', `Najprv sa spýtaj na kontraindikácie a či súhlasí. ${kde} Na olej, 1 až 2 stlačenia pumpičky.`, tNas, im, z, k),
+    BK(oblast, 'Banky pôsobia 5 minút', 'Klienta prikry. Pýtaj sa, ako to cíti. Ak ťahá príliš, pusti ventilom trochu vzduchu.', 300, im, z, k),
+    BK(oblast, 'Zloženie baniek', 'Ventilom pusti vzduch, banku neodtrhávaj. Miesto chvíľu prikry dlaňou.', 60, im, z, k),
+  ];
+}
+const BK_STEHNA = obe(['banka', 426, 690, 25], ['banka', 422, 765, 25]);
+// K001 Sabina: za trenie obťahovaním (klasická masáž chrbta)
+VLOZ_STRECING('k001-sabina', [[15, [...BANKY('Chrbát', 'Z', ['hrudny', 'medzilop'],
+  [...obe(['banka', 384, 370, 21], ['banka', 384, 435, 21]), ['banka', 398, 290, 18], ['banka', 398, 332, 18]],
+  '4× Ø5,9 vedľa chrbtice v strede chrbta, na šírku 2 prstov. 2× Ø5,1 medzi pravou lopatkou a chrbticou. Na šiju nie.', 120),
+  O('Klasická masáž chrbta – pokračovanie')]]], 15);
+// K003 Katka: za trenie obťahovaním (olej na bruchu)
+VLOZ_STRECING('k003-katarina', [[20, [...BANKY('Chrbát', 'Z', ['hrudny', 'medzilop', 'bedrovy'],
+  obe(['banka', 384, 380, 21], ['banka', 384, 440, 21], ['banka', 398, 300, 18], ['banka', 386, 505, 25]),
+  '4× Ø5,9 vedľa chrbtice v strede chrbta, 2× Ø5,1 medzi lopatkami, 2× Ø6,8 v krížoch. Na šírku 2 prstov od chrbtice. Na šiju nie.', 120),
+  O('Olej na bruchu – pokračovanie')]]], 15);
+// K004 Michal: na bruchu po oboch nohách, pred otočením na chrbát
+VLOZ_STRECING('k004-michal', [[23, BANKY('Obe nohy zozadu', 'Z', ['stehno', 'lytko'],
+  [...BK_STEHNA, ['banka', 418, 925, 18], ['banka', 416, 975, 18], ['zrk', ['banka', 418, 925, 15]], ['zrk', ['banka', 416, 975, 15]]],
+  '2× Ø6,8 na zadnú stranu každého stehna. 2× Ø5,1 do stredu pravého lýtka, 2× Ø4,3 do stredu ľavého. Achillovu šľachu a zákolenie nie. Ak má do 2 dní preteky, banky vynechaj.', 150)]], 15);
+// K002 Martin (14. 12. 2026): vlastný plán = zostava 4 Nohy a banky na zadnú stranu stehien, pred otočením na chrbát
+PLANY.push({
+  id: 'k002-martin', skupina: 'klient', nazov: 'Martin Urban',
+  poloha: 'Cyklista, pravé stehno zozadu stuhnuté. Zostava 4 Nohy a banky: najprv na bruchu, potom na chrbte, vždy pravá noha, potom ľavá. Bakerova cysta vpravo: pravé zákolenie bez tlaku, pravé lýtko jemne. Ak je za kolenom opuch alebo bolesť, pravú nohu nemasíruj a pošli ho k lekárovi.',
+  kroky: PLANY.find(p => p.id === 'stala-nohy').kroky.map(k => ({...k})),
+});
+VLOZ_STRECING('k002-martin', [[PLANY.find(p => p.id === 'k002-martin').kroky.findIndex(k => k.presun && /Otočenie na chrbát/.test(k.h)) - 1,
+  BANKY('Zadná strana stehien', 'Z', ['stehno'], BK_STEHNA,
+  '2× Ø6,8 na zadnú stranu každého stehna, hore a v strede, aspoň dlaň nad zákolením. Pravé lýtko a zákolenie bez baniek.', 90)]], 15);
+
 PLANY.forEach(p => { if (MAKKE[p.id]) p.makke = [O('Mäkké a myofasciálne techniky (na sucho)'), ...MAKKE[p.id], O('Predpísaný postup')]; });
 
 /* ---------- Rozbalenie plánu na zoznam krokov ---------- */
@@ -1840,7 +1887,7 @@ const POL0 = {
   'chrbat-lah': 'B', 'chrbat-sed': 'S', 'brucho': 'C', 'hrudnik': 'C', 'dk-brucho': 'B', 'dk-chrbat': 'C',
   'hk-brucho': 'B', 'hk-chrbat': 'C', 'tvar': 'C',
   'stala-krk': 'S', 'stala-chrbat': 'B', 'stala-krize': 'B', 'stala-nohy': 'B', 'stala-ruky': 'S', 'stala-telo': 'B',
-  'k001-sabina': 'S', 'k003-katarina': 'S', 'k004-michal': 'B',
+  'k001-sabina': 'S', 'k002-martin': 'B', 'k003-katarina': 'S', 'k004-michal': 'B',
 };
 const POL_TEXT = {S: ['SED', ''], B: ['ĽAH', 'na bruchu'], C: ['ĽAH', 'na chrbte']};
 function polZPresunu(h) {
@@ -2134,6 +2181,7 @@ function vykresli() {
   el.classList.toggle('presun', !!k.presun);
   el.classList.toggle('makke', !!k.makke);
   el.classList.toggle('strec', !!k.strec);
+  el.classList.toggle('bank', !!k.bank);
   el.classList.toggle('blok', !!k.blok);
   $('hPartia').textContent = k.h0 ? `${k.p} · ${k.h0}` : k.p;
   $('hHmat').textContent = k.h;
@@ -2395,4 +2443,5 @@ function tlac() {
 
 if (location.hash === '#tlac') tlac(); else domov();
 </script>
+
 </body></html>
