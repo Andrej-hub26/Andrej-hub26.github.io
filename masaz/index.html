@@ -2107,6 +2107,7 @@ function spusti(id, obnov, trening) {
   const kroky = rozbal(plan, false);
   H = {id, plan, kroky, i: 0, acc: kroky.map(() => 0), beh: true, start: teraz(), koniec: false, trening: !!trening, odkryte: false};
   if (obnov && obnov.acc && obnov.acc.length === kroky.length) { H.i = Math.min(obnov.i, kroky.length - 1); H.acc = obnov.acc; }
+  H.bezAuto = H.acc[H.i] >= kroky[H.i].t;   // krok, ktorého čas už uplynul, sa sám nepreskočí
   ukaz('hrac');
   drzObrazovku();
   clearInterval(tik);
@@ -2138,6 +2139,7 @@ function chod(smer) {
   if (j < 0) return;
   if (j >= H.kroky.length) { H.koniec = true; zmaz(); vykresli(); return; }
   H.i = j; H.beh = true; H.start = teraz();
+  H.bezAuto = H.acc[j] >= H.kroky[j].t;   // pri návrate na už odmasírovaný krok neprepínať hneď ďalej
   zapis(); vykresli();
 }
 
@@ -2212,6 +2214,9 @@ function obnovCas() {
   const k = H.kroky[H.i];
   const c = casKroku();
   const prek = c >= k.t;
+  // automatické pretáčanie: po uplynutí času kroku ide prehrávač sám na ďalší krok
+  // (vypnúť sa dá pre celý plán vlastnosťou rucne: true, alebo pre jeden krok k.rucne)
+  if (prek && H.beh && !H.trening && !H.bezAuto && !H.plan.rucne && !k.rucne) { chod(1); return; }
   const el = $('hrac');
   el.classList.toggle('prekroc', prek);
   el.classList.toggle('pauza', !H.beh);
