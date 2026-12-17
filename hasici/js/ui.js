@@ -104,7 +104,7 @@ SCN.map={enter(){const L=MIS[WHO],st=P().st;this.cur=Math.min(st.length,L.length
     btn(56,48,34,'back',()=>go('select'),{col:'dark'});btn(VW-56,48,34,SAVE.snd?'snd':'mute',()=>setSnd(!SAVE.snd),{col:'dark'})}};
 
 /* ---------- stanica: poplach a výber auta ---------- */
-SCN.station={enter(){this.t=0;this.pick=null;this.wrong=0;this.shake={};SFX.bell();setTimeout(()=>SFX.bell(),1000);
+SCN.station={enter(){this.t=0;this.pick=null;this.left=0;this.wrong=0;this.shake={};SFX.bell();setTimeout(()=>SFX.bell(),1000);
     say('Poplach! '+MDESC[M.t](M)+(isA()?' Ťukni na blikajúce auto!':' Ktoré auto pošleme?'))},
   update(dt){this.t+=dt;for(const k in this.shake)this.shake[k]=Math.max(0,this.shake[k]-dt*2);
     if(this.pick){this.pt+=dt;if(this.pt>1.8&&!this.left){this.left=1;go(M.t==='heli'?'heli':'drive')}}},
