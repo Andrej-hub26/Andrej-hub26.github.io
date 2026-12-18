@@ -2,7 +2,7 @@
 /* ===== Lesný požiar: vrtuľník s vedrom ===== */
 SCN.heli={
   gy(x){const k=x/VW;return k<.27?600:600-Math.sin(clamp((k-.27)/.73,0,1)*PI*.85)*140-(k-.27)*30},
-  enter(){const A=isA(),m=M;this.A=A;this.tm=0;this.won=0;this.wt=0;this.se=m.se;this.wind=m.wind?(Math.random()<.5?-1:1)*rnd(.7,1):0;
+  enter(){const A=isA(),m=M;this.A=A;this.tm=0;this.won=0;this.wt=0;this.fin=0;this.se=m.se;this.wind=m.wind?(Math.random()<.5?-1:1)*rnd(.7,1):0;
     this.h={x:VW*.12,y:200,vx:0,vy:0};this.b={x:VW*.12,y:320,px:VW*.12,py:320};this.fill=A?1:0;this.ptr=null;this.drop=0;this.said={};
     this.FP=[];this.SP=[];this.WP=[];this.PP=[];this.trees=[];const r=srand(MI*17+3);
     for(let x=VW*.3;x<VW-20;x+=rnd(44,62)){const s=rnd(.85,1.15);const y=this.gy(x)+8;this.trees.push({x,y,s,seed:(r()*1e5)|0,hp:0,on:0,burnt:0,cy:y-95*s,r:46*s,es:0,ef:0,sp:rnd(0,6)})}
