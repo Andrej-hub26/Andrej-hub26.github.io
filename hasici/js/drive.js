@@ -2,7 +2,7 @@
 /* ===== Jazda k zásahu ===== */
 const LANE=[560,640],YOFF=[-46,46],CARCOL=['#3f7fd0','#e2e2e2','#2f8f4e','#f2c215','#7a3fb0','#1f2a3a','#d0782a','#9aa3ad'];
 SCN.drive={
-  enter(){const d=M.drive,A=isA();this.len=d.len;this.x=0;this.v=0;this.lane=1;this.ly=LANE[1];this.siren=0;this.tm=0;this.end=0;this.hint={};this.cool=0;this.shk=0;
+  enter(){const d=M.drive,A=isA();this.len=d.len;this.x=0;this.v=0;this.lane=1;this.ly=LANE[1];this.siren=0;this.tm=0;this.end=0;this.gone=0;this.hint={};this.cool=0;this.shk=0;
     this.cars=[];const n=d.cars;for(let i=0;i<n;i++){const ln=Math.random()<.5?0:1;this.cars.push({x:650+i*(this.len-1300)/n+rnd(-80,80),lane:ln,off:0,v:rnd(130,200),v0:0,col:pick(CARCOL),yld:A||Math.random()<(d.yld==null?1:d.yld),ys:0,hn:0})}
     this.cars.forEach(c=>c.v0=c.v);
     this.obs=[];for(let i=0;i<(A?0:d.cones||0);i++){this.obs.push({x:1400+(i+.5)*(this.len-2200)/(d.cones)+rnd(-150,150),lane:ri(0,1),w:300})}
