@@ -1892,11 +1892,12 @@ const strPravaJemne = (f, d) => { const k = SS(f, 'P', 'DK'); return {...k, h: k
 /* K005 Peter Betina – CIELENÉ OŠETRENIE (prerobené 21. 12. 2026 podľa pravidla: pri reálnych ťažkostiach len kroky, ktoré na problém pôsobia).
    Pravé koleno: poškodený meniskus a zápal (MR). Len svaly, ktoré cez koleno prechádzajú alebo ho riadia: zadné stehno, horná časť lýtka,
    štvorhlavý sval, priťahovače, stredný sedací sval. Mäkké techniky krátko len na pravej nohe ako zahriatie. Vypadlo: chodidlo, Achillova šľacha,
-   členok, predkolenie, zrovnanie tela a celá ľavá noha. Na kĺb a do zákolenia sa netlačí, koleno sa neohýba ani nekrúti, netepe sa. */
+   členok, predkolenie a zrovnanie tela. Ľavá noha (doplnené 21. 12. večer, pravidlo: vždy obe strany) kratšie ako kompenzácia preťaženia:
+   chodidlo, lýtko, zadné a predné stehno, stredný sedací sval, normálny strečing. Na kĺb a do zákolenia sa netlačí, koleno sa neohýba ani nekrúti, netepe sa. */
 const PRECO = t => ` Prečo: ${t}`;
 PLANY.push({
   id: 'k005-peter', skupina: 'klient', nazov: 'Peter Betina – cielené (pravé koleno)',
-  poloha: 'CIELENÉ OŠETRENIE pravého kolena (poškodený meniskus a zápal podľa MR, chodí na fyzioterapiu). Len pravá noha: svaly, ktoré prechádzajú cez koleno alebo ho držia v osi. Najprv na bruchu, potom na chrbte. Na koleno a do zákolenia netlač, neohýbaj ani nekrúť ho, netepaj. Podložka pod členky (na bruchu) a pod kolená (na chrbte). Ak je koleno teplé, červené, viac opuchnuté alebo zablokované, nemasíruj a pošli ho k lekárovi.',
+  poloha: 'CIELENÉ OŠETRENIE pravého kolena (poškodený meniskus a zápal podľa MR, chodí na fyzioterapiu). Pravá noha: svaly, ktoré prechádzajú cez koleno alebo ho držia v osi. Ľavá noha kratšie, ako kompenzácia, lebo nesie viac váhy. Najprv na bruchu, potom na chrbte. Na koleno a do zákolenia netlač, neohýbaj ani nekrúť ho, netepaj. Podložka pod členky (na bruchu) a pod kolená (na chrbte). Ak je koleno teplé, červené, viac opuchnuté alebo zablokované, nemasíruj a pošli ho k lekárovi.',
   kroky: NACAS_PEVNE([
     O('Na bruchu – kontrola a mäkké techniky (pravá noha)'),
     ...IM('Z',
@@ -1916,6 +1917,15 @@ PLANY.push({
       DP(S('Lýtko', 'Horná polovica: jazdec, krúžky, hnetenie', 'Hrana palca, končeky prstov, celá ruka. Pod zákolením jemne, do jamy nie.' + PRECO('obe hlavy lýtkového svalu sa upínajú nad koleno.'), 105), ['lytko'], ['sip', 403, 1030, 405, 915], ['kruzky', 430, 1025, 430, 920, 4, 9]),
       DP(S('Zadná strana nohy', 'Trasenie a efloráž, bez tepania', `Dlane. ${KOLENO_P}` + PRECO('uvoľnenie a odtok k bedru.'), 60), ['stehno', 'lytko'], ['cik', 418, 640, 414, 1030, 10, 12], ['sip', 412, 1040, 418, 625]),
     )),
+    O('Na bruchu – ľavá noha, kratšie (kompenzácia)'),
+    ...JEDNA('Ľ', 'DK', ...IM('Z',
+      DP(S('Celá DK zozadu', 'Nanesenie, trenie, efloráž', 'Dlane vedľa seba a prekladom.' + PRECO('ľavá noha nesie väčšiu váhu, keď Peter šetrí pravé koleno.'), 60), ['dk'], ...DZ.trenie),
+      DP(S('Chodidlo', 'Trenie a krúžky na chodidle', 'Dlaň, palce, hánky.' + PRECO('pri prenášaní váhy na ľavú nohu je preťažené chodidlo.'), 45), ['chodidlo'], ...DZ.chodidlo),
+      DP(S('Lýtko', 'Jazdec, krúžky, hnetenie', 'Hrana palca, končeky prstov, celá ruka.' + PRECO('pri krívaní a odrážaní pracuje lýtko viac.'), 90), ['lytko'], ...DZ.lytko),
+      DP(S('Stehno zozadu', 'Výter, krúžky, hnetenie', 'Dlaň, končeky prstov, celá ruka.' + PRECO('zadné stehno brzdí krok zdravej nohy.'), 90), ['stehno'], ...DZ.stehno),
+      DP(S('Stredný sedací sval', 'Rozotieranie a hnetenie', 'Pätka dlane, hánky.' + PRECO('pri státí na ľavej nohe drží panvu rovno.'), 75), ['glutey'], ['kruzky', 455, 600, 400, 585, 3, 11]),
+      DP(S('Celá DK', 'Tlakový výter, tepanie, trasenie', 'Dlane, malíková hrana, päste. Zákolennú jamu nie.' + PRECO('ukončenie, prekrvenie.'), 45), ['dk'], ...DZ.trenie, ...DZ.trasenie),
+    )),
     P('Otočenie na chrbát', 'Podložka pod kolená, pod pravé tak vysoko, aby ho nič netlačilo.', 45),
     O('Na chrbte – mäkké techniky (pravá noha)'),
     ...JEDNA('P', 'DK', ...IM('S',
@@ -1932,10 +1942,18 @@ PLANY.push({
       DP(S('Nad kolenom', 'Krátke výtery k slabine', 'Pätky dlaní, jemne, veľa opakovaní. Na koleno nie.' + PRECO('odvádza opuch nad kolenom.'), 75), ['stehno'], ['sip', 300, 865, 298, 760], ['sip', 272, 865, 262, 765], ['sip', 328, 865, 336, 770]),
       DP(S('Stehno', 'Trasenie a efloráž, bez tepania', `Dlane. ${KOLENO_P}` + PRECO('uvoľnenie a odtok k slabine.'), 45), ['stehno'], ['cik', 296, 665, 298, 860, 12, 10], ['sip', 298, 870, 298, 650]),
     )),
-    O('Strečing na záver (pravá noha, jemne)'),
+    O('Na chrbte – ľavá noha, kratšie (kompenzácia)'),
+    ...JEDNA('Ľ', 'DK', ...IM('S',
+      DP(S('Celá DK spredu', 'Nanesenie, trenie, tlakový výter', 'Dlane za sebou, pätky dlaní.' + PRECO('prekrvenie preťaženej nohy.'), 60), ['dk'], ...DS.trenie),
+      DP(S('Stehno spredu', 'Tri dráhy a hnetenie', 'Pätka dlane, končeky prstov, hánky, celá ruka.' + PRECO('štvorhlavý sval ľavej nohy drží väčšinu váhy pri chôdzi a vstávaní.'), 105), ['stehno'], ...DS.stehno),
+      DP(S('Celá DK', 'Tepanie, trasenie, efloráž', 'Dlane, päste, malíková hrana. Nie na holeň a jabĺčko.' + PRECO('ukončenie, prekrvenie.'), 45), ['dk'], ...DS.trasenie),
+    )),
+    O('Strečing na záver – pravá jemne, ľavá normálne'),
     {...strPravaJemne(STR.zadneStehno, 'Len po prvý ťah, koleno vystreté.'), d: strPravaJemne(STR.zadneStehno, 'Len po prvý ťah, koleno vystreté.').d + PRECO('predĺži ohýbače kolena.')},
     {...strPravaJemne(STR.lytko, 'Koleno podopri zospodu.'), d: strPravaJemne(STR.lytko, 'Koleno podopri zospodu.').d + PRECO('predĺži lýtkový sval, ktorý ide cez koleno.')},
-  ], 40 * 60),
+    SS(STR.zadneStehno, 'Ľ', 'DK'),
+    SS(STR.lytko, 'Ľ', 'DK'),
+  ], 50 * 60),
 });
 
 PLANY.forEach(p => { if (MAKKE[p.id]) p.makke = [O('Mäkké a myofasciálne techniky (na sucho)'), ...MAKKE[p.id], O('Predpísaný postup')]; });
