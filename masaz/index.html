@@ -1874,6 +1874,89 @@ VLOZ_STRECING('k002-martin', [[PLANY.find(p => p.id === 'k002-martin').kroky.fin
   BANKY('Zadná strana stehien', 'Z', ['stehno'], BK_STEHNA,
   '2× Ø6,8 na zadnú stranu každého stehna, hore a v strede, aspoň dlaň nad zákolením. Pravé lýtko a zákolenie bez baniek.', 90)]], 15);
 
+/* K005 Peter Betina (21. 12. 2026): pravé koleno – podľa MR poškodený meniskus a zápal, chodí na fyzioterapiu.
+   Pravá noha: masáž svalov okolo kolena, ale NIE na kĺb (žiadne krúžky okolo kolena, priečne trenie, tepanie, tlak v zákolení),
+   bez pasívneho ohýbania a krútenia kolena, bez strečingu predného stehna (päta k zadku) a bez ťahu za nohu. Efloráž vždy smerom k bedru / slabine.
+   Ľavá noha: celá zostava 4 Nohy (preťažuje sa pri šetrení pravej). Bankovanie zatiaľ nie (zápal; neskôr možno na stehno, po súhlase lekára alebo fyzioterapeuta). */
+function JEDNA(s, meno, ...kroky) {
+  const nazov = s === 'P' ? 'Pravá' : 'Ľavá';
+  return kroky.map(k => k.oddiel || k.presun ? k : ({
+    ...k, p: k.p.replace(/^(Mäkké techniky · )?/, `$1${nazov} ${meno} · `),
+    kr: k.kr && {...k.kr, s, k: s === 'P' ? k.kr.k : k.kr.k.map(p => ['zrk', p])},
+  }));
+}
+/* časy masážnych krokov pomerne upraví, strečingy ostanú pevné */
+function NACAS_PEVNE(kroky, ciel) {
+  const pevne = kroky.filter(k => !k.oddiel && (k.strec || k.bank)).reduce((a, k) => a + k.t, 0);
+  NACAS(kroky.filter(k => !k.oddiel && !k.strec && !k.bank), ciel - pevne);
+  return kroky;
+}
+const KOLENO_P = 'Na pravé koleno netlač, cez kĺb len kĺzať.';
+const strPravaJemne = (f, d) => { const k = SS(f, 'P', 'DK'); return {...k, h: k.h + ' (jemne)', d: `${d} ${k.d} Ak bolí v kolene, hneď povoľ.`}; };
+PLANY.push({
+  id: 'k005-peter', skupina: 'klient', nazov: 'Peter Betina',
+  poloha: 'Pravé koleno: poškodený meniskus a zápal (MR), chodí na fyzioterapiu. Najprv na bruchu, potom na chrbte, vždy pravá noha, potom ľavá. Pravé koleno: žiadny tlak na kĺb a do zákolenia, neohýbať ani nekrútiť, netepať. Podložka pod členky (na bruchu) a pod kolená (na chrbte). Ak je koleno teplé, červené, viac opuchnuté alebo zablokované, pravú nohu nemasíruj a pošli ho k lekárovi.',
+  kroky: NACAS_PEVNE([
+    O('Na bruchu'),
+    ...IM('Z',
+      D(M('Zrovnanie tela', 'Zrovnanie tela – pravú nohu neťahaj', 'Ťah a pretrepanie ľavej nohy, panvy, rúk. Pravú nohu len jemne pretrep.', 90), [], ...KZ.zrovnanie),
+    ),
+    ...JEDNA('P', 'DK', ...IM('Z',
+      DP(M('Chodidlo, päta, Achillova šľacha', 'Uvoľnenie', 'Palce, prsty, pretláčanie kostí.', 90), ['chodidlo', 'achilles'], ...DZ.chodidloMakke),
+      DP(M('Lýtko', 'Lýtko do „X“ – stred a dolná časť', 'Dlane, prsty. Tri prsty pod zákolením prestaň.', 90), ['lytko'], ['x', 416, 955, 20], ['x', 414, 1005, 16]),
+      DP(M('Stehno zozadu a sedací sval', 'Zadné stehno a bedro do „X“', 'Dlaň, päsť, prsty, palec. Dlaň nad zákolením prestaň.', 135), ['stehno', 'glutey'], ['x', 430, 720, 20], ['x', 420, 605, 24], ['x', 445, 660, 16]),
+      DP(S('Celá DK', 'Nanesenie a efloráž k bedru', `Celé dlane. ${KOLENO_P}`, 75), ['dk'], ...DZ.trenie),
+      DP(S('Chodidlo, prsty, päta, členok', 'Trenie, výtery, krúžky', 'Dlaň, palce, hánky, bruška prstov.', 90), ['chodidlo', 'clenok'], ...DZ.chodidlo),
+      DP(S('Achillova šľacha', 'Mlynček na Achillovej šľache', 'Pätka dlane, palce striedavo.', 45), ['achilles'], ...DZ.achilles),
+      DP(S('Lýtko', 'Jazdec, krúžky, hnetenie', 'Hrana palca, končeky prstov, celá ruka. Pod zákolením jemne.', 120), ['lytko'], ['sip', 403, 1030, 405, 915], ['kruzky', 430, 1025, 430, 920, 4, 9]),
+      DP(S('Stehno zozadu', 'Výter, krúžky, hnetenie', 'Dlaň, končeky prstov, celá ruka. Vnútorná aj vonkajšia strana.', 180), ['stehno'], ['sip', 403, 830, 405, 672], ['kruzky', 442, 820, 444, 680, 4, 10], ['cik', 424, 825, 424, 675, 22, 7]),
+      DP(S('Celá DK', 'Trasenie a efloráž, bez tepania', `Dlane. ${KOLENO_P}`, 60), ['dk'], ...DZ.trasenie),
+    )),
+    ...JEDNA('Ľ', 'DK', ...IM('Z',
+      DP(M('Chodidlo, päta, Achillova šľacha', 'Uvoľnenie', 'Palce, prsty, pretláčanie kostí.', 90), ['chodidlo', 'achilles'], ...DZ.chodidloMakke),
+      DP(M('Lýtko', 'Lýtko do „X“', DLANE, 90), ['lytko'], ...DZ.lytkoX),
+      DP(M('Stehno a sedací sval', 'Stehno a bedro do „X“', 'Dlaň, päsť, prsty, palec.', 105), ['stehno', 'glutey'], ...DZ.stehnoX),
+      DP(S('Celá DK', 'Nanesenie, trenie, „báger“', 'Dlane vedľa seba a prekladom.', 75), ['dk'], ...DZ.trenie),
+      DP(S('Chodidlo, prsty, päta, členok', 'Trenie, výtery, krúžky', 'Dlaň, palce, hánky, bruška prstov.', 90), ['chodidlo', 'clenok'], ...DZ.chodidlo),
+      DP(S('Achillova šľacha', 'Mlynček na Achillovej šľache', 'Pätka dlane, palce striedavo.', 45), ['achilles'], ...DZ.achilles),
+      DP(S('Lýtko', 'Jazdec, krúžky, hnetenie', 'Hrana palca, končeky prstov, celá ruka.', 105), ['lytko'], ...DZ.lytko),
+      DP(S('Stehno', 'Výter, krúžky, hnetenie', 'Dlaň, končeky prstov, celá ruka.', 120), ['stehno'], ...DZ.stehno),
+      DP(S('Pokrčená DK', 'Lýtko a stehno pri ohnutom kolene', 'Dlane, celá ruka. Priehlavok na tvojom ramene.', 75), ['lytko', 'stehno'], ['oblúk', 416, 860, 90, 90, 200], ['cik', 417, 1030, 418, 885, 16, 6]),
+      DP(S('Celá DK', 'Tlakový výter, tepanie, trasenie', 'Dlane, malíková hrana, päste. Zákolennú jamu nie.', 60), ['dk'], ...DZ.trenie, ...DZ.trasenie),
+    )),
+    SS(STR.predneStehno, 'Ľ', 'DK'),
+    P('Otočenie na chrbát', 'Podložka pod kolená, pod pravé tak vysoko, aby ho nič netlačilo.', 45),
+    O('Na chrbte'),
+    ...JEDNA('P', 'DK', ...IM('S',
+      DP(M('Členok', 'Uvoľnenie členka', 'Strečing, PIR, ťah len za chodidlo.', 75), ['clenok', 'chodidlo'], ...DS.clenok),
+      DP(M('Stehno spredu', 'Štvorhlavý sval do „X“', 'Dlane, prsty, palec. Dlaň nad jabĺčkom prestaň.', 120), ['stehno'], ['x', 296, 730, 22], ['x', 262, 780, 18], ['x', 330, 830, 15]),
+      DP(M('Vnútorná strana stehna', 'Priťahovače stehna do „X“', 'Dlaň, prsty. Jemne, citlivé miesto.', 90), ['stehno'], ['x', 340, 720, 18], ['x', 336, 790, 15]),
+      DP(S('Celá DK', 'Nanesenie a efloráž k slabine', `Dlane za sebou. ${KOLENO_P}`, 75), ['dk'], ...DS.trenie),
+      DP(S('Priehlavok a prsty', 'Výtery a krúžky', 'Dlaň, palce, končeky prstov.', 75), ['chodidlo'], ...DS.priehlavok),
+      DP(S('Predkolenie', 'Výter a krúžky na svale vedľa holennej kosti', 'Dlane, palce, končeky prstov. Na holennú kosť nie.', 75), ['lytko'], ...DS.predkolenie),
+      DP(S('Priamy sval stehna', 'Stred stehna: výter, krúžky', 'Pätka dlane, končeky prstov. Od jabĺčka k slabine.', 105), ['stehno'], ['sip', 296, 860, 296, 665], ['kruzky', 300, 850, 300, 690, 4, 10]),
+      DP(S('Vonkajší široký sval', 'Bok stehna: výter, krúžky', 'Pätka dlane, hánky. Od kolena k bedru.', 105), ['stehno'], ['sip', 262, 865, 250, 680], ['kruzky', 256, 850, 248, 700, 4, 10]),
+      DP(S('Vnútorný široký sval', 'Nad vnútornou stranou kolena: krúžky', 'Bruška prstov, jemne. Kĺb vynechaj.', 90), ['stehno'], ['kruzky', 334, 860, 338, 790, 3, 9], ['sip', 330, 868, 342, 775]),
+      DP(S('Celé stehno', 'Hnetenie stehna', 'Celá ruka, pomaly, bez škubania.', 105), ['stehno'], ['cik', 296, 855, 296, 680, 14, 6], ['cik', 258, 855, 248, 690, 12, 6]),
+      DP(S('Nad kolenom', 'Krátke výtery k slabine', 'Pätky dlaní, jemne, veľa opakovaní. Na koleno nie.', 75), ['stehno'], ['sip', 300, 865, 298, 760], ['sip', 272, 865, 262, 765], ['sip', 328, 865, 336, 770]),
+      DP(S('Celá DK', 'Trasenie a efloráž, bez tepania', `Dlane. ${KOLENO_P}`, 45), ['dk'], ...DS.trasenie),
+    )),
+    strPravaJemne(STR.zadneStehno, 'Len po prvý ťah, koleno vystreté.'),
+    strPravaJemne(STR.lytko, 'Koleno podopri zospodu.'),
+    ...JEDNA('Ľ', 'DK', ...IM('S',
+      DP(M('Členok', 'Uvoľnenie členka', 'Strečing, PIR, ťah.', 75), ['clenok', 'chodidlo'], ...DS.clenok),
+      DP(M('Predkolenie a stehno spredu', 'Predkolenie a stehno do „X“', DLANE, 105), ['lytko', 'stehno'], ...DS.predkolenieX, ...DS.stehnoX),
+      DP(S('Celá DK', 'Nanesenie, trenie, tlakový výter', 'Dlane za sebou, prekladom, pätky dlaní.', 75), ['dk'], ...DS.trenie),
+      DP(S('Priehlavok a prsty', 'Výtery a krúžky', 'Dlaň, palce, končeky prstov.', 75), ['chodidlo'], ...DS.priehlavok),
+      DP(S('Členok a koleno', 'Krúžky okolo', 'Končeky prstov, pätka dlane, palce.', 60), ['clenok', 'koleno'], ...DS.clenokKoleno),
+      DP(S('Predkolenie', 'Výter a krúžky', 'Dlane, palce, končeky prstov.', 60), ['lytko'], ...DS.predkolenie),
+      DP(S('Stehno', 'Tri dráhy a hnetenie', 'Pätka dlane, končeky prstov, hánky, celá ruka.', 120), ['stehno'], ...DS.stehno),
+      DP(S('Celá DK', 'Tepanie, trasenie, efloráž', 'Dlane, päste, malíková hrana. Nie na holeň a jabĺčko.', 60), ['dk'], ...DS.trasenie, ['tep', 296, 840, 296, 680, 5]),
+    )),
+    ...nohaChrbat('Ľ'),
+  ], 55 * 60),
+});
+
 PLANY.forEach(p => { if (MAKKE[p.id]) p.makke = [O('Mäkké a myofasciálne techniky (na sucho)'), ...MAKKE[p.id], O('Predpísaný postup')]; });
 
 /* ---------- Rozbalenie plánu na zoznam krokov ---------- */
@@ -1887,7 +1970,7 @@ const POL0 = {
   'chrbat-lah': 'B', 'chrbat-sed': 'S', 'brucho': 'C', 'hrudnik': 'C', 'dk-brucho': 'B', 'dk-chrbat': 'C',
   'hk-brucho': 'B', 'hk-chrbat': 'C', 'tvar': 'C',
   'stala-krk': 'S', 'stala-chrbat': 'B', 'stala-krize': 'B', 'stala-nohy': 'B', 'stala-ruky': 'S', 'stala-telo': 'B',
-  'k001-sabina': 'S', 'k002-martin': 'B', 'k003-katarina': 'S', 'k004-michal': 'B',
+  'k001-sabina': 'S', 'k002-martin': 'B', 'k003-katarina': 'S', 'k004-michal': 'B', 'k005-peter': 'B',
 };
 const POL_TEXT = {S: ['SED', ''], B: ['ĽAH', 'na bruchu'], C: ['ĽAH', 'na chrbte']};
 function polZPresunu(h) {
