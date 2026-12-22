@@ -1947,53 +1947,97 @@ PLANY.push({
   ], 50 * 60),
 });
 
-/* K002 Martin Urban – CIELENÉ OŠETRENIE (prerobené 21. 12. 2026, pravidlo: cielene na problém, obe strany, zdravá kratšie ako kompenzácia).
-   Problém: pravý dvojhlavý sval stehna stuhnutý a stiahnutý, od detstva kratšia ľavá noha, posledné mesiace Bakerova cysta v pravom zákolení. Cyklista.
-   Pravá DK: zadné stehno (dôraz na dvojhlavý sval), sedacie svaly, kríže (panva naklonená kratšou nohou), horná časť lýtka len jemne.
-   Ľavá DK kratšie ako kompenzácia. Banky na zadnú stranu stehien ostávajú. Vypadlo: chodidlá, Achillova šľacha, členky, predkolenie, predná strana stehien.
-   Pravé zákolenie: bez tlaku, hnetenia a tepania. Ak je za kolenom opuch, teplo alebo bolesť lýtka, pravú nohu nemasíruj a pošli ho k lekárovi. */
+/* K002 Martin Urban – CIELENÁ MASÁŽ (nový plán 23. 12. 2026, 65 min masáže; spolu s vstupom a záverom 90 min).
+   Problémy: 1) pravé zákolenie – opakovaná Bakerova cysta, teraz tlak za kolenom; 2) obe nohy – intenzívna cyklistika
+   (pravý dvojhlavý sval stehna dlhodobo stuhnutý); 3) pravé rameno – jemný zápal v oblasti podhrebeňového (podtŕňového) svalu
+   alebo zadnej (tŕňovej) časti deltového svalu po dlhej práci s rukami nad hlavou. Od detstva kratšia ľavá noha.
+   Na bruchu: kontrola, mäkké, pravá DK (dôraz na dvojhlavý sval), obe lýtka, ľavá DK, banky na stehná, lopatky, pravé rameno
+   s jemnými bankami, ľavé rameno kratšie, mobilizácia lopatiek, strečing predného stehna. Na chrbte: prsné svaly, predné stehná,
+   odsávanie nad pravým kolenom, strečing obe strany rovnako. Pravé zákolenie bez tlaku, hnetenia, tepania a baniek.
+   Na úpon na ramennej kosti netlač. Vypadlo: chodidlá, Achillova šľacha, členky, predkolenie, krk. */
 const ZAKOLENIE_P = 'Pravé zákolenie vynechaj (Bakerova cysta).';
+const BK_RAMENO_P = [['banka', 418, 345, 15], ['banka', 448, 372, 15], ['banka', 510, 322, 18]];
+const BK_P = (...a) => { const k = BK(...a); return {...k, kr: {...k.kr, s: 'P'}}; };
+const STR_CEZ_HRUDNIK = s => STR_STRANA(STR_RAW('Rameno', 'Prítah ruky cez hrudník', 'Vystretú ruku vo výške pliec pomaly veď cez hrudník k opačnému plecu, druhou rukou drž plece na stole.', 45, 'S', ['rameno', 'hk'], 'P',
+  [['uchop', 172, 462, 16], ['sip', 200, 330, 420, 300], ['uchop', 205, 270, 15]]), s, 'HK');
 PLANY.push({
-  id: 'k002-martin', skupina: 'klient', nazov: 'Martin Urban – cielené (pravé zadné stehno)',
-  poloha: 'CIELENÉ OŠETRENIE: stuhnutý pravý dvojhlavý sval stehna, kratšia ľavá noha od detstva, Bakerova cysta v pravom zákolení. Cyklista. Na bruchu pravá noha (dôraz na zadné stehno), potom ľavá kratšie, banky, na chrbte strečing. Pravé zákolenie bez tlaku, hnetenia a tepania. Ak je za kolenom opuch, teplo alebo bolesť lýtka, pravú nohu nemasíruj a pošli ho k lekárovi. Kratšiu nohu neopravuj, len si všímaj panvu.',
+  id: 'k002-martin', skupina: 'klient', nazov: 'Martin Urban – cielené (koleno, nohy, rameno)',
+  poloha: 'CIELENÁ MASÁŽ (23. 12. 2026): 1) pravé zákolenie – opakovaná Bakerova cysta, teraz tlak za kolenom; 2) obe nohy – intenzívna cyklistika; 3) pravé rameno – jemný zápal podhrebeňového alebo zadného deltového svalu po práci s rukami nad hlavou. Na bruchu nohy, banky, lopatky a rameno, na chrbte prsné svaly, predné stehná a strečing. Pravé zákolenie bez tlaku, hnetenia, tepania a baniek. Na úpon na ramennej kosti netlač, tlak na rameno max. 5 z 10. Ak je za kolenom opuch, teplo alebo bolesť lýtka, pravú nohu nemasíruj a pošli ho k lekárovi. Kratšiu nohu neopravuj.',
   kroky: NACAS_PEVNE([
     O('Na bruchu – kontrola a mäkké techniky'),
     ...IM('Z',
       D(M('Zákolenie – kontrola', 'Opuch a teplota za kolenom, porovnaj s ľavým', 'Chrbát ruky, netlač. Spýtaj sa, či ho za kolenom niečo tlačí.' + PRECO('väčšia alebo bolestivá cysta = pravú nohu nemasírovať, k lekárovi.'), 60), ['koleno'], ...obe(['uchop', 416, 872, 14])),
-      D(M('Krížový a bedrový sektor', 'Posun fascií a akupresúra S5 → S1', 'Dlaň, palce, striedavo P a Ľ.' + PRECO('kratšia ľavá noha nakláňa panvu, pravé zadné stehno potom ťahá za sedací hrboľ.'), 90), ['sakrum', 'bedrovy'], ...KZ.akupKriz),
+      D(M('Krížový a bedrový sektor', 'Posun fascií a akupresúra S5 → S1', 'Dlaň, palce, striedavo P a Ľ.' + PRECO('kratšia ľavá noha nakláňa panvu, zadné stehná potom ťahajú za sedacie hrbole.'), 90), ['sakrum', 'bedrovy'], ...KZ.akupKriz),
+      D(M('Zadné stehná a sedacie svaly', 'Tkanivá do „X“, obe nohy, pravá dôkladnejšie', 'Dlaň, päsť, prsty, palec. Dlaň nad zákolením prestaň.' + PRECO('zahreje svaly, ktoré cyklista najviac preťažuje.'), 150), ['stehno', 'glutey'], ...obe(['x', 430, 720, 20], ['x', 420, 605, 24])),
     ),
-    ...JEDNA('P', 'DK', ...IM('Z',
-      DP(M('Zadné stehno a sedací sval', 'Tkanivá do „X“', 'Dlaň, päsť, prsty, palec. Dlaň nad zákolením prestaň.' + PRECO('uvoľní stuhnutý pravý dvojhlavý sval a jeho úpon na sedacom hrboli.'), 150), ['stehno', 'glutey'], ['x', 430, 720, 20], ['x', 420, 605, 24], ['x', 445, 660, 16]),
-    )),
     O('Na bruchu – olej, pravá noha'),
     ...JEDNA('P', 'DK', ...IM('Z',
-      DP(S('Zadná strana nohy', 'Nanesenie a efloráž k bedru', `Celé dlane, od lýtka po sedací sval. ${ZAKOLENIE_P}` + PRECO('prehriatie zadného stehna.'), 75), ['stehno', 'lytko'], ['sip', 412, 1040, 418, 625]),
-      DP(S('Sedacie svaly', 'Rozotieranie a hnetenie', 'Pätka dlane, hánky, celá ruka.' + PRECO('veľký sedací sval pracuje so zadným stehnom pri každom šliapnutí do pedálu.'), 120), ['glutey'], ['kruzky', 455, 600, 400, 585, 3, 11], ['cik', 440, 640, 400, 585, 14, 5]),
-      DP(S('Dvojhlavý sval stehna', 'Vonkajšia strana zadného stehna: výter, krúžky', 'Pätka dlane, končeky prstov. Od zákolenia k sedaciemu hrboľu, pomaly hlbšie.' + PRECO('to je ten stuhnutý sval, hlavný cieľ masáže.'), 180), ['stehno'], ['sip', 440, 830, 438, 672], ['kruzky', 442, 820, 444, 680, 4, 10]),
-      DP(S('Dvojhlavý sval stehna', 'Hnetenie a priečne hnetenie', 'Celá ruka, pomaly. Tvrdé miesta drž tlakom, kým nepovolia.' + PRECO('uvoľní stiahnuté pruhy v dvojhlavom svale.'), 150), ['stehno'], ['cik', 440, 825, 440, 675, 16, 7]),
-      DP(S('Pološľachovitý a poloblanitý sval', 'Vnútorná strana zadného stehna: výter, krúžky', 'Pätka dlane, končeky prstov.' + PRECO('pomáhajú dvojhlavému svalu; ak sú tuhé, ťahajú stehno spolu s ním.'), 105), ['stehno'], ['sip', 396, 830, 398, 672], ['kruzky', 398, 820, 400, 680, 4, 10]),
-      DP(S('Lýtko', 'Horná polovica: jazdec a krúžky, jemne', 'Hrana palca, končeky prstov. Tri prsty pod zákolením prestaň.' + PRECO('lýtkový sval ide cez koleno vedľa cysty; uvoľnený menej tlačí zákolenie.'), 75), ['lytko'], ['sip', 403, 1030, 405, 935], ['kruzky', 430, 1025, 430, 940, 4, 8]),
-      DP(S('Zadná strana nohy', 'Trasenie a efloráž, bez tepania', `Dlane. ${ZAKOLENIE_P}` + PRECO('uvoľnenie a odtok k bedru.'), 60), ['stehno', 'lytko'], ['cik', 418, 640, 414, 1030, 10, 12], ['sip', 412, 1040, 418, 625]),
+      DP(S('Zadná strana nohy', 'Nanesenie a efloráž k bedru', `Celé dlane, od lýtka po sedací sval. ${ZAKOLENIE_P}` + PRECO('prehriatie zadného stehna.'), 60), ['stehno', 'lytko'], ['sip', 412, 1040, 418, 625]),
+      DP(S('Sedacie svaly', 'Rozotieranie a hnetenie', 'Pätka dlane, hánky, celá ruka.' + PRECO('veľký sedací sval pracuje so zadným stehnom pri každom šliapnutí do pedálu.'), 105), ['glutey'], ['kruzky', 455, 600, 400, 585, 3, 11], ['cik', 440, 640, 400, 585, 14, 5]),
+      DP(S('Dvojhlavý sval stehna', 'Výter a krúžky', 'Pätka dlane, končeky prstov. Od zákolenia k sedaciemu hrboľu, pomaly hlbšie.' + PRECO('dlhodobo stuhnutý sval, hlavný cieľ na nohách.'), 150), ['stehno'], ['sip', 440, 830, 438, 672], ['kruzky', 442, 820, 444, 680, 4, 10]),
+      DP(S('Dvojhlavý sval stehna', 'Hnetenie a priečne hnetenie', 'Celá ruka, pomaly. Tvrdé miesta drž tlakom, kým nepovolia.' + PRECO('uvoľní stiahnuté pruhy; menej ťahá za koleno zozadu.'), 120), ['stehno'], ['cik', 440, 825, 440, 675, 16, 7]),
+      DP(S('Pološľachovitý a poloblanitý sval', 'Vnútorná strana zadného stehna: výter, krúžky', 'Pätka dlane, končeky prstov. Dlaň nad zákolením prestaň.' + PRECO('poloblanitý sval leží tesne vedľa cysty; uvoľnený menej tlačí zákolenie.'), 90), ['stehno'], ['sip', 396, 830, 398, 672], ['kruzky', 398, 820, 400, 680, 4, 10]),
     )),
-    O('Na bruchu – ľavá noha, kratšie (kompenzácia)'),
+    O('Na bruchu – obe lýtka'),
+    ...IM('Z',
+      D(S('Lýtka', 'Jazdec a krúžky, pravé jemne', 'Hrana palca, končeky prstov. Ťahy ku kolenu, na pravej tri prsty pod zákolením prestaň.' + PRECO('lýtkový sval ide cez koleno vedľa cysty a cyklistu preťažuje šliapanie.'), 120), ['lytko'], ['sip', 403, 1030, 405, 935], ['kruzky', 430, 1025, 430, 940, 4, 8], ['zrk', ['sip', 403, 1030, 405, 885]], ['zrk', ['kruzky', 430, 1025, 430, 890, 4, 9]]),
+    ),
+    O('Na bruchu – ľavá noha (kompenzácia aj cyklistika)'),
     ...JEDNA('Ľ', 'DK', ...IM('Z',
-      DP(S('Celá DK zozadu', 'Nanesenie, trenie, efloráž', 'Dlane vedľa seba a prekladom.' + PRECO('ľavá noha šliape za pravú, keď je pravé stehno stuhnuté.'), 60), ['dk'], ...DZ.trenie),
-      DP(S('Lýtko', 'Jazdec, krúžky, hnetenie', 'Hrana palca, končeky prstov, celá ruka.' + PRECO('pri bicyklovaní preťažené.'), 75), ['lytko'], ...DZ.lytko),
-      DP(S('Stehno zozadu', 'Výter, krúžky, hnetenie', 'Dlaň, končeky prstov, celá ruka.' + PRECO('kratšia noha a bicykel ho tiež preťažujú.'), 90), ['stehno'], ...DZ.stehno),
+      DP(S('Celá DK zozadu', 'Nanesenie, trenie, efloráž', 'Dlane vedľa seba a prekladom.' + PRECO('ľavá noha šliape za pravú, keď je pravé stehno stuhnuté.'), 45), ['dk'], ...DZ.trenie),
       DP(S('Sedacie svaly', 'Rozotieranie a hnetenie', 'Pätka dlane, hánky.' + PRECO('drží panvu, ktorú kratšia noha nakláňa.'), 60), ['glutey'], ['kruzky', 455, 600, 400, 585, 3, 11]),
+      DP(S('Stehno zozadu', 'Výter, krúžky, hnetenie', 'Dlaň, končeky prstov, celá ruka.' + PRECO('cyklistika ho preťažuje rovnako ako pravé.'), 90), ['stehno'], ...DZ.stehno),
       DP(S('Celá DK', 'Tlakový výter, tepanie, trasenie', 'Dlane, malíková hrana, päste. Zákolennú jamu nie.' + PRECO('ukončenie, prekrvenie.'), 45), ['dk'], ...DZ.trenie, ...DZ.trasenie),
     )),
     ...BANKY('Zadná strana stehien', 'Z', ['stehno'], BK_STEHNA,
       '2× Ø6,8 na zadnú stranu každého stehna, hore a v strede, aspoň dlaň nad zákolením. Pravé lýtko a zákolenie bez baniek.', 90),
+    O('Na bruchu – lopatky a ramená'),
+    ...IM('Z',
+      D(M('Lopatky', 'Posun fascií a rameno do „X“, pravé dôkladnejšie', DO_X_SK + PRECO('zahreje zadnú stranu oboch ramien pred olejom.'), 90), ['lopatky', 'rameno'], ...KZ.rameno),
+      D(S('Lopatky a trapézy', 'Nanesenie oleja, výter trapézov', 'Dlane, palce, hánky.' + PRECO('trapéz drží rameno pri práci s rukami nad hlavou.'), 90), ['trapez', 'lopatky'], ...KZ.vyterTrapez),
+    ),
+    ...JEDNA('P', 'HK', ...IM('Z',
+      DP(S('Podhrebeňový a malý oblý sval', 'Krúžky a jemné priečne trenie pod hrebeňom lopatky', 'Končeky prstov, hánky. Tlak max. 5 z 10, na úpon na ramennej kosti netlač.' + PRECO('podhrebeňový sval je pravdepodobne ten podráždený; uvoľnený menej ťahá za šľachu.'), 150), ['lopatky'], ['kruzky', 412, 330, 452, 352, 3, 10], ['kruzky', 410, 365, 448, 385, 3, 10], ['kruzky', 462, 360, 478, 395, 3, 8]),
+      DP(S('Podhrebeňový sval', 'Spúšťové body: tlak 30 – 60 s', 'Palec na citlivý bod, tlak na bolesť 5 z 10, drž kým nepovolí. Najviac 3 body.' + PRECO('spúšťové body v ňom vyžarujú bolesť do ramena.'), 90), ['lopatky'], ['body', [[425, 340, 1], [445, 365, 2], [468, 380, 3]]]),
+      DP(S('Zadný deltový sval', 'Výter a hnetenie, úpon len efloráž', 'Pätka dlane, celá ruka. Od lakťa k hrebeňu lopatky.' + PRECO('tŕňová časť deltového svalu je druhé možné miesto zápalu.'), 105), ['rameno'], ['sip', 520, 370, 478, 268], ['cik', 525, 360, 495, 280, 10, 5]),
+    )),
+    O('Bankovanie – suché, slabé (pravé rameno)'),
+    BK_P('Pravé rameno', 'Nasadenie baniek', 'Kontraindikácie si už overil. 2× Ø4,3 do jamky pod hrebeňom lopatky, 1× Ø5,1 na zadný deltový sval. Nie na hrebeň lopatky, nadplecie a kosti. 1 stlačenie pumpičky.', 45, 'Z', ['lopatky', 'rameno'], BK_RAMENO_P),
+    BK_P('Pravé rameno', 'Banky pôsobia 3 minúty', 'Rameno je citlivé miesto (kolísanie tlaku): len slabo a krátko. Pýtaj sa, ako to cíti.', 180, 'Z', ['lopatky', 'rameno'], BK_RAMENO_P),
+    BK_P('Pravé rameno', 'Zloženie baniek', 'Ventilom pusti vzduch, banku neodtrhávaj. Prejdi efloráž.', 45, 'Z', ['lopatky', 'rameno'], BK_RAMENO_P),
+    O('Na bruchu – ľavé rameno, kratšie'),
+    ...JEDNA('Ľ', 'HK', ...IM('Z',
+      DP(S('Podhrebeňový sval a zadný deltový sval', 'Krúžky a hnetenie', 'Končeky prstov, pätka dlane.' + PRECO('aj ľavá ruka pracovala nad hlavou a teraz viac šetrí pravú.'), 90), ['lopatky', 'rameno'], ['kruzky', 412, 330, 452, 352, 3, 10], ['cik', 525, 360, 495, 280, 10, 5]),
+    )),
+    ...IM('Z',
+      D(S('Lopatky', 'Mobilizácia lopatky, najprv pravá, potom ľavá', 'Dlaň pod rameno, nadvihni lopatku, palec pri okraji.' + PRECO('rozhýbe lopatku, aby sa pri zdvihnutí ruky správne otáčala a šľacha mala miesto.'), 120), ['lopatky', 'medzilop'], ...obe(['uchop', 500, 285, 20], ['sip', 400, 405, 398, 290])),
+    ),
+    O('Strečing na bruchu – obe nohy rovnako'),
+    {...SS(STR.predneStehno, 'P', 'DK'), h: 'Predné stehno – pravá (jemne)', d: SS(STR.predneStehno, 'P', 'DK').d + ' Pravé koleno len do ohnutia, ktoré netlačí za kolenom.' + PRECO('štvorhlavý sval je u cyklistu hlavný motor a tuhne.')},
+    SS(STR.predneStehno, 'Ľ', 'DK'),
     P('Otočenie na chrbát', 'Podložka pod kolená.', 45),
-    O('Strečing na chrbte – obe nohy rovnako'),
+    O('Na chrbte – prsné svaly'),
+    ...IM('S',
+      D(S('Prsné svaly', 'Výter, krúžky, hnetenie, najprv pravý, potom ľavý', 'Pätka dlane, bruška prstov. Pod kľúčnou kosťou k ramenu, malý prsný sval pod veľkým jemne.' + PRECO('stuhnuté prsné svaly ťahajú rameno dopredu a šľacha má pod nadplecím menej miesta.'), 150), ['prsny'], ...obe(['sip', 345, 250, 235, 235], ['kruzky', 338, 300, 245, 285, 3, 11])),
+    ),
+    O('Na chrbte – predné stehná'),
+    ...JEDNA('P', 'DK', ...IM('S',
+      DP(S('Stehno spredu', 'Výter, krúžky, hnetenie, bok stehna', 'Pätka dlane, hánky, celá ruka. Dlaň nad jabĺčkom prestaň.' + PRECO('priamy a vonkajší široký sval robia pri šliapaní najviac práce.'), 120), ['stehno'], ...DS.stehno),
+      DP(S('Nad kolenom', 'Odsávacie ťahy k slabine', 'Pätky dlaní, jemne, veľa opakovaní. Na koleno nie.' + PRECO('podporí odtok tekutiny okolo kolena.'), 60), ['stehno'], ['sip', 300, 865, 298, 760], ['sip', 272, 865, 262, 765], ['sip', 328, 865, 336, 770]),
+    )),
+    ...JEDNA('Ľ', 'DK', ...IM('S',
+      DP(S('Stehno spredu', 'Výter, krúžky, hnetenie, bok stehna', 'Pätka dlane, hánky, celá ruka.' + PRECO('cyklistika ho preťažuje rovnako.'), 105), ['stehno'], ...DS.stehno),
+    )),
+    O('Strečing na chrbte – obe strany rovnako'),
     {...SS(STR.zadneStehno, 'P', 'DK'), d: SS(STR.zadneStehno, 'P', 'DK').d + ' Ak ho tlačí za kolenom, koleno mierne pokrč.' + PRECO('predĺži stuhnutý dvojhlavý sval.')},
-    {...SS(STR.hruska, 'P', 'DK'), d: SS(STR.hruska, 'P', 'DK').d + PRECO('uvoľní sedacie svaly, na ktoré nadväzuje zadné stehno.')},
-    {...SS(STR.lytko, 'P', 'DK'), h: 'Lýtko – pravá (jemne)', d: SS(STR.lytko, 'P', 'DK').d + ' Jemne, koleno podopri.' + PRECO('lýtkový sval ide cez koleno pri cyste.')},
     SS(STR.zadneStehno, 'Ľ', 'DK'),
+    {...SS(STR.hruska, 'P', 'DK'), d: SS(STR.hruska, 'P', 'DK').d + PRECO('uvoľní sedacie svaly, na ktoré nadväzuje zadné stehno.')},
     SS(STR.hruska, 'Ľ', 'DK'),
+    {...SS(STR.lytko, 'P', 'DK'), h: 'Lýtko – pravá (jemne)', d: SS(STR.lytko, 'P', 'DK').d + ' Jemne, koleno podopri.' + PRECO('lýtkový sval ide cez koleno pri cyste.')},
     SS(STR.lytko, 'Ľ', 'DK'),
-  ], 50 * 60),
+    {...STR_CEZ_HRUDNIK('P'), h: 'Prítah ruky cez hrudník – pravá (jemne)', d: STR_CEZ_HRUDNIK('P').d + ' Len do jemného ťahu, nie do bolesti.' + PRECO('predĺži zadný deltový a podhrebeňový sval.')},
+    STR_CEZ_HRUDNIK('Ľ'),
+  ], 65 * 60),
 });
 
 PLANY.forEach(p => { if (MAKKE[p.id]) p.makke = [O('Mäkké a myofasciálne techniky (na sucho)'), ...MAKKE[p.id], O('Predpísaný postup')]; });
