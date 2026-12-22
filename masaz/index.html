@@ -102,6 +102,20 @@ body.hraj{overflow:hidden;-webkit-user-select:none;user-select:none}
 .hmat{font-size:var(--fh,clamp(2.4rem,8.5vw,5.6rem));font-weight:700;line-height:1.06;letter-spacing:-.015em;text-wrap:balance;overflow-wrap:normal}
 .hmat.zlom{overflow-wrap:anywhere}
 .detail{font-size:var(--fd,clamp(1.2rem,2.9vw,2.1rem));line-height:1.35;color:#cfc9bf;max-width:38ch;text-wrap:pretty}
+.hlava{display:flex;flex-direction:column;gap:clamp(10px,2vh,22px);min-width:0}
+/* Čítačka: keď sa text nezmestí ani pri najmenšom písme, nadpis ostane hore a popis sa vo svojom okienku pomaly posúva dokola.
+   Príliš dlhý nadpis sa posúva tiež, ale v samostatnom okienku. Čiara oddeľuje koniec textu od jeho nového začiatku. */
+.okno{position:relative;min-width:0;min-height:0;overflow:hidden}
+.okno[hidden]{display:none}
+.pas{min-width:0}
+.okno.ide{touch-action:none}
+.okno.ide .pas{will-change:transform}
+.predel{height:0;width:60%;border-top:3px solid var(--muted);margin:14px 0;opacity:.8}
+.hrac.citacka .texty{justify-content:flex-start}
+.hrac.citacka .vnutro{gap:8px}
+.hrac.citacka .hlava{gap:6px}
+.hrac.citacka .partia{line-height:1.2}
+.hrac.citacka.blok .detail{columns:auto}
 .cas{display:flex;flex-direction:column;gap:10px;padding:14px 0 16px}
 .cas-cisla{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .cas-hl{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:600;line-height:1;color:var(--fg);transition:color .6s}
@@ -214,9 +228,11 @@ body:not(.velky) .prep-velky,body:not(.hraj) .prep-velky{display:none}
     <div class="poloha" id="hPoloha" hidden></div>
     <div class="obraz" id="hObraz"></div>
     <div class="texty" id="hTexty"><div class="vnutro" id="hVnutro">
-      <div class="partia" id="hPartia"></div>
-      <div class="hmat" id="hHmat"></div>
-      <div class="detail" id="hDetail"></div>
+      <div class="okno" id="hHlavaO"><div class="pas" id="hHlavaP"><div class="hlava" id="hHlava">
+        <div class="partia" id="hPartia"></div>
+        <div class="hmat" id="hHmat"></div>
+      </div></div></div>
+      <div class="okno" id="hDetailO"><div class="pas" id="hDetailP"><div class="detail" id="hDetail"></div></div></div>
     </div></div>
   </main>
   <section class="cas" id="hCasBlok">
@@ -2173,6 +2189,8 @@ function doBlokov(kroky, sOddielmi) {
     if (b.hlavicka) return O(b.hlavicka);
     if (b.kroky.length === 1) return b.kroky[0];
     let h = b.makke ? [...new Set(b.kroky.filter(k => k.makke).map(k => k.p.split(' · ').pop()))].join(', ') : b.nazvy.join(' + ');
+    // príliš dlhý zoznam partií v nadpise skráť na rozsah (celý zoznam hmatov je v popise pod ním)
+    if (b.makke && h.length > 60) { const z = h.split(', '), c = z[z.length - 1]; h = `${z[0]} až ${c[0].toLowerCase()}${c.slice(1)}`; }
     const kluc = b.partia + h;
     if (kluc === predch) h += ' – pokračovanie'; else predch = kluc;
     return {
@@ -2544,11 +2562,110 @@ function prisposobKrok() {
   const pomer = $('hrac').classList.contains('blok') ? 0.5 : 0.42;   // detail voči nadpisu hmatu
   const W = tx.clientWidth, V = tx.clientHeight;
   hm.classList.remove('zlom');
+  const stare = citackaVypni();
+  $('hDetailO').hidden = de.hidden;
   const nastav = px => { pl.style.setProperty('--fh', px + 'px'); pl.style.setProperty('--fd', Math.max(15, px * pomer) + 'px'); };
   const vojde = () => vn.offsetHeight <= V + 1 && hm.scrollWidth <= W + 1 && (de.hidden || de.scrollWidth <= de.clientWidth + 1);
   const px = najvacsie(nastav, vojde, 24, Math.min(V * 0.9, W * 0.5, 480));
   if (!vojde()) { hm.classList.add('zlom'); nastav(px); }   // príliš dlhé slovo: dovoľ zalomenie
+  if (vn.offsetHeight > V + 1) citackaZapni(V, stare);      // ani najmenšie písmo nestačí: text sa posúva
 }
+
+/* ---------- Čítačka: posúvanie textu, ktorý sa nezmestí ---------- */
+const CIT = {okna: [], kluc: '', h: null, drz: 0, posl: 0, tah: null, potlac: 0};
+let citRaf = 0;
+function citackaVypni() {
+  const stare = CIT.okna.map(w => ({id: w.o.id, pod: w.pos / w.cyklus}));
+  $('hrac').classList.remove('citacka');
+  for (const id of ['hHlava', 'hDetail']) {
+    const o = $(id + 'O'), p = $(id + 'P');
+    o.style.height = ''; o.classList.remove('ide');
+    p.style.transform = '';
+    while (p.children.length > 1) p.lastChild.remove();
+  }
+  CIT.okna = [];
+  return stare;
+}
+function citackaZapni(V, stare) {
+  const hl = $('hHlava'), de = $('hDetail');
+  $('hrac').classList.add('citacka');
+  const medzera = parseFloat(getComputedStyle($('hVnutro')).rowGap) || 0;
+  const vH = hl.offsetHeight, vD = de.hidden ? 0 : de.offsetHeight;
+  let oH = Math.min(vH, V), oD = 0;
+  if (!de.hidden) {
+    const A = Math.max(0, V - medzera);
+    const dva = 2 * (parseFloat(getComputedStyle(de).lineHeight) || 20);
+    oH = Math.min(vH, Math.max(A * 0.4, A - Math.min(vD, dva)));   // nadpis stojí celý, ak popisu ostanú aspoň dva riadky
+    oD = A - oH;
+  }
+  const kluc = H ? `${H.i}|${H.koniec}|${H.odkryte}|${$('hHmat').textContent}|${de.textContent}` : '';
+  const novy = kluc !== CIT.kluc || CIT.h !== H;
+  CIT.kluc = kluc; CIT.h = H;
+  if (novy) CIT.drz = teraz() + 3000;   // na začiatku kroku text chvíľu stojí
+  const zostava = H && !H.koniec && !H.trening ? H.kroky[H.i].t - casKroku() : Infinity;
+  for (const [o, obsah, vyska, vlastna, riadok] of [[$('hHlavaO'), hl, oH, vH, $('hHmat')], [$('hDetailO'), de, oD, vD, de]]) {
+    if (o.hidden || vlastna <= vyska + 1) continue;
+    const p = o.firstElementChild;
+    const ciara = document.createElement('div'); ciara.className = 'predel'; ciara.setAttribute('aria-hidden', 'true');
+    const kopia = obsah.cloneNode(true); kopia.removeAttribute('id'); kopia.setAttribute('aria-hidden', 'true');
+    kopia.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+    p.append(ciara, kopia);
+    o.style.height = Math.max(0, Math.floor(vyska)) + 'px';
+    o.classList.add('ide');
+    const cyklus = kopia.offsetTop - obsah.offsetTop;
+    if (cyklus <= 0) continue;
+    const lh = parseFloat(getComputedStyle(riadok).lineHeight) || 24;
+    const zaklad = lh / 2.6;                         // asi jeden riadok za 2,6 s
+    const cas = zostava - 6;                         // 3 s státie na začiatku + rezerva
+    let rychlost = cas > 4 ? Math.max(zaklad, cyklus / cas) : zaklad * 2;   // text musí prejsť aspoň raz celý
+    rychlost = Math.min(rychlost, lh * 1.2);
+    const st = !novy && stare.find(s => s.id === o.id);
+    CIT.okna.push({o, p, cyklus, rychlost, pos: st ? st.pod * cyklus : 0});
+  }
+  CIT.posl = teraz();
+  if (CIT.okna.length && !citRaf) citRaf = requestAnimationFrame(citackaTik);
+}
+function citackaTik() {
+  citRaf = 0;
+  if (!CIT.okna.length || $('hrac').hidden) return;
+  const t = teraz(), dt = Math.min(0.1, Math.max(0, (t - CIT.posl) / 1000));
+  CIT.posl = t;
+  const ide = H && H.beh && !H.koniec && t >= CIT.drz;
+  for (const w of CIT.okna) {
+    if (ide && CIT.tah !== w) w.pos += w.rychlost * dt;
+    w.pos = ((w.pos % w.cyklus) + w.cyklus) % w.cyklus;
+    w.p.style.transform = `translate3d(0,${(-w.pos).toFixed(1)}px,0)`;
+  }
+  citRaf = requestAnimationFrame(citackaTik);
+}
+// prstom sa dá text posunúť aj ručne; potiahnutie nie je ťuk na ďalší krok
+for (const id of ['hHlavaO', 'hDetailO']) {
+  const o = $(id);
+  let y0 = 0, p0 = 0, pohyb = false;
+  o.addEventListener('pointerdown', e => {
+    const w = CIT.okna.find(x => x.o === o);
+    if (!w) return;
+    CIT.tah = w; y0 = e.clientY; p0 = w.pos; pohyb = false;
+    try { o.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  o.addEventListener('pointermove', e => {
+    const w = CIT.tah;
+    if (!w || w.o !== o) return;
+    const dy = e.clientY - y0;
+    if (Math.abs(dy) > 8) pohyb = true;
+    if (pohyb) { w.pos = p0 - dy; e.preventDefault(); }
+  });
+  const pusti = () => {
+    if (!CIT.tah || CIT.tah.o !== o) return;
+    CIT.tah = null;
+    if (pohyb) { CIT.potlac = teraz(); CIT.drz = Math.max(CIT.drz, teraz() + 1500); }
+  };
+  o.addEventListener('pointerup', pusti);
+  o.addEventListener('pointercancel', pusti);
+}
+document.addEventListener('click', e => {
+  if (teraz() - CIT.potlac < 500 && e.target.closest && e.target.closest('.okno')) { e.stopPropagation(); e.preventDefault(); CIT.potlac = 0; }
+}, true);
 
 function prisposobCas() {
   const el = $('cas');
