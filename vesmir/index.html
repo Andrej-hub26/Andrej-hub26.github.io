@@ -427,7 +427,7 @@ const LEGS=[
   {from:'neptun',to:'pluto',land:'pluto',dur:75,rate:1.65,haz:['comet','iron','ice','wall','junk','storm','plasma'],neb:['#4a2a6a','#6a4a3a'],g:.26,drag:0,wind:0,pad:95,fuel:.8,vy0:13,sky:'#02030a',grd:['#e8dccc','#b09a84'],skyB:['mesiac',.76,.26,.08],intro:'Posledná cesta, až na Pluto, na úplný koniec slnečnej sústavy!'}
 ];
 /* mapa: poradie telies zľava doprava, polomery */
-const MAP=[['slnko',0],['merkur',14],['venusa',21],['zem',22],['mesiac',12],['mars',17],['jupiter',52],['saturn',44],['uran',30],['neptun',29],['pluto',11]];
+const MAP=[['slnko',0],['merkur',14],['venusa',21],['zem',22],['mesiac',16],['mars',17],['jupiter',52],['saturn',44],['uran',30],['neptun',29],['pluto',11]];
 const RANKS=[[0,'Kadet'],[4,'Pilot'],[9,'Kapitán'],[15,'Veliteľ'],[21,'Admirál'],[27,'Vesmírny hrdina']];
 function medals(w){const p=SAVE[w||WHO];let n=0;for(const k in p.legs)for(const m of p.legs[k].m||[])if(m)n++;return n}
 function rankOf(w){const n=medals(w);let r=0;for(let i=0;i<RANKS.length;i++)if(n>=RANKS[i][0])r=i;return r}
@@ -468,8 +468,8 @@ function mapLayout(){const sc=Math.min(1.25,VW/1100);const items=MAP.filter(m=>m
   const pos={};let x=x0;items.forEach((m,i)=>{const w=ws[i];const r=m[1]*sc;const y=VH*.5+Math.sin(i*1.1+.4)*VH*.13;pos[m[0]]={x:x+w/2,y,r};x+=w+gap});
   pos.slnko={x:-150,y:VH*.5,r:250};return pos}
 const MapS={
-  enter(){musMode='calm';musOn=true;this.sel=null;this.selT=0;const n=this.nextLeg();this.flash=n;
-    setTimeout(()=>{if(SC!==MapS)return;if(n>=0){const nm=BODY[LEGS[n].to].n;say(isA()?'Ťukni na '+nm+' a letíme!':(n===0?'Toto je naša slnečná sústava. Prvá cesta vedie na Mesiac. Ťukni naň.':'Ďalší cieľ: '+nm+'. Ťukni naň.'))}else say('Navštívil si celú slnečnú sústavu! Môžeš letieť znova kamkoľvek.')},500)},
+  enter(){musMode='calm';musOn=true;const n=this.nextLeg();this.sel=n>=0?n:null;this.selT=0;this.flash=n;
+    setTimeout(()=>{if(SC!==MapS)return;if(n>=0){const nm=BODY[LEGS[n].to].n;say(isA()?'Letíme na '+nm+'! Ťukni na zelené tlačidlo.':(n===0?'Toto je naša slnečná sústava. Prvá cesta vedie na Mesiac. Ťukni na zelené tlačidlo a letíme!':'Ďalší cieľ: '+nm+'. Ťukni na zelené tlačidlo.'))}else say('Navštívil si celú slnečnú sústavu! Môžeš letieť znova kamkoľvek.')},500)},
   nextLeg(){for(let i=0;i<LEGS.length;i++){const L=P().legs[i];if(!L||!L.done)return i}return -1},
   legOf(id){for(let i=0;i<LEGS.length;i++)if(LEGS[i].to===id)return i;return -1},
   update(dt){this.selT+=dt},
@@ -486,11 +486,14 @@ const MapS={
       drawPlanet(k,p.x,p.y,p.r,open?1:.55);
       if(!open){c.save();c.translate(p.x,p.y+p.r+22);IC.lock(26);c.restore()}
       if(li>=0&&P().legs[li]&&P().legs[li].done){const m=P().legs[li].m||[];for(let j=0;j<3;j++){c.globalAlpha=m[j]?1:.3;starShape(p.x+(j-1)*22,p.y+p.r+24,10,4.5,'#ffd43b','#f08c00');c.globalAlpha=1}}
-      regBtn('pl_'+k,p.x-Math.max(p.r,34),p.y-Math.max(p.r,34),Math.max(p.r,34)*2,Math.max(p.r,34)*2,()=>this.tapBody(k,li,open))}
+      const hr=Math.max(p.r+10,44);regBtn('pl_'+k,p.x-hr,p.y-hr,hr*2,hr*2,()=>this.tapBody(k,li,open));if(this.sel!=null&&LEGS[this.sel].to===k){c.save();c.strokeStyle='rgba(105,219,124,'+(.6+.4*Math.sin(T*5))+')';c.lineWidth=5;c.beginPath();c.arc(p.x,p.y,p.r+12+3*Math.sin(T*5),0,TAU);c.stroke();c.restore()}}
     /* raketa na aktuálnej polohe */
-    const loc=pos[curLoc()];drawRocketSide(loc.x-loc.r-30,loc.y-loc.r-20+Math.sin(T*2)*5,58,P().rocket,{angle:.5,flame:.25});
+    const loc=pos[curLoc()];const rkx=loc.x-loc.r-30,rky=loc.y-loc.r-20;drawRocketSide(rkx,rky+Math.sin(T*2)*5,58,P().rocket,{angle:.5,flame:.25});regBtn('rocketMap',rkx-40,rky-45,80,90,()=>this.goNext());
     /* vybraný cieľ */
-    if(this.sel!=null){const L=LEGS[this.sel],p=pos[L.to];const bx=clamp(p.x,90,VW-90),by=p.y>VH*.5?p.y-p.r-90:p.y+p.r+96;rbtn('fly',bx,by,58,'#2fb344',IC.play,()=>{hush();go(LaunchS,this.sel)},{pulse:1})}
+    if(this.sel!=null){const L=LEGS[this.sel],p=pos[L.to];const R_=isA()?74:66,bx=VW/2+40,by=VH-R_-18;
+      c.save();c.strokeStyle='rgba(105,219,124,.55)';c.lineWidth=4;c.setLineDash([10,10]);c.lineDashOffset=-T*40;c.beginPath();c.moveTo(p.x,p.y+p.r+14);c.quadraticCurveTo(p.x,by,bx-R_-6,by);c.stroke();c.restore();
+      c.fillStyle='rgba(5,10,30,.55)';rr(bx-R_-130,by-56,140,112,56);c.fill();drawPlanet(L.to,bx-R_-62,by,L.to==='saturn'?26:38);regBtn('flyP',bx-R_-130,by-56,140,112,()=>{hush();go(LaunchS,this.sel)});
+      rbtn('fly',bx,by,R_,'#2fb344',IC.play,()=>{hush();go(LaunchS,this.sel)},{pulse:1})}
     /* lišta */
     rbtn('home',56,52,34,'#495a7a',IC.back,()=>{hush();go(Title)});sndBtn();
     walletUI(VW/2,52);
@@ -498,7 +501,8 @@ const MapS={
     rbtn('hangar',80,VH-80,56,'#5c7cfa',IC.hangar,()=>{hush();go(HangarS)});
     rbtn('album',210,VH-80,56,'#f59f00',IC.album,()=>{hush();go(AlbumS)});
     bitko(VW-80,VH-80,.8)},
-  tapBody(k,li,open){const B=BODY[k];if(li<0||!open){if(!open){SFX.lock();say(B.n+'. Tam sa dostaneš neskôr.')}else{say(B.n+'. '+B.f[0])}this.sel=null;return}
+  goNext(){const n=this.nextLeg();if(n<0){say('Navštívil si celú slnečnú sústavu! Ťukni na planétu, kam chceš letieť.');return}this.sel=n;this.selT=0;hush();say(BODY[LEGS[n].to].n+'! Letíme? Ťukni na zelené tlačidlo.')},
+  tapBody(k,li,open){const B=BODY[k];if(k===curLoc()&&this.nextLeg()>=0){this.goNext();return}if(li<0||!open){if(!open){SFX.lock();say(B.n+'. Tam sa dostaneš neskôr.')}else{say(B.n+'. '+B.f[0])}this.sel=null;return}
     this.sel=li;this.selT=0;hush();say(B.n+'! Letíme?')}
 };
 
