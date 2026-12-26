@@ -153,6 +153,11 @@ body.hraj{overflow:hidden;-webkit-user-select:none;user-select:none}
 .hrac.sobr .krok{flex-direction:row;align-items:stretch}
 .hrac.sobr .obraz{display:block;flex:0 0 50%;min-width:0;min-height:0}
 .obraz svg{width:100%;height:100%;display:block}
+/* Asistovaný strečing: hore sval, dole poloha klienta a ruky terapeuta */
+.obraz.spozou{--poza:46%}
+.obraz.spozou>svg{height:calc(100% - var(--poza))}
+.obraz .poza{height:var(--poza);background:var(--panel);border-top:2px solid var(--line);box-sizing:border-box}
+.obraz.spozou .strana{bottom:calc(var(--poza) + 8px)}
 @media (orientation:portrait){
   .hrac.sobr .krok{flex-direction:column}
   .hrac.sobr .obraz{flex:0 0 min(50vh,62%);flex:0 0 min(50dvh,62%)}
@@ -202,7 +207,7 @@ body:not(.velky) .prep-velky,body:not(.hraj) .prep-velky{display:none}
 <div id="domov" class="domov">
   <header class="hlavicka">
     <h1>Masážny prehrávač</h1>
-    <p>Postupy podľa materiálu Masážne postupy – praktická časť (GEC 2026). Každá masáž začína mäkkými a myofasciálnymi technikami na sucho podľa skrípt z kurzu (modrý štítok), potom nasleduje predpísaný postup. Po masáži oblasti nasledujú pasívne strečingy a ťahy (fialový štítok), zoskupené podľa polohy: na bruchu, na chrbte, v sede na záver. Každú pozíciu drž 20 až 30 s, pomaly a bez bolesti. Vyber plán, skontroluj kroky a spusti. Časovač kroku beží potichu; keď uplynie cieľový čas, obrazovka sa zafarbí do jantárova. Plány klientov ukazujú pri každom kroku obrázok tela: žltá oblasť = kde, žlté šípky = smer ťahov, body = tlakové body. Obrázky: OpenStax, Anatomy &amp; Physiology (CC BY 4.0).</p>
+    <p>Postupy podľa materiálu Masážne postupy – praktická časť (GEC 2026). Každá masáž začína mäkkými a myofasciálnymi technikami na sucho podľa skrípt z kurzu (modrý štítok), potom nasleduje predpísaný postup. Po masáži oblasti nasledujú pasívne strečingy a ťahy (fialový štítok), zoskupené podľa polohy: na bruchu, na chrbte, v sede na záver. Asistované strečingy majú kód A01 – A19; dole na obrázku je poloha klienta, modré body sú tvoje ruky. Každú pozíciu drž 20 až 30 s, pomaly a bez bolesti. Vyber plán, skontroluj kroky a spusti. Časovač kroku beží potichu; keď uplynie cieľový čas, obrazovka sa zafarbí do jantárova. Plány klientov ukazujú pri každom kroku obrázok tela: žltá oblasť = kde, žlté šípky = smer ťahov, body = tlakové body. Obrázky: OpenStax, Anatomy &amp; Physiology (CC BY 4.0).</p>
   </header>
   <div id="pokracuj" hidden></div>
   <section class="sekcia"><h2>Bez plánu</h2><div class="zoznam">
@@ -1142,7 +1147,7 @@ const PRAVIDLA = {
 const ID_PODLA_NAZVU = () => Object.fromEntries(PLANY.map(p => [p.nazov, p.id]));
 function autoObraz(k, plan) {
   if (k.v) return k.v;   // ručne nakreslený obrázok má prednosť
-  if (k.kr) return {img: k.im || 'Z', z: k.kr.z, s: k.kr.s, k: k.kr.k};   // ručná kresba hmatu presne podľa popisu
+  if (k.kr) return {img: k.im || 'Z', z: k.kr.z, s: k.kr.s, k: k.kr.k, f: k.kr.f};   // ručná kresba hmatu presne podľa popisu
   if (k.pod) {   // krok zložený z viacerých hmatov: spoj ich oblasti
     const vs = k.pod.filter(x => !x.presun).map(x => autoObraz({...x, h0: x.h0 || k.h0}, plan)).filter(Boolean);
     if (!vs.length) return null;
@@ -2070,6 +2075,185 @@ PLANY.push({
   ], 65 * 60),
 });
 
+/* ---------- Asistované strečingy A01 – A19 (schválil Andrej 26. 12. 2026) ----------
+   Dopĺňajú 15 pasívnych strečingov vyššie, neopakujú ich. Kódy A sú trvalé a nesúvisia s domácimi cvikmi S a P.
+   Postup je vždy rovnaký (postizometrická relaxácia): klient asi 10 s veľmi jemne tlačí proti ruke, vydýchne, povolí, posun po prvý ťah.
+   Obrázok má dve časti: hore sval na tele (atlas), dole poloha klienta s modrými bodmi = ruky terapeuta a žltou šípkou = smer pohybu.
+   Poloha je nakreslená pre PRAVÚ stranu, pre ľavú sa celá zrkadlí. Pohľad zboku: na chrbte je hlava vľavo a na bruchu vpravo,
+   vtedy je bližšia noha pravá. Pohľad zhora na boku: klient leží na ľavom boku, terapeut stojí za jeho chrbtom (dole na kresbe). */
+Object.assign(OBL.S, {
+  zdvihac: {t: [['p', [322, 158, 336, 178, 326, 200, 296, 218, 270, 214, 304, 196, 316, 180]]]},
+  sikme: {t: [['p', [326, 172, 344, 182, 344, 208, 330, 226, 296, 220, 318, 200]]]},
+  malyprsny: {t: [['p', [236, 238, 252, 232, 304, 318, 292, 336, 272, 330]]]},
+  podlopat: {t: [['p', [214, 262, 234, 250, 254, 300, 262, 372, 240, 374, 226, 320]]]},
+  bedrodriek: {t: [['p', [338, 418, 354, 418, 350, 540, 326, 640, 308, 672, 296, 664, 300, 630, 262, 572, 270, 556, 318, 590, 334, 530]]]},
+  priamy: {t: [['p', [268, 592, 292, 596, 318, 730, 312, 850, 290, 850, 276, 740]]]},
+  kratkepritah: {t: [['p', [334, 630, 352, 642, 350, 690, 330, 762, 314, 744, 318, 690]]]},
+  dlhepritah: {t: [['p', [334, 630, 352, 642, 350, 720, 342, 800, 336, 900, 322, 900, 324, 800, 314, 720]]]},
+  bokstehna: {t: [['p', [234, 566, 256, 574, 258, 660, 254, 760, 270, 890, 256, 892, 236, 780, 226, 660]]]},
+  predkolenie: {t: [['p', [258, 930, 304, 940, 312, 1100, 330, 1180, 296, 1210, 286, 1100, 266, 1030]]]},
+});
+Object.assign(OBL.Z, {
+  siroky: {t: [['p', [366, 440, 432, 376, 478, 330, 494, 350, 476, 420, 456, 530, 404, 540, 378, 500]]]},
+  stvorhranny: {t: [['p', [376, 446, 420, 462, 444, 546, 400, 544, 376, 536]]]},
+  bedrodriek: {t: [['p', [362, 420, 380, 420, 392, 520, 440, 560, 442, 600, 424, 672, 408, 664, 404, 610, 372, 540]]]},
+});
+/* Poloha: prvky v súradniciach 0 – 240 × 0 – 124.
+   ['stol', y] stôl zboku · ['doska'] stôl zhora · ['z'|'d'|'t', [x,y,…], hrúbka] bližšia / vzdialenejšia končatina / východisková poloha
+   ['h', x, y, nosX, nosY] hlava a smer nosa · ['v', x, y, r] valček · ['r', x, y, popis, tx, ty, zarovnanie] ruka terapeuta
+   ['s', x1,y1, cx,cy, x2,y2] šípka pohybu · ['p', text, x, y] poznámka. o = pohľad, y = [od, do] výrez. */
+function pozaSVG(z) {
+  const zr = z.s === 'Ľ', X = x => zr ? 240 - x : x, n = ++OBR_N, a = {start: 'end', end: 'start', middle: 'middle'};
+  const cesta = q => { let d = ''; for (let i = 0; i < q.length; i += 2) d += `${i ? 'L' : 'M'}${X(q[i])} ${q[i + 1]}`; return d; };
+  const text = (t, x, y, kot, farba) => `<text x="${X(x)}" y="${y}" text-anchor="${zr ? a[kot || 'middle'] : kot || 'middle'}" fill="${farba}">${esc(t)}</text>`;
+  const dolu = [], telo = [], ruky = [];
+  z.k.forEach(([typ, ...q]) => {
+    if (typ === 'stol') dolu.push(`<rect x="6" y="${q[0]}" width="228" height="6" rx="3" fill="#59646a"/>`);
+    else if (typ === 'sedadlo') dolu.push(`<rect x="${Math.min(X(q[0]), X(q[1]))}" y="${q[2]}" width="${q[1] - q[0]}" height="6" rx="3" fill="#59646a"/>`);
+    else if (typ === 'doska') dolu.push('<rect x="6" y="14" width="228" height="80" rx="8" fill="#252e35"/>');
+    else if (typ === 'v') telo.push(`<circle cx="${X(q[0])}" cy="${q[1]}" r="${q[2]}" fill="#59646a"/>`);
+    else if (typ === 'z' || typ === 'd' || typ === 't') telo.push(`<path d="${cesta(q[0])}" fill="none" stroke="${typ === 'z' ? '#ece6dc' : typ === 'd' ? '#8a9499' : '#59646a'}" stroke-width="${q[1] || 9}" stroke-linecap="round" stroke-linejoin="round"${typ === 't' ? ' stroke-dasharray="1 11"' : ''}/>`);
+    else if (typ === 'h') telo.push(`<path d="M${X(q[0])} ${q[1]}L${X(q[0] + q[2])} ${q[1] + q[3]}" stroke="#ece6dc" stroke-width="5" stroke-linecap="round"/><circle cx="${X(q[0])}" cy="${q[1]}" r="9.5" fill="#ece6dc"/>`);
+    else if (typ === 's') ruky.push(`<path d="M${X(q[0])} ${q[1]}Q${X(q[2])} ${q[3]} ${X(q[4])} ${q[5]}" fill="none" stroke="#ffd84a" stroke-width="3.4" stroke-linecap="round" marker-end="url(#ps${n})"/>`);
+    else if (typ === 'r') ruky.push(`<circle cx="${X(q[0])}" cy="${q[1]}" r="6.5" fill="#4aa3f0" stroke="#0f1316" stroke-width="2"/>${text(q[2], q[3], q[4], q[5], '#8cc8ff')}`);
+    else if (typ === 'p') ruky.push(text(q[0], q[1], q[2], q[3], '#cfc9bf'));
+  });
+  const [y0, y1] = z.y || [0, 124], zhora = z.k.some(q => q[0] === 'doska'), detail = !zhora && !z.k.some(q => q[0] === 'h');
+  ruky.push(`<text x="234" y="${y1 - 3}" text-anchor="end" font-size="7.5" font-weight="400" fill="#8e989d">${zhora ? 'pohľad zhora' : detail ? 'detail ruky' : 'pohľad zboku'}</text>`);
+  return `<svg viewBox="0 ${y0} 240 ${y1 - y0}" role="img" aria-label="Poloha klienta a ruky terapeuta">
+  <defs><marker id="ps${n}" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd84a"/></marker></defs>
+  ${dolu.join('')}${telo.join('')}<g font-size="10" font-weight="700" stroke="#0f1316" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${ruky.join('')}</g></svg>`;
+}
+const LEZI_CHR = [['stol', 88], ['d', [58, 80, 112, 80], 13]];                        // na chrbte zboku, hlava vľavo
+const LEZI_ZHORA = [['doska'], ['d', [118, 46, 164, 45, 206, 45], 9], ['z', [66, 54, 114, 54], 27], ['z', [62, 38, 62, 70], 11]];   // na chrbte zhora
+const NOHA_P = ['z', [118, 62, 164, 63, 206, 63], 9];
+const BOK_ZHORA = [['doska'], ['z', [58, 56, 112, 58], 17], ['h', 36, 54, 1, -11]];   // na ľavom boku zhora, tvárou hore
+const RUKA_DOLE = ['d', [62, 52, 74, 28, 48, 24], 7];
+const POZY = {
+  A01: {y: [0, 104], k: [...LEZI_ZHORA, NOHA_P, ['z', [62, 72, 88, 80, 112, 80], 7], ['z', [56, 52, 46, 46], 8], ['h', 40, 38, 5, -10], ['r', 60, 74, 'plece drž dole', 100, 101], ['s', 72, 74, 82, 73, 92, 72], ['r', 32, 40, 'hlavu veď od pleca', 14, 11, 'start'], ['s', 28, 62, 22, 48, 29, 28]]},
+  A02: {y: [0, 104], k: [...LEZI_ZHORA, NOHA_P, ['z', [62, 72, 88, 80, 112, 80], 7], ['z', [56, 53, 46, 48], 8], ['h', 38, 42, 0, 0], ['r', 66, 64, 'kľúčnu kosť drž', 100, 101], ['r', 30, 46, 'hlavu ukloň', 14, 11, 'start'], ['s', 26, 66, 20, 50, 26, 30]]},
+  A03: {y: [30, 104], k: [...LEZI_CHR, ['z', [112, 80, 160, 80, 204, 80, 206, 68], 9], ['z', [60, 78, 88, 82, 112, 82], 7], ['h', 36, 77, 1, -11], ['r', 28, 86, 'záhlavie drž', 14, 102, 'start'], ['r', 32, 66, 'jemne prikývni', 50, 48, 'start'], ['s', 24, 58, 34, 48, 46, 58]]},
+  A04: {y: [30, 104], k: [...LEZI_CHR, ['z', [112, 80, 160, 80, 204, 80, 206, 68], 9], ['z', [62, 76, 88, 82, 112, 82], 7], ['h', 36, 77, 1, -11], ['r', 60, 70, 'predok pleca tlač k stolu', 74, 52, 'start'], ['s', 60, 40, 60, 48, 60, 57]]},
+  A05: {y: [6, 134], k: [...LEZI_ZHORA, NOHA_P, ['h', 38, 54, 0, 0], ['t', [62, 72, 88, 100, 116, 116], 6], ['z', [62, 72, 88, 100, 60, 118], 8], ['r', 90, 102, 'lakeť drž', 104, 106, 'start'], ['r', 58, 119, 'predlaktie von', 48, 130, 'end'], ['s', 112, 122, 92, 130, 72, 122]]},
+  A06: {y: [30, 122], k: [...LEZI_CHR, ['z', [112, 80, 160, 80, 204, 80, 206, 68], 9], ['t', [62, 78, 88, 82, 114, 83], 6], ['z', [62, 78, 84, 94, 106, 110], 8], ['h', 36, 77, 1, -11], ['r', 60, 70, 'plece drž', 74, 58, 'start'], ['r', 104, 108, 'ruku spusti, dlaň dole', 120, 116, 'start'], ['s', 126, 88, 128, 98, 118, 106]]},
+  A07: {y: [-14, 116], k: [['sedadlo', 62, 170, 88], ['z', [112, 80, 146, 82, 148, 112, 158, 112], 9], ['z', [112, 78, 110, 38], 15], ['h', 112, 17, 11, 1], ['z', [108, 36, 110, -4, 92, 24], 8], ['r', 110, -4, 'lakeť veď dozadu', 124, -4, 'start'], ['r', 100, 58, 'trup drž', 88, 62, 'end'], ['s', 100, -8, 92, -8, 84, -2]]},
+  A08: {y: [26, 116], k: [['z', [20, 58, 84, 58, 148, 58], 13], ['z', [148, 58, 162, 84], 10], ['z', [162, 84, 162, 102], 7], ['p', 'dlaň hore', 112, 44], ['r', 84, 64, 'lakeť vystretý', 84, 84], ['r', 164, 94, 'dlaň a prsty dole', 176, 112], ['s', 182, 58, 188, 74, 180, 90]]},
+  A09: {y: [26, 116], k: [['z', [20, 58, 84, 58, 148, 58], 13], ['z', [148, 58, 162, 84], 10], ['z', [162, 84, 162, 102], 7], ['p', 'dlaň dole', 112, 44], ['r', 84, 64, 'lakeť vystretý', 84, 84], ['r', 168, 84, 'zápästie ohni', 176, 112], ['s', 182, 50, 192, 62, 186, 76]]},
+  A10: {y: [6, 124], k: [...BOK_ZHORA, ['d', [112, 58, 126, 28, 164, 34], 9], ['z', [112, 60, 132, 28, 170, 38], 10], RUKA_DOLE, ['t', [64, 56, 80, 32, 84, 18], 6], ['z', [64, 58, 72, 86, 78, 112], 8], ['r', 116, 66, 'panvu drž', 128, 84, 'start'], ['r', 70, 80, 'ruku otváraj', 58, 104, 'end'], ['s', 96, 30, 112, 62, 92, 104]]},
+  A11: {y: [22, 100], k: [['stol', 88], ['d', [122, 78, 88, 80, 62, 82], 9], ['z', [172, 72, 122, 70], 19], ['z', [122, 68, 88, 72, 62, 76], 10], ['h', 196, 74, 0, 0], ['z', [174, 64, 200, 54, 226, 50], 8], ['r', 122, 60, 'panvu drž', 108, 48], ['r', 214, 52, 'ruku ťahaj', 200, 34], ['s', 196, 42, 212, 38, 230, 38]]},
+  A12: {y: [22, 100], k: [['stol', 88], ['v', 146, 84, 6], ['d', [122, 78, 88, 80, 62, 82], 9], ['z', [172, 72, 122, 70], 19], ['z', [122, 68, 88, 72, 62, 76], 10], ['h', 196, 74, 0, 0], ['r', 158, 61, 'rebrá drž', 196, 42], ['r', 120, 60, 'panvu tlač k nohám', 92, 42], ['s', 112, 54, 102, 54, 90, 58]]},
+  A13: {y: [10, 104], k: [['stol', 88], ['d', [128, 81, 84, 82, 40, 82], 9], ['t', [128, 80, 84, 80], 6], ['z', [182, 79, 128, 79], 15], ['z', [128, 78, 87, 60, 96, 22], 10], ['h', 205, 77, 0, 10], ['r', 130, 70, 'panvu drž na stole', 142, 58, 'start'], ['r', 88, 66, 'stehno dvíhaj', 72, 46, 'end'], ['s', 74, 76, 70, 66, 74, 54]]},
+  A13B: {y: [6, 124], k: [...BOK_ZHORA, RUKA_DOLE, ['d', [112, 56, 80, 28, 112, 20], 9], ['z', [112, 60, 154, 82, 148, 116], 10], ['r', 108, 68, 'panvu drž', 98, 88, 'end'], ['r', 148, 74, 'stehno veď dozadu', 158, 64, 'start'], ['s', 176, 74, 180, 90, 170, 106]]},
+  A13Bv: {y: [6, 124], k: [...BOK_ZHORA, RUKA_DOLE, ['d', [112, 56, 80, 28, 112, 20], 9], ['z', [112, 60, 156, 80, 200, 94], 10], ['r', 108, 68, 'panvu drž', 98, 88, 'end'], ['r', 146, 70, 'nad kolenom, veď dozadu', 232, 46, 'end'], ['s', 172, 58, 184, 72, 182, 104]]},
+  A13Bp: {y: [6, 124], k: [...BOK_ZHORA, RUKA_DOLE, ['d', [112, 54, 158, 46, 202, 44], 9], ['v', 158, 61, 7], ['z', [112, 60, 156, 80, 200, 94], 10], ['r', 108, 68, 'panvu drž', 98, 88, 'end'], ['r', 144, 80, 'nad kolenom, veď dozadu', 146, 108, 'end'], ['s', 184, 64, 194, 72, 194, 80]]},
+  A13Bch: {y: [20, 104], k: [...LEZI_CHR, ['d', [112, 80, 160, 82, 204, 82], 9], ['z', [112, 78, 142, 46, 166, 80, 178, 80], 10], ['z', [60, 78, 88, 82, 112, 82], 7], ['h', 36, 77, 1, -11], ['r', 132, 50, 'drž, nepovoľ', 118, 54, 'end'], ['s', 150, 40, 142, 32, 128, 31], ['p', 'klient tlačí', 158, 40, 'start']]},
+  A14: {y: [6, 124], k: [...BOK_ZHORA, RUKA_DOLE, ['d', [112, 56, 80, 28, 112, 20], 9], ['z', [112, 60, 156, 78, 126, 100], 10], ['r', 106, 68, 'panvu drž', 94, 88, 'end'], ['r', 134, 98, 'pätu k zadku', 104, 118], ['s', 178, 82, 176, 106, 152, 110]]},
+  A15: {y: [6, 124], k: [...LEZI_ZHORA, ['h', 38, 54, 0, 0], ['z', [118, 62, 152, 98, 180, 58], 10], ['r', 116, 42, 'druhú stranu panvy drž', 60, 24, 'start'], ['r', 150, 94, 'koleno spúšťaj', 136, 112, 'end'], ['s', 168, 92, 172, 104, 168, 114]]},
+  A15B: {y: [6, 124], k: [...LEZI_ZHORA, ['h', 38, 54, 0, 0], ['t', [118, 62, 206, 63], 6], ['z', [118, 62, 158, 82, 198, 104], 10], ['r', 116, 42, 'druhú stranu panvy drž', 60, 24, 'start'], ['r', 150, 80, 'nad kolenom veď von', 140, 112, 'end'], ['s', 212, 70, 218, 84, 212, 98]]},
+  A16: {y: [6, 124], k: [...BOK_ZHORA, RUKA_DOLE, ['d', [112, 56, 146, 32, 186, 34], 9], ['z', [112, 60, 156, 82, 200, 102], 10], ['r', 108, 68, 'panvu drž', 98, 88, 'end'], ['r', 146, 80, 'dozadu a dole', 144, 112, 'end'], ['s', 190, 66, 206, 74, 208, 90]]},
+  A17: {y: [20, 104], k: [...LEZI_CHR, ['d', [112, 82, 160, 83, 204, 83], 9], ['v', 154, 76, 9], ['z', [112, 78, 154, 60, 198, 80], 10], ['z', [198, 80, 196, 62], 8], ['z', [60, 78, 88, 82, 112, 82], 7], ['h', 36, 77, 1, -11], ['r', 204, 82, 'pätu drž', 184, 102, 'end'], ['r', 200, 62, 'špičku k hlave', 214, 34, 'end'], ['s', 210, 46, 198, 40, 184, 44]]},
+  A18: {y: [30, 108], k: [...LEZI_CHR, ['d', [112, 82, 160, 83, 200, 83], 9], ['z', [112, 78, 160, 78, 200, 78], 10], ['z', [200, 78, 219, 84], 8], ['z', [60, 78, 88, 82, 112, 82], 7], ['h', 36, 77, 1, -11], ['r', 198, 85, 'pätu drž', 186, 104], ['r', 212, 76, 'priehlavok tlač dole', 192, 48, 'end'], ['s', 210, 52, 224, 56, 228, 68]]},
+  A19: {y: [4, 104], k: [['stol', 88], ['d', [128, 81, 84, 82, 40, 82], 9], ['z', [182, 79, 128, 79], 15], ['z', [128, 80, 84, 80, 84, 40], 10], ['z', [86, 38, 66, 40], 8], ['z', [66, 40, 60, 50], 6], ['h', 205, 77, 0, 10], ['r', 92, 36, 'pätu drž', 106, 34, 'start'], ['r', 60, 44, 'prsty k predkoleniu', 20, 18, 'start'], ['s', 46, 34, 40, 48, 50, 58]]},
+};
+const PIR = t => ` ${t} asi 10 s veľmi jemne, vydýchne a povolí. Posuň po prvý ťah. 2 – 4-krát, bez bolesti.`;
+// kód: [názov, partia, končatina, pohľad, oblasť, kresba na svale (pravá), popis, čo robí klient]
+const ASIST = {
+  A01: ['Zdvíhač lopatky', 'Krk', 'strana', 'S', ['zdvihac'], [['sip', 300, 212, 320, 172]], 'Sadni si za hlavu. Plece drž dole, hlavu predkloň a vytoč od neho.', 'Klient tlačí plece hore k uchu', 'Závrat alebo mravčenie = prestaň.'],
+  A02: ['Šikmé svaly krku', 'Krk', 'strana', 'S', ['sikme'], [['sip', 318, 214, 334, 180]], 'Sadni si za hlavu. Kľúčnu kosť drž dole, hlavu ukloň od nej. Nezakláňaj.', 'Klient tlačí hlavu späť do ruky', 'Závrat alebo mravčenie = prestaň.'],
+  A03: ['Svaly pod záhlavím', 'Krk', null, 'Z', ['zahlavie'], [['sip', 330, 140, 330, 114], ['sip', 388, 140, 388, 114]], 'Sadni si za hlavu. Bradu priveď ku krku malým prikývnutím, hlava ostáva na stole.', 'Klient pozrie hore a zatlačí záhlavím do ruky', 'Závrat = prestaň.'],
+  A04: ['Malý prsný sval', 'Hrudník', 'strana', 'S', ['malyprsny'], [['sip', 290, 318, 246, 244]], 'Stoj pri pleci. Predok pleca tlač jemne k stolu a mierne k uchu, nie na kĺb.', 'Klient tlačí plece hore do ruky', 'Mravčenie v ruke = povoľ.'],
+  A05: ['Podlopatkový sval', 'Rameno', 'HK', 'S', ['podlopat'], [['sip', 250, 360, 224, 268]], 'Lakeť kúsok od tela, ohnutý do pravého uhla. Lakeť drž, predlaktie veď von.', 'Klient tlačí predlaktie dnu', 'Nie po vykĺbení ramena.'],
+  A06: ['Dvojhlavý sval ramena', 'Paža', 'HK', 'S', ['paza'], [['sip', 200, 335, 180, 445]], 'Klient leží pri okraji. Plece drž, vystretú ruku dlaňou dole spusti pod úroveň stola.', 'Klient tlačí ruku hore', 'Ťah vpredu v kĺbe = menej.'],
+  A07: ['Trojhlavý sval ramena', 'Paža', 'HK', 'Z', ['paza'], [['sip', 512, 345, 530, 465]], 'Stoj za klientom. Ruka hore, lakeť ohnutý, lakeť veď dozadu. Trup sa neprehýba.', 'Klient tlačí lakeť dopredu', ''],
+  A08: ['Ohýbače zápästia', 'Predlaktie', 'HK', 'S', ['predlaktie'], [['sip', 172, 490, 104, 625]], 'Lakeť vystretý, dlaň hore. Dlaň a prsty veď dole k zemi.', 'Klient tlačí prsty hore', 'Mravčenie v prstoch = povoľ.'],
+  A09: ['Vystierače zápästia', 'Predlaktie', 'HK', 'Z', ['predlaktie'], [['sip', 536, 505, 596, 625]], 'Lakeť vystretý, dlaň dole. Zápästie ohni dlaňou k predlaktiu.', 'Klient tlačí chrbát ruky hore', ''],
+  A10: ['Hrudná chrbtica', 'Hrudník a chrbát', 'strana', 'Z', ['hrudny'], [['oblúk', 359, 330, 56, 200, 340]], 'Stoj za chrbtom, kolená klienta sú pokrčené vpredu. Panvu drž, hornú ruku otváraj dozadu, hlava ide s ňou.', 'Klient tlačí ruku dopredu', 'Bez trhnutia.'],
+  A11: ['Široký sval chrbta', 'Bok chrbta', 'strana', 'Z', ['siroky'], [['sip', 420, 510, 476, 366]], 'Stoj za chrbtom. Hornú ruku ťahaj nad hlavu, panvu drž.', 'Klient ťahá ruku späť k telu', 'Štípanie v ramene = nižšie.'],
+  A12: ['Štvorhranný driekový sval', 'Driek', 'strana', 'Z', ['stvorhranny'], [['dvoj', 404, 452, 410, 540]], 'Stoj za chrbtom, vankúš pod pás. Rebrá drž, panvu tlač k nohám.', 'Klient ťahá panvu k rebrám', 'Nie pri bolesti do nohy.'],
+  A13: ['Bedrovo-driekový sval', 'Bedro', 'DK', 'Z', ['bedrodriek'], [['sip', 376, 440, 422, 655]], 'Sval leží hlboko vpredu. Panvu drž na stole, stehno s ohnutým kolenom dvíhaj.', 'Klient tlačí stehno k stolu', 'Driek sa neprehýba. Pri bolesti drieku A13B.'],
+  A13B: ['Bedrovo-driekový sval', 'Bedro', 'DK', 'S', ['bedrodriek'], [['sip', 344, 430, 308, 655]], 'Stoj za chrbtom. Spodné koleno je pri hrudi. Panvu drž, horné stehno veď dozadu.', 'Klient tlačí stehno dopredu', 'Driek sa neprehýba.'],
+  A14: ['Priamy sval stehna', 'Stehno spredu', 'DK', 'S', ['priamy'], [['sip', 282, 605, 300, 840]], 'Stoj za chrbtom. Panvu drž, stehno veď dozadu a pätu k zadku.', 'Klient tlačí predkolenie do ruky', 'Nie pri bolesti kolena.'],
+  A15: ['Krátke priťahovače', 'Vnútorná strana stehna', 'DK', 'S', ['kratkepritah'], [['sip', 344, 648, 326, 745]], 'Koleno ohnuté, chodidlo pri druhom kolene. Druhú stranu panvy drž, koleno spúšťaj do strany.', 'Klient tlačí koleno hore', 'Bolesť v slabine = menej.'],
+  A15B: ['Dlhé priťahovače', 'Vnútorná strana stehna', 'DK', 'S', ['dlhepritah'], [['sip', 343, 650, 332, 885]], 'Noha vystretá. Druhú stranu panvy drž, nohu veď do strany, drž ju nad kolenom.', 'Klient tlačí nohu dnu', 'Nie pri bolesti kolena.'],
+  A16: ['Vonkajšia strana bedra', 'Bok stehna', 'DK', 'S', ['bokstehna'], [['sip', 242, 590, 260, 875]], 'Stoj za chrbtom. Panvu drž, hornú vystretú nohu veď dozadu a dole.', 'Klient tlačí nohu hore', 'Nie pri bolesti kolena.'],
+  A17: ['Šikmý sval lýtka', 'Lýtko', 'DK', 'S', ['lytko'], [['dvoj', 300, 945, 300, 1080]], 'Podložka pod koleno, aby bolo mierne pokrčené. Pätu drž, špičku tlač k hlave.', 'Klient tlačí špičku od seba', 'Bolestivé, teplé či opuchnuté lýtko = k lekárovi.'],
+  A18: ['Predkolenie a priehlavok', 'Predkolenie', 'DK', 'S', ['predkolenie'], [['sip', 276, 945, 306, 1180]], 'Pätu drž, priehlavok a prsty tlač dole.', 'Klient ťahá špičku k sebe', ''],
+  A19: ['Klenba chodidla', 'Chodidlo', 'DK', 'Z', ['chodidlo'], [['dvoj', 408, 1165, 408, 1280]], 'Koleno ohnuté, chodidlo hore. Členok ohni a prsty ťahaj k predkoleniu, klenba sa napne.', 'Klient tlačí prsty do ruky', ''],
+};
+/* Krok asistovaného strečingu. s: 'P' / 'Ľ' / undefined (stredová technika). u: {h, d, pir, pozor, preco, poza, t} úpravy pre klienta. */
+function AS(kod, s, u) {
+  u = u || {};
+  const [nazov, oblast, meno, im, z, k, popis, klient, pozor] = ASIST[kod];
+  const strana = s ? `${s === 'P' ? 'Pravá' : 'Ľavá'} ${meno} · ` : '';
+  const upoz = u.pozor == null ? pozor : u.pozor;
+  return {p: `Strečing · ${strana}${oblast}`, h: `${kod} ${nazov}${s ? (s === 'P' ? ' – pravá' : ' – ľavá') : ''}${u.h || ''}`,
+    d: (u.d || popis) + (u.pir || PIR(klient)) + (upoz ? ' ' + upoz : '') + (u.preco ? PRECO(u.preco) : ''),
+    t: u.t || 60, strec: true, im, kr: {z, s, k: s === 'Ľ' ? k.map(p => ['zrk', p]) : k, f: {...POZY[u.poza || kod], s}}};
+}
+const ASO = (kod, u) => [AS(kod, 'P', u), AS(kod, 'Ľ', u)];
+const O_ACH = 'Asistovaný strečing – na chrbte', O_AB = 'Asistovaný strečing – na bruchu', O_AL = 'Asistovaný strečing – na boku', O_AS = 'Asistovaný strečing – v sede';
+const NA_BOK_L = () => P('Otočenie na ľavý bok', 'Kolená pokrčené, vankúš pod hlavu.', 20);
+const NA_BOK_P = () => P('Otočenie na pravý bok', 'Kolená pokrčené, vankúš pod hlavu.', 20);
+
+// Prehľad všetkých techník na učenie: kreslená je pravá strana, vľavo sa robí zrkadlovo
+PLANY.push({
+  id: 'asistovane', skupina: 'partia', nazov: 'Asistované strečingy A01 – A19 (prehľad)',
+  poloha: 'Všetky techniky podľa polohy: na chrbte, v sede, na boku, na bruchu. Na učenie, nie ako jedno sedenie: klientovi najviac 2 až 3, až po zahriatí svalu. Kreslená je pravá strana, ľavá je zrkadlovo. Modré body = tvoje ruky. Nie pri čerstvom zranení, horúcom alebo opuchnutom kĺbe, náhrade bedra bez súhlasu lekára, výraznej osteoporóze a bolesti vystreľujúcej do končatiny.',
+  kroky: [
+    O(O_ACH), AS('A01', 'P'), AS('A02', 'P'), AS('A03'), ...['A04', 'A05', 'A06', 'A08', 'A15', 'A15B', 'A17', 'A18'].map(k => AS(k, 'P')),
+    P('Sed na lehátku', 'Nohy voľne dolu.', 20), O(O_AS), AS('A07', 'P'), AS('A09', 'P'),
+    NA_BOK_L(), O(O_AL), ...['A10', 'A11', 'A12', 'A13B', 'A14', 'A16'].map(k => AS(k, 'P')),
+    P('Ľah na brucho', '', 20), O(O_AB), AS('A13', 'P'), AS('A19', 'P'),
+  ],
+});
+
+/* Zaradenie klientom. Celkový čas plánu ostáva, ostatné kroky sa pomerne skrátia. */
+const zaKrok = (id, re) => { const kk = PODLA_KROKOV(id), i = kk.map(k => !k.oddiel && re.test(k.h)).lastIndexOf(true); if (i < 0) throw new Error('krok ' + id); return i; };
+const PODLA_KROKOV = id => PLANY.find(p => p.id === id).kroky;
+const naKoniec = id => PODLA_KROKOV(id).length - 1;
+// Sabina: pravá lopatka nižšie, preto je pravý zdvíhač lopatky už dlhší a naťahuje sa len náznakom
+VLOZ_STRECING('k001-sabina', [[naKoniec('k001-sabina'), [
+  NA_BOK_L(), O(O_AL), AS('A10', 'P', {preco: 'uvoľní otáčanie hrudníka, na ktorom lopatky ležia.'}),
+  NA_BOK_P(), AS('A10', 'Ľ', {preco: 'obe strany rovnako.'}),
+  P('Ľah na chrbát', 'Sadni si za hlavu.', 20), O(O_ACH),
+  ...ASO('A04', {preco: 'stuhnutý ťahá lopatku dopredu a dole.'}),
+  AS('A01', 'P', {h: ' (veľmi jemne)', d: 'Sadni si za hlavu. Plece len pridrž, netlač ho dole. Hlavu predkloň a vytoč od neho, len po náznak ťahu.', preco: 'pravá lopatka je nižšie, sval je už natiahnutý.'}),
+  AS('A01', 'Ľ', {preco: 'dvíha lopatku a pri stuhnutom krku býva skrátený.'}),
+]]], 15);
+// Katarína: stuhnutý chrbát a krk
+VLOZ_STRECING('k003-katarina', [
+  [zaKrok('k003-katarina', /^7 bodov pod lebkou|^Záverečná efloráž/), [
+    NA_BOK_L(), O(O_AL), AS('A10', 'P', {preco: 'uvoľní otáčanie stuhnutého hrudníka.'}),
+    NA_BOK_P(), AS('A10', 'Ľ', {preco: 'uvoľní otáčanie stuhnutého hrudníka.'})]],
+  [zaKrok('k003-katarina', /^Strečing hlavy do strán/), [
+    ...ASO('A01', {preco: 'ide z krku na lopatku a tuhne pri sedení.'}), AS('A03', undefined, {preco: 'pri stuhnutom krku držia hlavu v predsune.'})]],
+], 15);
+// Michal: bežec, obe nohy
+VLOZ_STRECING('k004-michal', [
+  [zaKrok('k004-michal', /^Otočenie|chrbát/) - 1, [O(O_AB), ...ASO('A13', {preco: 'pri behu dvíha koleno a tuhne.'})]],
+  [naKoniec('k004-michal'), [O(O_ACH), ...ASO('A17', {preco: 'pri behu brzdí a odráža.'}),
+    NA_BOK_L(), O(O_AL), AS('A14', 'P', {preco: 'ide cez bedro aj koleno, pri behu veľa pracuje.'}),
+    NA_BOK_P(), AS('A14', 'Ľ', {preco: 'ide cez bedro aj koleno, pri behu veľa pracuje.'})]],
+], 15);
+// Peter: poškodený meniskus vpravo, koleno sa neohýba ani nekrúti, preto len A13B s vystretým kolenom a rukou nad kolenom
+VLOZ_STRECING('k005-peter', [[naKoniec('k005-peter'), [
+  P('Otočenie na ľavý bok', 'Vankúš medzi kolená, pravé nekrúť. Len ak súhlasil jeho fyzioterapeut, inak ukonči tu.', 30), O(O_AL),
+  AS('A13B', 'P', {h: ' (jemne)', poza: 'A13Bv', d: 'Ľavé koleno je pri hrudi, pravé takmer vystreté. Panvu drž, stehno drž nad kolenom a veď dozadu.', pozor: 'Bolesť v kolene = prestaň.', preco: 'pri krívaní sa bedro skracuje a krok viac zaťaží koleno.'}),
+  P('Otočenie na pravý bok', 'Vankúš medzi kolená, pravé ostáva takmer vystreté.', 30),
+  AS('A13B', 'Ľ', {poza: 'A13Bp', d: 'Pravé koleno dole neohýbaj, ostáva takmer vystreté. Panvu drž, ľavé stehno drž nad kolenom a veď dozadu.', pozor: 'Ak spodné pravé koleno tlačí, prestaň.', preco: 'obe strany rovnako.'}),
+]]], 15);
+// Martin: Bakerova cysta vpravo (koleno sa neohýba do tlaku), podráždené pravé rameno (neleží na ňom), ľavé bedro operované v detstve
+VLOZ_STRECING('k002-martin', [[naKoniec('k002-martin'), [
+  O(O_ACH),
+  AS('A17', 'P', {h: ' (jemne)', pozor: 'Tlak za kolenom = povoľ. Bolestivé, teplé či opuchnuté lýtko = k lekárovi.', preco: 'nejde cez koleno, uvoľní lýtko bez ťahu za cystu.'}),
+  AS('A17', 'Ľ', {preco: 'pri šliapaní pracuje stále.'}),
+  AS('A04', 'P', {h: ' (jemne)', pozor: 'Bolesť v ramene = prestaň.', preco: 'uvoľnený dá šľache pod nadplecím viac miesta.'}),
+  AS('A04', 'Ľ', {preco: 'obe strany rovnako.'}),
+  AS('A13B', 'Ľ', {h: ' (len napätie)', poza: 'A13Bch', t: 45, d: 'Na chrbte, aby neležal na pravom ramene. Ľavé koleno pokrčené, stehno drž.', pir: ' Klient tlačí stehno k hrudi proti tvojej ruke asi 10 s veľmi jemne, vydýchne a povolí. 2 – 3-krát.', pozor: 'Nohu neveď dozadu (bedro operované v detstve).', preco: 'povolí ohýbač bedra bez naťahovania kĺbu.'}),
+  NA_BOK_L(), O(O_AL),
+  AS('A13B', 'P', {poza: 'A13Bv', d: 'Stoj za chrbtom. Ľavé koleno je pokrčené vpredu len po pohodlie, pravé takmer vystreté. Panvu drž, stehno veď dozadu.', pozor: 'Driek sa neprehýba. Pravou rukou sa neopiera.', preco: 'na bicykli je bedro stále ohnuté a sval sa skracuje.'}),
+]]], 15);
+
 PLANY.forEach(p => { if (MAKKE[p.id]) p.makke = [O('Mäkké a myofasciálne techniky (na sucho)'), ...MAKKE[p.id], O('Predpísaný postup')]; });
 
 /* ---------- Rozbalenie plánu na zoznam krokov ---------- */
@@ -2077,16 +2261,17 @@ const PODLA_ID = Object.fromEntries(PLANY.map(p => [p.id, p]));
 const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 const minut = s => Math.round(s / 60) + ' min';
 
-/* ---------- Poloha klienta pri každom kroku: SED, ĽAH na bruchu, ĽAH na chrbte ----------
+/* ---------- Poloha klienta pri každom kroku: SED, ĽAH na bruchu, ĽAH na chrbte, ĽAH na boku ----------
    Začiatočná poloha plánu je tu; presun (P) ju mení podľa textu („… na brucho“, „… na chrbát“, „Sed …“). */
 const POL0 = {
   'chrbat-lah': 'B', 'chrbat-sed': 'S', 'brucho': 'C', 'hrudnik': 'C', 'dk-brucho': 'B', 'dk-chrbat': 'C',
-  'hk-brucho': 'B', 'hk-chrbat': 'C', 'tvar': 'C',
+  'hk-brucho': 'B', 'hk-chrbat': 'C', 'tvar': 'C', 'asistovane': 'C',
   'stala-krk': 'S', 'stala-chrbat': 'B', 'stala-krize': 'B', 'stala-nohy': 'B', 'stala-ruky': 'S', 'stala-telo': 'B',
   'k001-sabina': 'S', 'k002-martin': 'B', 'k003-katarina': 'S', 'k004-michal': 'B', 'k005-peter': 'B',
 };
-const POL_TEXT = {S: ['SED', ''], B: ['ĽAH', 'na bruchu'], C: ['ĽAH', 'na chrbte']};
+const POL_TEXT = {S: ['SED', ''], B: ['ĽAH', 'na bruchu'], C: ['ĽAH', 'na chrbte'], L: ['ĽAH', 'na boku']};
 function polZPresunu(h) {
+  if (/na (ľavý |pravý )?bok/i.test(h)) return 'L';
   if (/na bruch/i.test(h)) return 'B';
   if (/na chrb(át|te)/i.test(h)) return 'C';
   if (/^(sed|posad)/i.test(h)) return 'S';
@@ -2101,7 +2286,7 @@ function priradPolohu(kroky, zac) {
     return {...k, pol: cur};
   });
 }
-const polStitok = pol => pol ? `<span class="pl ${pol === 'S' ? 'sed' : 'lah'}">${POL_TEXT[pol][0]}${pol === 'S' ? '' : ' ' + (pol === 'B' ? 'brucho' : 'chrbát')}</span>` : '';
+const polStitok = pol => pol ? `<span class="pl ${pol === 'S' ? 'sed' : 'lah'}">${POL_TEXT[pol][0]}${pol === 'S' ? '' : ' ' + ({B: 'brucho', C: 'chrbát', L: 'bok'}[pol])}</span>` : '';
 
 function rozbal(plan, sOddielmi) {
   return priradPolohu(rozbal0(plan, sOddielmi), POL0[plan.id]);
@@ -2412,10 +2597,11 @@ function vykresli() {
   const skry = H.trening && !H.odkryte;
   if (skry) { $('hHmat').textContent = 'Aký hmat?'; $('hDetail').textContent = 'Ukáž si ho rukami. Ťukni alebo stlač ďalej a uvidíš odpoveď aj so smermi.'; $('hDetail').hidden = false; }
   let vo = autoObraz(k, plan);
-  if (skry && vo && vo.img) vo = {...vo, t: undefined, k: undefined};
+  if (skry && vo && vo.img) vo = {...vo, t: undefined, k: undefined, f: undefined};
   el.classList.toggle('sobr', !!vo);
+  $('hObraz').classList.toggle('spozou', !!(vo && vo.f));
   $('hObraz').innerHTML = vo ? (vo.img ? atlasSVG(vo) : obrazSVG(vo)) +
-    (skry ? '' : `<div class="znaky">${techniky(k).map(x => `<span class="tech t-${x}">${x}</span>`).join('')}</div>`) + (vo.s ? `<div class="strana">${vo.s}</div>` : '') : '';
+    (skry ? '' : `<div class="znaky">${techniky(k).map(x => `<span class="tech t-${x}">${x}</span>`).join('')}</div>`) + (vo.s ? `<div class="strana">${vo.s}</div>` : '') + (vo.f ? `<div class="poza">${pozaSVG(vo.f)}</div>` : '') : '';
   const pe = $('hPoloha');
   pe.hidden = !k.pol;
   if (k.pol) { pe.className = 'poloha ' + (k.pol === 'S' ? 'sed' : 'lah'); pe.innerHTML = POL_TEXT[k.pol][0] + (POL_TEXT[k.pol][1] ? `<small>${POL_TEXT[k.pol][1]}</small>` : ''); }
