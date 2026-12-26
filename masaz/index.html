@@ -2152,6 +2152,8 @@ const POZY = {
   A15B: {y: [6, 124], k: [...LEZI_ZHORA, ['h', 38, 54, 0, 0], ['t', [118, 62, 206, 63], 6], ['z', [118, 62, 158, 82, 198, 104], 10], ['r', 116, 42, 'druhú stranu panvy drž', 60, 24, 'start'], ['r', 150, 80, 'nad kolenom veď von', 140, 112, 'end'], ['s', 212, 70, 218, 84, 212, 98]]},
   A16: {y: [6, 124], k: [...BOK_ZHORA, RUKA_DOLE, ['d', [112, 56, 146, 32, 186, 34], 9], ['z', [112, 60, 156, 82, 200, 102], 10], ['r', 108, 68, 'panvu drž', 98, 88, 'end'], ['r', 146, 80, 'dozadu a dole', 144, 112, 'end'], ['s', 190, 66, 206, 74, 208, 90]]},
   A17: {y: [20, 104], k: [...LEZI_CHR, ['d', [112, 82, 160, 83, 204, 83], 9], ['v', 154, 76, 9], ['z', [112, 78, 154, 60, 198, 80], 10], ['z', [198, 80, 196, 62], 8], ['z', [60, 78, 88, 82, 112, 82], 7], ['h', 36, 77, 1, -11], ['r', 204, 82, 'pätu drž', 184, 102, 'end'], ['r', 200, 62, 'špičku k hlave', 214, 34, 'end'], ['s', 210, 46, 198, 40, 184, 44]]},
+  A17m: {y: [20, 104], k: [...LEZI_CHR, ['d', [112, 82, 160, 83, 204, 83], 9], ['v', 154, 80, 7], ['z', [112, 78, 154, 68, 198, 79], 10], ['z', [198, 79, 196, 61], 8], ['z', [60, 78, 88, 82, 112, 82], 7], ['h', 36, 77, 1, -11], ['p', 'uterák', 134, 102, 'end'], ['r', 204, 81, 'pätu drž', 186, 102, 'end'], ['r', 200, 61, 'špičku k hlave', 176, 48, 'end'], ['s', 210, 45, 200, 38, 184, 42]]},
+  A12k: {y: [22, 100], k: [['stol', 88], ['d', [122, 80, 88, 82, 58, 82], 8], ['v', 88, 75, 6], ['z', [172, 72, 122, 70], 19], ['z', [122, 68, 88, 66, 58, 72], 10], ['h', 196, 74, 0, 0], ['r', 158, 61, 'rebrá drž', 196, 42], ['r', 120, 60, 'panvu tlač k nohám', 92, 42], ['s', 112, 54, 102, 50, 90, 53], ['p', 'vankúš', 88, 98]]},
   A18: {y: [30, 108], k: [...LEZI_CHR, ['d', [112, 82, 160, 83, 200, 83], 9], ['z', [112, 78, 160, 78, 200, 78], 10], ['z', [200, 78, 219, 84], 8], ['z', [60, 78, 88, 82, 112, 82], 7], ['h', 36, 77, 1, -11], ['r', 198, 85, 'pätu drž', 186, 104], ['r', 212, 76, 'priehlavok tlač dole', 192, 48, 'end'], ['s', 210, 52, 224, 56, 228, 68]]},
   A19: {y: [4, 104], k: [['stol', 88], ['d', [128, 81, 84, 82, 40, 82], 9], ['z', [182, 79, 128, 79], 15], ['z', [128, 80, 84, 80, 84, 40], 10], ['z', [86, 38, 66, 40], 8], ['z', [66, 40, 60, 50], 6], ['h', 205, 77, 0, 10], ['r', 92, 36, 'pätu drž', 106, 34, 'start'], ['r', 60, 44, 'prsty k predkoleniu', 20, 18, 'start'], ['s', 46, 34, 40, 48, 50, 58]]},
 };
@@ -2235,11 +2237,17 @@ VLOZ_STRECING('k004-michal', [
     NA_BOK_L(), O(O_AL), AS('A14', 'P', {preco: 'ide cez bedro aj koleno, pri behu veľa pracuje.'}),
     NA_BOK_P(), AS('A14', 'Ľ', {preco: 'ide cez bedro aj koleno, pri behu veľa pracuje.'})]],
 ], 15);
-// Peter: poškodený meniskus vpravo, koleno sa neohýba ani nekrúti, preto len A13B s vystretým kolenom a rukou nad kolenom
+// Peter: poškodený meniskus vpravo, koleno sa viac neohýba ani nekrúti. A13B s vystretým kolenom a rukou nad kolenom.
+// A17 a A12 doplnené 26. 12. 2026 na Andrejovu žiadosť: A17 s uterákom, koleno len mierne pokrčené; A12 s vankúšom medzi kolenami, bez ťahu za nohu.
 VLOZ_STRECING('k005-peter', [[naKoniec('k005-peter'), [
-  P('Otočenie na ľavý bok', 'Vankúš medzi kolená, pravé nekrúť. Len ak súhlasil jeho fyzioterapeut, inak ukonči tu.', 30), O(O_AL),
-  AS('A13B', 'P', {h: ' (jemne)', poza: 'A13Bv', d: 'Ľavé koleno je pri hrudi, pravé takmer vystreté. Panvu drž, stehno drž nad kolenom a veď dozadu.', pozor: 'Bolesť v kolene = prestaň.', preco: 'pri krívaní sa bedro skracuje a krok viac zaťaží koleno.'}),
+  O(O_ACH),
+  AS('A17', 'P', {h: ' (jemne)', poza: 'A17m', d: 'Pod koleno zrolovaný uterák, len mierne pokrčené, viac ho neohýbaj. Pätu drž, špičku tlač k hlave.', pozor: 'Bolesť v kolene = prestaň. Bolestivé, teplé či opuchnuté lýtko = k lekárovi.', preco: 'pri šetrení kolena lýtko tuhne, tento sval cez koleno nejde.'}),
+  AS('A17', 'Ľ', {poza: 'A17m', d: 'Pod koleno zrolovaný uterák, len mierne pokrčené. Pätu drž, špičku tlač k hlave.', preco: 'ľavá noha nesie viac váhy.'}),
+  P('Otočenie na ľavý bok', 'Vankúš medzi kolená, pravé nekrúť.', 30), O(O_AL),
+  AS('A12', 'P', {poza: 'A12k', d: 'Stoj za chrbtom, vankúš medzi kolenami. Rebrá drž, panvu tlač k nohám. Za nohu neťahaj.', pozor: 'Bolesť v kolene alebo do nohy = prestaň.', preco: 'pri krívaní dvíha panvu a tuhne.'}),
+  AS('A13B', 'P', {h: ' (jemne)', poza: 'A13Bv', d: 'Ľavé koleno je pri hrudi, pravé takmer vystreté. Panvu drž, stehno drž nad kolenom a veď dozadu.', pozor: 'Bolesť v kolene = prestaň. Najlepšie po súhlase jeho fyzioterapeuta.', preco: 'pri krívaní sa bedro skracuje a krok viac zaťaží koleno.'}),
   P('Otočenie na pravý bok', 'Vankúš medzi kolená, pravé ostáva takmer vystreté.', 30),
+  AS('A12', 'Ľ', {poza: 'A12k', d: 'Stoj za chrbtom, vankúš medzi kolenami. Rebrá drž, panvu tlač k nohám. Za nohu neťahaj.', pozor: 'Ak spodné pravé koleno tlačí, prestaň.', preco: 'obe strany rovnako.'}),
   AS('A13B', 'Ľ', {poza: 'A13Bp', d: 'Pravé koleno dole neohýbaj, ostáva takmer vystreté. Panvu drž, ľavé stehno drž nad kolenom a veď dozadu.', pozor: 'Ak spodné pravé koleno tlačí, prestaň.', preco: 'obe strany rovnako.'}),
 ]]], 15);
 // Martin: Bakerova cysta vpravo (koleno sa neohýba do tlaku), podráždené pravé rameno (neleží na ňom), ľavé bedro operované v detstve
