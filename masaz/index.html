@@ -2075,7 +2075,8 @@ PLANY.push({
   ], 65 * 60),
 });
 
-/* ---------- Asistované strečingy A01 – A19 (schválil Andrej 26. 12. 2026) ----------
+/* ---------- Asistované strečingy A01 – A21 (A01 – A19 schválil Andrej 26. 12. 2026, A20 a A21 pridané 27. 12. 2026 podľa jeho fotiek) ----------
+   A20 = rotácia drieku cez pokrčenú nohu, nedávať do plánu spolu s STR.rotacia ani s A21. A21 = poloha „Chicago“, len pomaly, bez nárazu.
    Dopĺňajú 15 pasívnych strečingov vyššie, neopakujú ich. Kódy A sú trvalé a nesúvisia s domácimi cvikmi S a P.
    Postup je vždy rovnaký (postizometrická relaxácia): klient asi 10 s veľmi jemne tlačí proti ruke, vydýchne, povolí, posun po prvý ťah.
    Obrázok má dve časti: hore sval na tele (atlas), dole poloha klienta s modrými bodmi = ruky terapeuta a žltou šípkou = smer pohybu.
@@ -2091,6 +2092,8 @@ Object.assign(OBL.S, {
   kratkepritah: {t: [['p', [334, 630, 352, 642, 350, 690, 330, 762, 314, 744, 318, 690]]]},
   dlhepritah: {t: [['p', [334, 630, 352, 642, 350, 720, 342, 800, 336, 900, 322, 900, 324, 800, 314, 720]]]},
   bokstehna: {t: [['p', [234, 566, 256, 574, 258, 660, 254, 760, 270, 890, 256, 892, 236, 780, 226, 660]]]},
+  boktrupu: {t: [['p', [240, 392, 282, 412, 284, 470, 272, 548, 246, 556, 252, 480]]]},
+  bokpanvy: {t: [['p', [244, 552, 272, 552, 262, 650, 240, 668, 228, 620]]]},
   predkolenie: {t: [['p', [258, 930, 304, 940, 312, 1100, 330, 1180, 296, 1210, 286, 1100, 266, 1030]]]},
 });
 Object.assign(OBL.Z, {
@@ -2156,6 +2159,8 @@ const POZY = {
   A12k: {y: [22, 100], k: [['stol', 88], ['d', [122, 80, 88, 82, 58, 82], 8], ['v', 88, 75, 6], ['z', [172, 72, 122, 70], 19], ['z', [122, 68, 88, 66, 58, 72], 10], ['h', 196, 74, 0, 0], ['r', 158, 61, 'rebrá drž', 196, 42], ['r', 120, 60, 'panvu tlač k nohám', 92, 42], ['s', 112, 54, 102, 50, 90, 53], ['p', 'vankúš', 88, 98]]},
   A18: {y: [30, 108], k: [...LEZI_CHR, ['d', [112, 82, 160, 83, 200, 83], 9], ['z', [112, 78, 160, 78, 200, 78], 10], ['z', [200, 78, 219, 84], 8], ['z', [60, 78, 88, 82, 112, 82], 7], ['h', 36, 77, 1, -11], ['r', 198, 85, 'pätu drž', 182, 104, 'end'], ['r', 212, 76, 'priehlavok tlač dole', 192, 48, 'end'], ['s', 210, 52, 224, 56, 228, 68]]},
   A19: {y: [4, 104], k: [['stol', 88], ['d', [128, 81, 84, 82, 40, 82], 9], ['z', [182, 79, 128, 79], 15], ['z', [128, 80, 84, 80, 84, 40], 10], ['z', [86, 38, 66, 40], 8], ['z', [66, 40, 60, 50], 6], ['h', 205, 77, 0, 10], ['r', 92, 36, 'pätu drž', 106, 34, 'start'], ['r', 60, 44, 'prsty k predkoleniu', 20, 18, 'start'], ['s', 46, 34, 40, 48, 50, 58]]},
+  A20: {y: [0, 112], k: [['doska'], ['d', [116, 48, 162, 48, 206, 50], 9], ['z', [66, 54, 112, 54], 27], ['z', [62, 38, 62, 70], 11], ['z', [62, 72, 86, 82, 108, 80], 7], ['h', 38, 54, 0, 0], ['z', [114, 58, 150, 26, 184, 40], 10], ['r', 62, 72, 'plece drž na stole', 100, 106], ['r', 142, 32, 'nad kolenom veď cez telo', 128, 11], ['s', 158, 82, 176, 70, 168, 54]]},
+  A21: {y: [0, 112], k: [['doska'], ['d', [116, 46, 162, 52, 204, 66], 9], ['z', [118, 60, 162, 66, 202, 80], 9], ['z', [70, 62, 92, 55, 114, 53], 25], ['z', [58, 50, 70, 78], 11], ['z', [58, 50, 42, 52, 42, 66], 7], ['z', [70, 78, 54, 88, 42, 80], 7], ['h', 42, 73, 0, 0], ['r', 114, 64, 'panvu drž', 116, 106], ['r', 72, 76, 'lopatku pomaly k sebe', 20, 11, 'start'], ['s', 88, 84, 98, 58, 84, 34]]},
 };
 const PIR = t => ` ${t} asi 10 s veľmi jemne, vydýchne a povolí. Posuň po prvý ťah. 2 – 4-krát, bez bolesti.`;
 // kód: [názov, partia, končatina, pohľad, oblasť, kresba na svale (pravá), popis, čo robí klient]
@@ -2180,6 +2185,8 @@ const ASIST = {
   A16: ['Vonkajšia strana bedra', 'Bok stehna', 'DK', 'S', ['bokstehna'], [['sip', 242, 590, 260, 875]], 'Stoj za chrbtom. Panvu drž, hornú vystretú nohu veď dozadu a dole.', 'Klient tlačí nohu hore', 'Nie pri bolesti kolena.'],
   A17: ['Šikmý sval lýtka', 'Lýtko', 'DK', 'S', ['lytko'], [['dvoj', 300, 945, 300, 1080]], 'Podložka pod koleno, aby bolo mierne pokrčené. Pätu drž, špičku tlač k hlave.', 'Klient tlačí špičku od seba', 'Bolestivé, teplé či opuchnuté lýtko = k lekárovi.'],
   A18: ['Predkolenie a priehlavok', 'Predkolenie', 'DK', 'S', ['predkolenie'], [['sip', 276, 945, 306, 1180]], 'Pätu drž, priehlavok a prsty tlač dole.', 'Klient ťahá špičku k sebe', ''],
+  A20: ['Driek a sedací sval', 'Driek', 'strana', 'S', ['boktrupu', 'bokpanvy'], [['sip', 300, 850, 440, 800]], 'Stoj na opačnej strane. Plece drž na stole, pokrčenú nohu chyť nad kolenom a pomaly ju veď cez telo k sebe.', 'Klient tlačí koleno späť hore', 'Bez trhnutia. Bolesť v kríži alebo do nohy = prestaň.'],
+  A21: ['Driek a bok trupu', 'Driek', 'strana', 'S', ['boktrupu'], [['sip', 246, 300, 330, 268]], 'Stoj na opačnej strane. Nohy a trup klienta ukloň od seba, ruky má za krkom. Panvu drž na stole, lopatku pomaly priťahuj k sebe.', 'Klient tlačí plece späť k stolu', 'Pomaly, NIKDY nárazom. Bolesť v kríži alebo do nohy = prestaň.'],
   A19: ['Klenba chodidla', 'Chodidlo', 'DK', 'Z', ['chodidlo'], [['dvoj', 408, 1165, 408, 1280]], 'Koleno ohnuté, chodidlo hore. Členok ohni a prsty ťahaj k predkoleniu, klenba sa napne.', 'Klient tlačí prsty do ruky', ''],
 };
 /* Krok asistovaného strečingu. s: 'P' / 'Ľ' / undefined (stredová technika). u: {h, d, pir, pozor, preco, poza, t} úpravy pre klienta. */
@@ -2199,10 +2206,10 @@ const NA_BOK_P = () => P('Otočenie na pravý bok', 'Kolená pokrčené, vankú�
 
 // Prehľad všetkých techník na učenie: kreslená je pravá strana, vľavo sa robí zrkadlovo
 PLANY.push({
-  id: 'asistovane', skupina: 'partia', nazov: 'Asistované strečingy A01 – A19 (prehľad)',
+  id: 'asistovane', skupina: 'partia', nazov: 'Asistované strečingy A01 – A21 (prehľad)',
   poloha: 'Všetky techniky podľa polohy: na chrbte, v sede, na boku, na bruchu. Na učenie, nie ako jedno sedenie: klientovi najviac 2 až 3, až po zahriatí svalu. Kreslená je pravá strana, ľavá je zrkadlovo. Modré body = tvoje ruky. Nie pri čerstvom zranení, horúcom alebo opuchnutom kĺbe, náhrade bedra bez súhlasu lekára, výraznej osteoporóze a bolesti vystreľujúcej do končatiny.',
   kroky: [
-    O(O_ACH), AS('A01', 'P'), AS('A02', 'P'), AS('A03'), ...['A04', 'A05', 'A06', 'A08', 'A15', 'A15B', 'A17', 'A18'].map(k => AS(k, 'P')),
+    O(O_ACH), AS('A01', 'P'), AS('A02', 'P'), AS('A03'), ...['A04', 'A05', 'A06', 'A08', 'A20', 'A21', 'A15', 'A15B', 'A17', 'A18'].map(k => AS(k, 'P')),
     P('Sed na lehátku', 'Nohy voľne dolu.', 20), O(O_AS), AS('A07', 'P'), AS('A09', 'P'),
     NA_BOK_L(), O(O_AL), ...['A10', 'A11', 'A12', 'A13B', 'A14', 'A16'].map(k => AS(k, 'P')),
     P('Ľah na brucho', '', 20), O(O_AB), AS('A13', 'P'), AS('A19', 'P'),
@@ -2233,7 +2240,8 @@ VLOZ_STRECING('k003-katarina', [
 // Michal: bežec, obe nohy
 VLOZ_STRECING('k004-michal', [
   [zaKrok('k004-michal', /^Otočenie|chrbát/) - 1, [O(O_AB), ...ASO('A13', {preco: 'pri behu dvíha koleno a tuhne.'})]],
-  [naKoniec('k004-michal'), [NA_BOK_L(), O(O_AL), AS('A14', 'P', {preco: 'ide cez bedro aj koleno, pri behu veľa pracuje.'}),
+  [naKoniec('k004-michal'), [O(O_ACH), ...ASO('A20', {preco: 'pri behu driek a sedací sval stále držia panvu a tuhnú.'}),
+    NA_BOK_L(), O(O_AL), AS('A14', 'P', {preco: 'ide cez bedro aj koleno, pri behu veľa pracuje.'}),
     NA_BOK_P(), AS('A14', 'Ľ', {preco: 'ide cez bedro aj koleno, pri behu veľa pracuje.'})]],
 ], 15);
 // Peter: poškodený meniskus vpravo, koleno sa viac neohýba ani nekrúti. A13B s vystretým kolenom a rukou nad kolenom.
