@@ -2075,9 +2075,9 @@ PLANY.push({
   ], 65 * 60),
 });
 
-/* ---------- Asistované strečingy A01 – A22 (A01 – A19 schválil Andrej 26. 12. 2026, A20 až A22 pridané 27. 12. 2026 podľa jeho fotiek) ----------
+/* ---------- Asistované strečingy A01 – A21 (A01 – A19 schválil Andrej 26. 12. 2026, A20 a A21 pridané 27. 12. 2026 podľa jeho fotiek) ----------
    A20 = rotácia drieku cez pokrčenú nohu, nedávať do plánu spolu s STR.rotacia ani s A21. A21 = poloha „Chicago“, len pomaly, bez nárazu.
-   A22 = horný trapéz v ľahu na boku, nedávať do plánu spolu s STR.trapez.
+   Kód A22 sa nepoužíva (bola to masážna technika, je v prehľade „masazne-techniky“), ďalší voľný je A23.
    Dopĺňajú 15 pasívnych strečingov vyššie, neopakujú ich. Kódy A sú trvalé a nesúvisia s domácimi cvikmi S a P.
    Postup je vždy rovnaký (postizometrická relaxácia): klient asi 10 s veľmi jemne tlačí proti ruke, vydýchne, povolí, posun po prvý ťah.
    Obrázok má dve časti: hore sval na tele (atlas), dole poloha klienta s modrými bodmi = ruky terapeuta a žltou šípkou = smer pohybu.
@@ -2161,7 +2161,7 @@ const POZY = {
   A12k: {y: [22, 100], k: [['stol', 88], ['d', [122, 80, 88, 82, 58, 82], 8], ['v', 88, 75, 6], ['z', [172, 72, 122, 70], 19], ['z', [122, 68, 88, 66, 58, 72], 10], ['h', 196, 74, 0, 0], ['r', 158, 61, 'rebrá drž', 196, 42], ['r', 120, 60, 'panvu tlač k nohám', 92, 42], ['s', 112, 54, 102, 50, 90, 53], ['p', 'vankúš', 88, 98]]},
   A18: {y: [30, 108], k: [...LEZI_CHR, ['d', [112, 82, 160, 83, 200, 83], 9], ['z', [112, 78, 160, 78, 200, 78], 10], ['z', [200, 78, 219, 84], 8], ['z', [60, 78, 88, 82, 112, 82], 7], ['h', 36, 77, 1, -11], ['r', 198, 85, 'pätu drž', 182, 104, 'end'], ['r', 212, 76, 'priehlavok tlač dole', 192, 48, 'end'], ['s', 210, 52, 224, 56, 228, 68]]},
   A19: {y: [4, 104], k: [['stol', 88], ['d', [128, 81, 84, 82, 40, 82], 9], ['z', [182, 79, 128, 79], 15], ['z', [128, 80, 84, 80, 84, 40], 10], ['z', [86, 38, 66, 40], 8], ['z', [66, 40, 60, 50], 6], ['h', 205, 77, 0, 10], ['r', 92, 36, 'pätu drž', 106, 34, 'start'], ['r', 60, 44, 'prsty k predkoleniu', 20, 18, 'start'], ['s', 46, 34, 40, 48, 50, 58]]},
-  A22: {y: [16, 100], k: [['stol', 88], ['d', [122, 78, 88, 80, 62, 82], 9], ['z', [172, 72, 122, 70], 19], ['z', [122, 68, 88, 72, 62, 76], 10], ['h', 197, 74, 0, 0], ['z', [170, 63, 144, 57, 122, 60], 8], ['r', 168, 58, 'plece veď k nohám', 104, 34], ['r', 185, 67, 'pri krku drž', 206, 48], ['s', 162, 46, 148, 40, 128, 45]]},
+  trapezBok: {y: [16, 100], k: [['stol', 88], ['d', [122, 78, 88, 80, 62, 82], 9], ['z', [172, 72, 122, 70], 19], ['z', [122, 68, 88, 72, 62, 76], 10], ['h', 197, 74, 0, 0], ['z', [170, 63, 144, 57, 122, 60], 8], ['r', 164, 58, 'plece drž', 136, 42], ['r', 180, 65, 'tri k uchu', 208, 38], ['s', 170, 46, 184, 44, 193, 56]]},
   A20: {y: [0, 112], k: [['doska'], ['d', [116, 48, 162, 48, 206, 50], 9], ['z', [66, 54, 112, 54], 27], ['z', [62, 38, 62, 70], 11], ['z', [62, 72, 86, 82, 108, 80], 7], ['h', 38, 54, 0, 0], ['z', [114, 58, 150, 26, 184, 40], 10], ['r', 62, 72, 'plece drž na stole', 100, 106], ['r', 142, 32, 'nad kolenom veď cez telo', 128, 11], ['s', 158, 82, 176, 70, 168, 54]]},
   A21: {y: [0, 112], k: [['doska'], ['d', [116, 46, 162, 52, 204, 66], 9], ['z', [118, 60, 162, 66, 202, 80], 9], ['z', [70, 62, 92, 55, 114, 53], 25], ['z', [58, 50, 70, 78], 11], ['z', [58, 50, 42, 52, 42, 66], 7], ['z', [70, 78, 54, 88, 42, 80], 7], ['h', 42, 73, 0, 0], ['r', 114, 64, 'panvu drž', 116, 106], ['r', 72, 76, 'lopatku pomaly k sebe', 20, 11, 'start'], ['s', 88, 84, 98, 58, 84, 34]]},
 };
@@ -2190,7 +2190,6 @@ const ASIST = {
   A18: ['Predkolenie a priehlavok', 'Predkolenie', 'DK', 'S', ['predkolenie'], [['sip', 276, 945, 306, 1180]], 'Pätu drž, priehlavok a prsty tlač dole.', 'Klient ťahá špičku k sebe', ''],
   A20: ['Driek a sedací sval', 'Driek', 'strana', 'S', ['boktrupu', 'bokpanvy'], [['sip', 300, 850, 440, 800]], 'Stoj na opačnej strane. Plece drž na stole, pokrčenú nohu chyť nad kolenom a pomaly ju veď cez telo k sebe.', 'Klient tlačí koleno späť hore', 'Bez trhnutia. Bolesť v kríži alebo do nohy = prestaň.'],
   A21: ['Driek a bok trupu', 'Driek', 'strana', 'S', ['boktrupu'], [['sip', 246, 300, 330, 268]], 'Stoj na opačnej strane. Nohy a trup klienta ukloň od seba, ruky má za krkom. Panvu drž na stole, lopatku pomaly priťahuj k sebe.', 'Klient tlačí plece späť k stolu', 'Pomaly, NIKDY nárazom. Bolesť v kríži alebo do nohy = prestaň.'],
-  A22: ['Horný trapéz na boku', 'Krk a plece', 'strana', 'Z', ['hornytrapez'], [['sip', 500, 236, 500, 318]], 'Stoj za chrbtom. Hornú ruku klienta si polož na predlaktie, plece chyť zhora a pomaly ho veď od ucha k nohám. Druhou rukou drž pri krku.', 'Klient tlačí plece hore k uchu', 'Neťahaj za ruku, netlač na bok krku. Bolesť v ramene alebo mravčenie = prestaň.'],
   A19: ['Klenba chodidla', 'Chodidlo', 'DK', 'Z', ['chodidlo'], [['dvoj', 408, 1165, 408, 1280]], 'Koleno ohnuté, chodidlo hore. Členok ohni a prsty ťahaj k predkoleniu, klenba sa napne.', 'Klient tlačí prsty do ruky', ''],
 };
 /* Krok asistovaného strečingu. s: 'P' / 'Ľ' / undefined (stredová technika). u: {h, d, pir, pozor, preco, poza, t} úpravy pre klienta. */
@@ -2210,13 +2209,24 @@ const NA_BOK_P = () => P('Otočenie na pravý bok', 'Kolená pokrčené, vankú�
 
 // Prehľad všetkých techník na učenie: kreslená je pravá strana, vľavo sa robí zrkadlovo
 PLANY.push({
-  id: 'asistovane', skupina: 'partia', nazov: 'Asistované strečingy A01 – A22 (prehľad)',
+  id: 'asistovane', skupina: 'partia', nazov: 'Asistované strečingy A01 – A21 (prehľad)',
   poloha: 'Všetky techniky podľa polohy: na chrbte, v sede, na boku, na bruchu. Na učenie, nie ako jedno sedenie: klientovi najviac 2 až 3, až po zahriatí svalu. Kreslená je pravá strana, ľavá je zrkadlovo. Modré body = tvoje ruky. Nie pri čerstvom zranení, horúcom alebo opuchnutom kĺbe, náhrade bedra bez súhlasu lekára, výraznej osteoporóze a bolesti vystreľujúcej do končatiny.',
   kroky: [
     O(O_ACH), AS('A01', 'P'), AS('A02', 'P'), AS('A03'), ...['A04', 'A05', 'A06', 'A08', 'A20', 'A21', 'A15', 'A15B', 'A17', 'A18'].map(k => AS(k, 'P')),
     P('Sed na lehátku', 'Nohy voľne dolu.', 20), O(O_AS), AS('A07', 'P'), AS('A09', 'P'),
-    NA_BOK_L(), O(O_AL), ...['A22', 'A10', 'A11', 'A12', 'A13B', 'A14', 'A16'].map(k => AS(k, 'P')),
+    NA_BOK_L(), O(O_AL), ...['A10', 'A11', 'A12', 'A13B', 'A14', 'A16'].map(k => AS(k, 'P')),
     P('Ľah na brucho', '', 20), O(O_AB), AS('A13', 'P'), AS('A19', 'P'),
+  ],
+});
+
+// Masážne techniky, ktoré Andrej pridáva z videí (nie strečing). Do plánov klientov len na jeho pokyn alebo novému klientovi.
+PLANY.push({
+  id: 'masazne-techniky', skupina: 'partia', nazov: 'Ďalšie masážne techniky (prehľad)',
+  poloha: 'Techniky na učenie, nie ako jedno sedenie. Kreslená je pravá strana, ľavá je zrkadlovo. Modré body = tvoje ruky.',
+  kroky: [
+    O('Na boku'),
+    {...S('Pravá strana · Krk a plece', 'Trenie trapézu na boku', 'Prečo: uvoľní stuhnutý horný trapéz, plece je pri tom podržané a sval povolený. Stoj za chrbtom, hornú ruku klienta si polož na predlaktie a plece drž. Druhou rukou tri trapéz: plece → ucho, pomaly. Netlač na bok ani prednú stranu krku. Bolesť v ramene alebo mravčenie = prestaň.', 120),
+      im: 'Z', kr: {z: ['hornytrapez'], s: 'P', k: [['sip', 488, 246, 414, 222], ['sip', 394, 204, 377, 150]], f: {...POZY.trapezBok, s: 'P'}}},
   ],
 });
 
@@ -2282,7 +2292,7 @@ const minut = s => Math.round(s / 60) + ' min';
    Začiatočná poloha plánu je tu; presun (P) ju mení podľa textu („… na brucho“, „… na chrbát“, „Sed …“). */
 const POL0 = {
   'chrbat-lah': 'B', 'chrbat-sed': 'S', 'brucho': 'C', 'hrudnik': 'C', 'dk-brucho': 'B', 'dk-chrbat': 'C',
-  'hk-brucho': 'B', 'hk-chrbat': 'C', 'tvar': 'C', 'asistovane': 'C',
+  'hk-brucho': 'B', 'hk-chrbat': 'C', 'tvar': 'C', 'asistovane': 'C', 'masazne-techniky': 'L',
   'stala-krk': 'S', 'stala-chrbat': 'B', 'stala-krize': 'B', 'stala-nohy': 'B', 'stala-ruky': 'S', 'stala-telo': 'B',
   'k001-sabina': 'S', 'k002-martin': 'B', 'k003-katarina': 'S', 'k004-michal': 'B', 'k005-peter': 'B',
 };
