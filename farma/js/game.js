@@ -19,7 +19,7 @@
 
   /* ---------- HUD pre úlohy ---------- */
   var UI = P.UI; UI.fade = function () { cls($('fade'), 'go1'); }; UI.warn = function () { cls($('warn'), 'go1'); }; UI.pop = function (t) { $('pop').textContent = t; cls($('pop'), 'go1'); }; UI.coin = function (n) { $('cn').textContent = '🪙 ' + n; };
-  UI.stage = function (i, s) { $('steps').style.display = s.length > 1 ? '' : 'none'; $('steps').innerHTML = s.map(function (q, k) { return '<span class="' + (k < i ? 'ok' : k === i ? 'on' : '') + '">' + P.ST[q[0]].ic + '</span>'; }).join(''); mapF = null; lastG = ''; hT = 0; };
+  UI.stage = function (i, s) { $('steps').style.display = s.length > 1 ? '' : 'none'; $('steps').innerHTML = s.map(function (q, k) { return '<span class="' + (k < i ? 'ok' : k === i ? 'on' : '') + '">' + (q[0] === 'stado' && P.ANI[q[1].an] || P.ST[q[0]].ic) + '</span>'; }).join(''); mapF = null; lastG = ''; hT = 0; };
 
   /* ---------- ovládanie ---------- */
   var S = P.S2 = { x: 0, y: 0, id: null, x0: 0, y0: 0 }, st = $('stick'), kn = st.firstElementChild, keys = {}, hold = false, holdT = 0, rub = null; function R() { return innerHeight < 520 ? 52 : 64; }

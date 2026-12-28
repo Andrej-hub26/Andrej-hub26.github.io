@@ -7,7 +7,9 @@
   function corral(x, z, r, ga) { var b = new P.Builder(), n = 18, i, L = []; for (i = 0; i <= n; i++) { var a = ga + .45 + (6.283 - .9) * i / n; L.push([x + Math.sin(a) * r, z + Math.cos(a) * r]); } for (i = 0; i <= n; i++) { var p = L[i], y = W.H(p[0], p[1]); b.add(G.box, 0xe8dcc0, p[0], y + .65, p[1], 0, 0, 0, .16, 1.4, .16); if (i) { var q = L[i - 1], l = Math.hypot(p[0] - q[0], p[1] - q[1]); for (var h = 0; h < 2; h++) b.add(G.box, 0xe8dcc0, (p[0] + q[0]) / 2, y + .55 + h * .5, (p[1] + q[1]) / 2, 0, Math.atan2(-(p[1] - q[1]), p[0] - q[0]), 0, l, .13, .07); } } var m = new T.Mesh(b.build(), P.mat.prop); m.castShadow = true; return M.add(m); }
 
   /* ===== zaháňanie stáda so psom ===== */
+  P.ANI = { ovca: '🐑', krava: '🐄', hus: '🦆', koza: '🐐', kon: '🐎', prasa: '🐖' };
   ST.stado = { ic: '🐑', init: function (s, a) {
+    s.ic = P.ANI[a.an] || s.ic;
     var k = a.an || 'ovca', n = a.n || 8, i, c = inPlot(a.i, a.j, 60, 30), pc = inPlot(a.i, a.j, 60, 72), R = 7 + n * .16; s.g = M.herd(k, n); s.d = M.herd('pes', 1); W.setPlot(a.i, a.j, { k: 'm', trees: [] }); W.plot(a.i, a.j).tr = []; W.stream(c.x, c.z, 1); for (i = 0; i < n; i++) { var an = i * 2.4, q = inPlot(a.i, a.j, 60 + Math.cos(an) * (8 + i * (a.spread || 1.6)), 32 + Math.sin(an) * (6 + i * .9)); s.g.L.push({ x: q.x, z: q.z, yaw: rnd(0, 6), ph: rnd(0, 6), vx: 0, vz: 0, s: rnd(.92, 1.08) }); }
     var ga = Math.atan2(c.x - pc.x, c.z - pc.z); corral(pc.x, pc.z, R, ga); M.beam(pc.x, pc.z, 3.5, 0x60e060); M.useV('stvorkolka'); var V = M.V, st = inPlot(a.i, a.j, 60, 4); V.place(st.x, st.z, W.yawAt(a.i, a.j)); s.d.L.push({ x: st.x + 3, z: st.z, yaw: 0, ph: 0, am: 0 }); s.in = 0; s.n = n; s.par = 40 + n * 4; s.dog = 0; var gate = { x: pc.x + Math.sin(ga) * R, z: pc.z + Math.cos(ga) * R }, flee = k === 'hus' || k === 'sliepka' ? 7 : 11, fast = k === 'kon' ? 8 : k === 'krava' ? 4.5 : 6;
     s.tick = function (dt) {
