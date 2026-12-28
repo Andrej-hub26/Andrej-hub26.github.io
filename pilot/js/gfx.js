@@ -11,9 +11,9 @@
   P.Builder.prototype.add = function (g, color, x, y, z, rx, ry, rz, sx, sy, sz, snow) {
     if (sx === undefined || sx === null) sx = 1; if (sy === undefined || sy === null) sy = sx; if (sz === undefined || sz === null) sz = sx;
     _m.compose(_t.set(x || 0, y || 0, z || 0), _q.setFromEuler(_e.set(rx || 0, ry || 0, rz || 0)), _s.set(sx, sy, sz)); _nm.getNormalMatrix(_m);
-    var P = g.attributes.position, N = g.attributes.normal, c = color.isColor ? color : P.col(color), w = P.SNOWC, n = P.count, k;
+    var PO = g.attributes.position, N = g.attributes.normal, c = color.isColor ? color : P.col(color), w = P.SNOWC, n = PO.count, k;
     for (k = 0; k < n; k++) {
-      _v.fromBufferAttribute(P, k).applyMatrix4(_m); this.p.push(_v.x, _v.y, _v.z);
+      _v.fromBufferAttribute(PO, k).applyMatrix4(_m); this.p.push(_v.x, _v.y, _v.z);
       _v.fromBufferAttribute(N, k).applyMatrix3(_nm).normalize(); this.n.push(_v.x, _v.y, _v.z);
       var a = snow ? P.smooth(snow - .15, snow + .1, _v.y) : 0;
       this.c.push(c.r + (w.r - c.r) * a, c.g + (w.g - c.g) * a, c.b + (w.b - c.b) * a);

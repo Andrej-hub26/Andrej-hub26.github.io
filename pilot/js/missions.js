@@ -218,8 +218,8 @@
     poziar: { n: 'Lesný požiar', ic: '🔥', tag: 'vd', lv: 2 }, zachrana: { n: 'Záchrana', ic: '🚁', tag: 'vr', lv: 2 }, preteky: { n: 'Letecké preteky', ic: '🏁', tag: 'ak', lv: 3 }, burka: { n: 'Lieky cez búrku', ic: '⛈️', tag: 'os', lv: 4 },
     nahanacka: { n: 'Vzdušný pirát', ic: '🥷', tag: 'ak', lv: 4 }, zeriav: { n: 'Stavba veže', ic: '🏗️', tag: 'vr', lv: 5 }, motor: { n: 'Bez motora', ic: '🪂', tag: 'os', lv: 6 }, lod: { n: 'Lietadlová loď', ic: '🚢', tag: 'ak', lv: 6 }, velka: { n: 'Veľká misia', ic: '🏆', tag: '', lv: 5 }
   };
-  P.level = function (p) { p = p || P.me(); return 1 + Math.floor(Math.sqrt(p.xp / 3)); };
-  P.lvXp = function (l) { return 3 * (l - 1) * (l - 1); };
+  P.level = function (p) { p = p || P.me(); return 1 + Math.floor(Math.sqrt(p.xp / 1.6)); };
+  P.lvXp = function (l) { return 1.6 * (l - 1) * (l - 1); };
   function near(cur, r) { var o = []; for (var i = -1; i <= 1; i++) for (var j = -1; j <= 1; j++) if (i || j) { var s = W.site(cur.i + i, cur.j + j); o.push(s); } var sn = P.me().seen; o.sort(function (a, b) { return (sn[a.key] ? 1 : 0) + r() * .9 - (sn[b.key] ? 1 : 0) - r() * .9; }); return o; }
   function carrier(r, cur) { var w = W.findWater(cur.x, cur.z, 330, 1200, 5200); if (!w) return null; var a = r() * 6.28; return { x: w.x, z: w.z, ang: a, dx: -Math.sin(a), dz: -Math.cos(a), nx: Math.cos(a), nz: -Math.sin(a), h: 14.2, len: 330, w: 42, name: 'lietadlová loď', deck: 1 }; }
   P.gen = function (ty, seed, cur) {

@@ -30,13 +30,13 @@ P.rng = function (seed) {
 };
 
 P.makeNoise = function (seed) {
-  var rnd = P.rng(seed), P = new Float32Array(256 * 256);
-  for (var i = 0; i < P.length; i++) P[i] = rnd() * 2 - 1;
+  var rnd = P.rng(seed), Q = new Float32Array(256 * 256);
+  for (var i = 0; i < Q.length; i++) Q[i] = rnd() * 2 - 1;
   function n(x, z) {
     var ix = Math.floor(x), iz = Math.floor(z), fx = x - ix, fz = z - iz;
     var ux = fx * fx * (3 - 2 * fx), uz = fz * fz * (3 - 2 * fz);
     var x0 = ix & 255, x1 = (ix + 1) & 255, z0 = (iz & 255) << 8, z1 = ((iz + 1) & 255) << 8;
-    var a = P[z0 | x0], b = P[z0 | x1], c = P[z1 | x0], d = P[z1 | x1];
+    var a = Q[z0 | x0], b = Q[z0 | x1], c = Q[z1 | x0], d = Q[z1 | x1];
     return a + (b - a) * ux + (c - a) * uz + (a - b - c + d) * ux * uz;
   }
   n.fbm = function (x, z, oct) {
