@@ -110,17 +110,17 @@ P.initMats = function () {
     return m;
   }
   function waterMat() {
-    var m = new T.MeshBasicMaterial({ color: 0xffffff }); P.U.deep = { value: new T.Color(.02, .09, .13) }; P.U.wave = { value: 1 };
+    var m = new T.MeshBasicMaterial({ color: 0xffffff }); P.U.deep = { value: new T.Color(.02, .09, .13) }; P.U.wave = { value: 1 }; P.U.cam = { value: new T.Vector3() }; // three.js neposiela cameraPosition do MeshBasicMaterial
     m.onBeforeCompile = function (s) {
-      var U = P.U; s.uniforms.n_ = U.noise; s.uniforms.t_ = U.time; s.uniforms.sun_ = U.sunDir; s.uniforms.sc_ = U.sunCol; s.uniforms.sk_ = U.sky; s.uniforms.hz_ = U.fogC; s.uniforms.dp_ = U.deep; s.uniforms.wv_ = U.wave;
+      var U = P.U; s.uniforms.n_ = U.noise; s.uniforms.t_ = U.time; s.uniforms.sun_ = U.sunDir; s.uniforms.sc_ = U.sunCol; s.uniforms.sk_ = U.sky; s.uniforms.hz_ = U.fogC; s.uniforms.dp_ = U.deep; s.uniforms.wv_ = U.wave; s.uniforms.cam_ = U.cam;
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;uniform sampler2D n_;uniform float t_,wv_;uniform vec3 sun_,sc_,sk_,hz_,dp_;')
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;uniform sampler2D n_;uniform float t_,wv_;uniform vec3 sun_,sc_,sk_,hz_,dp_,cam_;')
         .replace('#include <output_fragment>', [
-          'vec3 V=cameraPosition-vW;float d=length(V);V/=d;',
+          'vec3 V=cam_-vW;float d=length(V);V/=d;',
           'vec2 a=texture2D(n_,vW.xz*.011+t_*vec2(.012,.007)).xy-.5;vec2 b=texture2D(n_,vW.xz*.043-t_*vec2(.02,.031)).xy-.5;vec2 c=texture2D(n_,vW.xz*.0017+t_*.0015).xy-.5;',
           'float k=1./(1.+d*.0016);vec3 N=normalize(vec3((a.x+b.x*k)*.42*wv_+c.x*.12,1.,(a.y+b.y*k)*.42*wv_+c.y*.12));',
           'float fr=.03+.97*pow(1.-max(dot(V,N),0.),5.);fr=min(fr,.62);vec3 R=reflect(-V,N);',
-          'vec3 sky=mix(hz_*hz_*vec3(.6,.74,.86),sk_,smoothstep(0.,.45,R.y));vec3 col=mix(dp_*(.7+.6*texture2D(n_,vW.xz*.0009).b),sky,fr);',
+          'vec3 sky=mix(hz_*hz_*vec3(.72,.85,.95),sk_,smoothstep(0.,.45,R.y));vec3 col=mix(dp_*(.7+.6*texture2D(n_,vW.xz*.0009).b),sky,fr);',
           'float sp=pow(max(dot(R,sun_),0.),220.);col+=sc_*sp*2.2+sc_*pow(max(dot(R,sun_),0.),18.)*.07;',
           'float fo=smoothstep(.72,.86,texture2D(n_,vW.xz*.02+t_*.01).b+(wv_-1.)*.09)*k;col+=vec3(.5)*fo*wv_*.5;',
           'outgoingLight=col;','#include <output_fragment>'].join('\n'));

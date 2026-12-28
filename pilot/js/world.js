@@ -254,7 +254,7 @@
     else if (ty === 'dino') { var dc = 0x5c8a4a; b.add(G.box, 0x9a948a, 0, 1, 0, 0, 0, 0, 40, 6, 70); b.add(G.sphH, dc, 0, 26, 0, 0, 0, 0, 11, 12, 19); [[-6, -10], [6, -10], [-6, 10], [6, 10]].forEach(function (q) { b.add(G.cyl, dc, q[0], 12, q[1], 0, 0, 0, 3.6, 22, 3.6); }); for (i = 0; i < 9; i++) { b.add(G.sph, dc, 0, 32 + i * 4.6, -14 - i * 2.4 + i * i * .1, 0, 0, 0, 6 - i * .4, 5.5 - i * .3, 6 - i * .4); b.add(G.sph, dc, 0, 25 - i * 2.4, 17 + i * 4.6, 0, 0, 0, 7 - i * .7, 6.4 - i * .62, 6); } b.add(G.sph, dc, 0, 74, -34, .2, 0, 0, 4, 3.6, 7.4); b.add(G.sphL, 0x111111, 3.3, 76, -36, 0, 0, 0, .9); b.add(G.sphL, 0x111111, -3.3, 76, -36, 0, 0, 0, .9); }
     else if (ty === 'raketa') { b.add(G.box, 0x8a8d90, 0, 1, 0, 0, 0, 0, 70, 5, 70); b.add(G.cyl, 0xf6f6f4, 0, 42, 0, 0, 0, 0, 6.5, 74, 6.5); b.add(new T.CylinderGeometry(.5, 6.5, 17, 14), 0xd8342c, 0, 87, 0);[-1, 1].forEach(function (s) { b.add(G.cyl, 0xe87a2a, s * 9.6, 30, 0, 0, 0, 0, 3.2, 50, 3.2); b.add(G.cone, 0xf6f6f4, s * 9.6, 59, 0, 0, 0, 0, 3.2, 9, 3.2); }); b.add(G.cyl, 0x222428, 0, 55, 0, 0, 0, 0, 6.6, 3, 6.6); b.add(G.box, 0xc8382c, 24, 46, 0, 0, 0, 0, 7, 92, 7); for (i = 0; i < 4; i++) b.add(G.box, 0xc8382c, 15, 25 + i * 18, 0, 0, 0, 0, 14, 1.6, 2); }
     else if (ty === 'balony') for (i = 0; i < 6; i++) { var bl = new P.Builder(), c1 = [0xe8483a, 0xf6c22e, 0x3a8ee0, 0x55b84a, 0xb04ac8, 0xf08a2a][i], c2 = [0xffffff, 0xe8483a, 0xf6c22e, 0xffffff, 0xf6c22e, 0x3a5ae0][i]; for (a = 0; a < 12; a++) { bl.add(new T.SphereGeometry(1, 3, 10, a * Math.PI / 6, Math.PI / 6, 0, 2.2), a % 2 ? c1 : c2, 0, 12, 0, 0, 0, 0, 12, 14, 12); bl.add(new T.CylinderGeometry(9.7, 2.4, 9, 2, 1, true, a * Math.PI / 6, Math.PI / 6), a % 2 ? c1 : c2, 0, -.6, 0); } bl.add(G.box, 0x7a5230, 0, -10, 0, 0, 0, 0, 3.4, 3, 3.4); var bo = new T.Mesh(bl.build(), P.mat.paint); bo.position.set((r() - .5) * 260, 60 + r() * 130, (r() - .5) * 260); o.add(bo); l.spin.push([bo, 'y', .05]); (l.bal = l.bal || []).push([bo, bo.position.y, r() * 6]); }
-    if (b.v) { var m = new T.Mesh(b.build(), P.mat.prop); m.castShadow = true; o.add(m); } if (bb.v) { m = new T.Mesh(bb.build(), P.mat.bld); m.castShadow = true; o.add(m); }
+    if (b.v) { var m = new T.Mesh(b.build(), ty === 'plachetnica' ? P.mat.paint : P.mat.prop); m.castShadow = true; o.add(m); } if (bb.v) { m = new T.Mesh(bb.build(), P.mat.bld); m.castShadow = true; o.add(m); }
     o.rotation.y = ['majak', 'balony', 'veterniky', 'sopka'].indexOf(ty) >= 0 ? 0 : r() * 6; W.root.add(o);
   }
   function dropO(o) { W.root.remove(o); o.traverse(function (m) { if (m.geometry && !m.geometry.keep) m.geometry.dispose(); if (m.material && m.material.map && m.isMesh && !m.material.keep && m.material !== P.mat.bld) { m.material.map.dispose(); m.material.dispose(); } }); }
@@ -281,7 +281,7 @@
 
   /* ---------- denná doba a počasie ---------- */
   var TOD = {
-    den: { top: 0x2766b4, mid: 0x5f9cd8, hor: 0xc4dbea, sun: 0xfff0d8, si: 2.5, amb: 0xa8c4e4, gr: 0x7a7458, ai: .95, el: .85, st: 0, cl: 0xffffff, cd: 0x9fb0c8, ex: 1 },
+    den: { top: 0x2766b4, mid: 0x5f9cd8, hor: 0xc4dbea, sun: 0xfff0d8, si: 2.2, amb: 0xa8c4e4, gr: 0x7a7458, ai: .95, el: .85, st: 0, cl: 0xffffff, cd: 0x9fb0c8, ex: 1 },
     rano: { top: 0x3f6cae, mid: 0x9fb4d0, hor: 0xf6d3b0, sun: 0xffcf98, si: 2.2, amb: 0xb4bcd8, gr: 0x7a6650, ai: .8, el: .3, st: 0, cl: 0xfff0e0, cd: 0xa898b0, ex: 1 },
     vecer: { top: 0x32406e, mid: 0xa26a78, hor: 0xf7a560, sun: 0xff9c50, si: 2.3, amb: 0x9c90b8, gr: 0x6a5048, ai: .72, el: .17, st: .15, cl: 0xffc9a0, cd: 0x7c6484, ex: 1 },
     noc: { top: 0x050a1c, mid: 0x0d1936, hor: 0x1e3050, sun: 0x9db8ee, si: .55, amb: 0x4a64a0, gr: 0x1c2434, ai: .55, el: .7, st: 1, cl: 0x33425e, cd: 0x141c30, ex: 1 }
@@ -318,7 +318,7 @@
   };
   W.reset = function (x, z) { W.clouds.reset(x, z); P.PA.clear(); P.PG.clear(); };
   W.update = function (dt, cam, focus, vel) {
-    P.U.time.value += dt; var p = cam.position, t = P.U.time.value; W.water.position.set(p.x, 0, p.z); W.sky.position.copy(p);
+    P.U.time.value += dt; var p = cam.position, t = P.U.time.value; W.water.position.set(p.x, 0, p.z); P.U.cam.value.copy(p); W.sky.position.copy(p);
     W.sun.target.position.copy(focus); W.sun.position.copy(focus).addScaledVector(P.U.sunDir.value, 450); W.clouds.update(dt, p); P.PA.update(dt); P.PG.update(dt);
     if (W.sq && W.sq.length) { var s = W.sq.shift(); if (!s.o) buildSite(s); }
     for (var k in W.sites) { s = W.sites[k]; var l = s.lm; if (!l.o || !s.o) continue; if (Math.abs(l.x - p.x) > 5000 || Math.abs(l.z - p.z) > 5000) continue; l.spin.forEach(function (q) { q[0].rotation[q[1]] += q[2] * dt; }); if (l.bal) l.bal.forEach(function (b) { b[0].position.y = b[1] + Math.sin(t * .25 + b[2]) * 9; }); if (l.smoke && Math.random() < dt * 5) P.PA.add(l.x, l.h + l.smoke, l.z, 5, 16, 0, 9, 40, 170, .33, .31, .32, .6); if (l.flame && Math.random() < dt * 14) P.PG.add(l.x + (Math.random() - .5) * 3, l.h + 62, l.z + 40, 3, 9, 0, .9, 9, 3, 1, .5, .15, .9); if (l.lamp && W.mLight.visible && Math.random() < dt * 20) P.PG.add(l.x + Math.sin(t) * 4, l.h + l.lamp, l.z + Math.cos(t) * 4, 0, 0, 0, .25, 26, 40, 1, .95, .7, .5 + .5 * Math.sin(t * 2)); }
