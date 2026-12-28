@@ -81,24 +81,25 @@
     if (F.heli) {
       if (Math.abs(a) > 1.2 && d > 12) { ap.sx = -Math.sign(a); ap.sy = 0; } else { ap.sx = d < 4 ? 0 : C(-a * 1.8, -1, 1); ap.sy = d < 2 ? 0 : C(d / 60 - F.v / F.vm * .55, -.6, 1) * Math.max(0, Math.cos(a * 1.4)); } ap.thr = o.thr !== undefined ? o.thr : .38; ap.d = d; return ap;
     }
-    if (F.ext) { if (d > Rt * 3.1 || Math.abs(a) < .5) F.ext = false; } else if (Math.abs(a) > .75 && d < Rt * 1.9 && !o.noExt) F.ext = true;
+    if (F.ext) { if (d > Rt * (o.far || 3.6) || Math.abs(a) < .5) F.ext = false; } else if (Math.abs(a) > .75 && d < Rt * 1.9 && !o.noExt) F.ext = true;
     ap.sx = F.ext ? 0 : C(-a * 2.4 + 0, -1, 1);
     var g = o.low ? 0 : Math.max(F.ahead(5) + 75, F.ahead(2.5) + 95), y = Math.max(ty, g), sl = Math.atan2(y - F.pos.y, C(d, 160, 420)); if (F.ext) sl = Math.max(sl, Math.atan2(g - F.pos.y, 160), 0);
     ap.sy = C(sl / .5 * 1.25, -1, 1); if (ap.sy > .5) ap.sx *= .75; ap.thr = o.thr !== undefined ? o.thr : .9; ap.d = d; return ap;
   };
 
   /* ---------- kamera ---------- */
-  var cp = new T.Vector3(), cl = new T.Vector3(), tv = new T.Vector3(), yawS = 0, pitS = 0, shk = new T.Vector3();
+  var cp = new T.Vector3(), cl = new T.Vector3(), tv = new T.Vector3(), yawS = 0, pitS = 0, dk = 0, shk = new T.Vector3();
   F.camera = function (dt, cam, asp) {
     var o = F.o, L = Math.max(F.sp.L, (F.sp.w ? F.sp.w.s : 10) * .85), d = L * 1.45 + 5.5; if (F.snap) { yawS = F.yaw; pitS = F.pitch; } var kk = F.snap ? 1e3 : 1;
     yawS += P.wrapA(F.yaw - yawS) * (1 - Math.exp(-3.4 * dt * kk)); var pc = F.trick && F.trick.k === 'loop' ? 0 : P.wrapA(F.pitch); pitS = P.damp(pitS, pc, 2.6 * kk, dt);
+    dk = P.damp(dk, F.dn ? 1 : 0, 2 * kk, dt);
     F.shake = Math.max(0, (F.shake || 0) - dt * 1.6); var sh = F.shake * .8 + (F.turb || 0) * .16 + (F.ground && F.v > 5 && F.sf === 'land' ? .12 : 0) + (F.ground ? Math.min(.05, F.v * .001) : 0), t = P.U.time.value; shk.set(Math.sin(t * 43) * sh, Math.sin(t * 51 + 1) * sh, Math.sin(t * 38 + 2) * sh);
     var ck = F.cam === 1 && !(F.dead > 0); o.visible = !ck; var fv = 58;
     if (ck) { cam.position.set(F.sp.eye[0] * .4, F.sp.eye[1], F.sp.eye[2]).applyEuler(o.rotation).add(F.pos).addScaledVector(shk, .25); cam.quaternion.copy(o.quaternion); fv = 64; }
     else if (F.cam === 2) { cp.set(-Math.sin(yawS + 1.25), .12, -Math.cos(yawS + 1.25)).multiplyScalar(d * 1.05).add(F.pos); cp.y = Math.max(cp.y, W.G(cp.x, cp.z) + 2); cam.position.copy(cp).add(shk); cam.up.set(0, 1, 0); cam.lookAt(F.pos); }
     else {
-      var c = Math.cos(pitS * .75), back = d * (1 + .12 * C(F.v / (F.vm || 60), 0, 1)); cp.set(Math.sin(yawS) * c, -Math.sin(pitS * .75) + (F.ground ? .24 : .27), Math.cos(yawS) * c).multiplyScalar(back).add(F.pos); var g = F.surf(cp.x, cp.z) + 1.8; F.surf(F.pos.x, F.pos.z); if (cp.y < g) cp.y = g;
-      cam.position.copy(cp).add(shk); cl.set(-Math.sin(yawS), Math.sin(pitS * .8), -Math.cos(yawS)).multiplyScalar(d * 1.6).add(F.pos); cl.y += L * .1; cam.up.set(Math.sin(F.roll * .28) * Math.cos(yawS) * -1, 1, Math.sin(F.roll * .28) * Math.sin(yawS)); cam.lookAt(cl); fv = 56 + 10 * C(F.v / 110, 0, 1);
+      var c = Math.cos(pitS * .75), back = d * (1 + .12 * C(F.v / (F.vm || 60), 0, 1)); cp.set(Math.sin(yawS) * c, -Math.sin(pitS * .75) + (F.ground ? .24 : .27) + dk * .62, Math.cos(yawS) * c).multiplyScalar(back).add(F.pos); var g = F.surf(cp.x, cp.z) + 1.8; F.surf(F.pos.x, F.pos.z); if (cp.y < g) cp.y = g;
+      cam.position.copy(cp).add(shk); cl.set(-Math.sin(yawS), Math.sin(pitS * .8), -Math.cos(yawS)).multiplyScalar(d * (1.6 - 1.5 * dk)).add(F.pos); cl.y += L * .1 - dk * 7; cam.up.set(Math.sin(F.roll * .28) * Math.cos(yawS) * -1, 1, Math.sin(F.roll * .28) * Math.sin(yawS)); cam.lookAt(cl); fv = 56 + 10 * C(F.v / 110, 0, 1);
     }
     if (asp < 1.45) fv += 4; if (Math.abs(cam.fov - fv) > .05) { cam.fov = P.damp(cam.fov, fv, 3, dt); cam.updateProjectionMatrix(); } F.snap = false; cam.updateMatrixWorld();
   };

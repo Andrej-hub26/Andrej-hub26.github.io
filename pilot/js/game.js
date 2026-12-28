@@ -65,7 +65,7 @@
   function card(m) { cm = m; pl = fit(m); var me = P.me(); pi = Math.max(0, pl.indexOf(me.plane)); if (pl.indexOf(me.plane) < 0 && !P.easy()) pi = pl.length - 1; $('cE').textContent = m.ics ? m.ics.join(' ') : m.ic + (m.e2 || ''); $('cT').textContent = m.say; show('sCard'); pick(0); P.say(m.say); }
   function pick(d) { pi = (pi + d + pl.length) % pl.length; var id = pl[pi], s = P.spec(id), own = P.easy() || P.me().own.indexOf(id) >= 0; $('cPn').innerHTML = s.n + '<small>' + (own ? 'moje lietadlo' : 'požičané') + '</small>'; $('cL').style.visibility = $('cR').style.visibility = pl.length > 1 ? '' : 'hidden'; F.setPlane(id); F.onStart(P.cur); }
   function fly(m) {
-    P.A.musicOff(); F.setPlane(m.pid !== undefined ? m.pid : pl[pi]); m.pid = F.sp.id; F.assist = P.easy() ? 1 : P.level() < 7 ? 1 : 0; F.cam = 0; F.onStart(P.cur); W.env(m.tod, m.wx); lever = 0; go = false; hotT = 0; mode = 'fly'; show('hud'); $('lev').style.display = $('bTrick').style.display = $('ins').style.display = P.easy() ? 'none' : ''; if (F.heli) $('bTrick').style.display = 'none'; $('calm').style.display = m.pax && !P.easy() ? 'block' : 'none'; M.start(m); if (!P.easy()) { P.A.radio(); }
+    P.A.musicOff(); F.setPlane(m.pid !== undefined ? m.pid : pl[pi]); m.pid = F.sp.id; F.assist = P.easy() ? 1 : P.level() < 7 ? 1 : 0; F.cam = 0; F.onStart(P.cur); W.env(m.tod, m.wx); lever = 0; go = false; hotT = 0; mode = 'fly'; $('ins').style.opacity = 1; show('hud'); $('lev').style.display = $('bTrick').style.display = $('ins').style.display = P.easy() ? 'none' : ''; if (F.heli) $('bTrick').style.display = 'none'; $('calm').style.display = m.pax && !P.easy() ? 'block' : 'none'; M.start(m); if (!P.easy()) { P.A.radio(); }
   }
   P.fly = fly; P.home = home; P.card = card;
   P.finish = function () {
@@ -83,7 +83,7 @@
   on('pGo', function () { mode = 'fly'; show('hud'); }); on('pH', function () { M.stop(); var s = W.byKey(P.me().cur); site(s, function () { home(); }); }); on('pR', function () { var m = M.m; M.stop(); if (m.free) { site(P.cur, function () { fly(m); }); return; } var f = P.gen(m.ty, m.seed, P.cur) || m; f.pid = m.pid; site(P.cur, function () { fly(f); }); });
   function sett() { var s = P.SAVE.set;[['pM', '🎵', s.music], ['pI', '↕️', s.inv], ['pT', '📱', s.tilt]].forEach(function (q) { $(q[0]).textContent = q[1]; $(q[0]).style.opacity = q[2] ? 1 : .4; }); }
   on('bSet', function () { mode = 'set'; sett(); show('sPau'); }); on('pM', function () { var s = P.SAVE.set; s.music = !s.music; P.store(); sett(); }); on('pI', function () { var s = P.SAVE.set; s.inv = !s.inv; P.store(); sett(); P.say(s.inv ? 'Ovládanie ako v pravom lietadle: potiahni k sebe a stúpaš.' : 'Prst hore, lietadlo hore.'); }); on('pT', function () { tiltOn(!P.SAVE.set.tilt); sett(); P.say(P.SAVE.set.tilt ? 'Lietadlo riadiš nakláňaním.' : 'Lietadlo riadiš prstom.'); });
-  $('pGo').addEventListener('click', function () { if (mode === 'fly' && !M.on) { mode = 'home'; show('sHome'); } }); on('bCam', function () { F.cam = (F.cam + 1) % 3; F.snap = true; });
+  $('pGo').addEventListener('click', function () { if (mode === 'fly' && !M.on) { mode = 'home'; show('sHome'); } }); on('bCam', function () { F.cam = (F.cam + 1) % 3; F.snap = true; $('ins').style.opacity = F.cam === 1 ? 0 : 1; });
 
   /* ---------- hangár ---------- */
   var hi = 0, UPS = [['speed', '⚡', 'Motor'], ['turn', '🌀', 'Obratnosť'], ['tank', '💧', 'Nádrž'], ['comfort', '🛋️', 'Pohodlie']];
@@ -95,7 +95,7 @@
     var u = $('hUp'); u.innerHTML = ''; if (!P.easy()) UPS.forEach(function (q) { var n = me.up[q[0]], c = upCost(n), e = document.createElement('button'); e.className = me.coins < c ? 'no' : ''; e.innerHTML = '<span>' + q[1] + ' ' + n + '</span><span>🪙 ' + c + '</span>'; e.addEventListener('click', function () { if (me.coins < c) { P.A.nope(); P.say(q[2] + '. Treba viac mincí.'); return; } me.coins -= c; me.up[q[0]]++; P.store(); P.A.buy(); P.say(q[2] + ' je lepší.'.replace('lepší', q[0] === 'comfort' ? 'lepšie' : q[0] === 'speed' ? 'silnejší' : 'lepšia')); F.setPlane(hi); F.sync(); hangar(); }); u.appendChild(e); });
   }
   function hgo(d) { hi = C(hi + d, 0, P.easy() ? 9 : maxId()); F.setPlane(hi); F.onStart(P.cur); hangar(); P.say(P.spec(hi).n); }
-  on('bHan', function () { hi = P.me().plane; mode = 'hangar'; show('sHan'); hgo(0); }); on('hL', function () { hgo(-1); }); on('hR', function () { hgo(1); }); on('hB', function () { home(); });
+  on('bHan', function () { hi = P.me().plane; mode = 'hangar'; orb = .42; W.env('den', 'jasno'); show('sHan'); hgo(0); }); on('hL', function () { hgo(-1); }); on('hR', function () { hgo(1); }); on('hB', function () { home(); });
   on('hBuy', function () { var me = P.me(), s = P.spec(hi); if (P.easy() || me.own.indexOf(hi) >= 0) { me.plane = hi; P.store(); hangar(); P.A.good(); return; } if (me.coins < s.price) { P.A.nope(); P.say('Ešte treba našetriť mince.'); return; } me.coins -= s.price; me.own.push(hi); me.plane = hi; P.store(); P.A.buy(); P.A.fanfare(); P.say('Máš nové lietadlo! Volá sa ' + s.n + '.'); hangar(); });
 
   /* ---------- album ---------- */

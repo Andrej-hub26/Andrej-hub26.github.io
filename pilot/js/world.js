@@ -158,7 +158,7 @@
       if (cur.step()) { c = W.chunks[cur.k]; if (c) killC(c); W.chunks[cur.k] = cur; W.root.add(cur.o); cur.H = cur.Tm = cur.D = null; cur = null; }
     }
     // stromy len blízko
-    for (k in W.chunks) { c = W.chunks[k]; if (c.tr) { var X = (c.cx + .5) * CH - x, Z = (c.cz + .5) * CH - z, vis = X * X + Z * Z < 6.2e6; for (var g = 0; g < c.tr.length; g++) c.tr[g].visible = vis && c.o.visible; } }
+    for (k in W.chunks) { c = W.chunks[k]; if (c.tr) { var X = (c.cx + .5) * CH - x, Z = (c.cz + .5) * CH - z, vis = X * X + Z * Z < (W.quality ? 6.2e6 : 3.2e6); for (var g = 0; g < c.tr.length; g++) c.tr[g].visible = vis && c.o.visible; } }
     return queue.length + (cur ? 1 : 0);
   };
   /* kusy za kamerou nekresliť (inštancie nemajú vlastný test) */
