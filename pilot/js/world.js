@@ -183,7 +183,7 @@
   BB.prototype.build = function () { var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new T.Float32BufferAttribute(this.c, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(this.u, 2)); g.setIndex(this.i); g.computeBoundingSphere(); return g; };
 
   function runwayTex(len, w, kind, num) {
-    var c = document.createElement('canvas'); c.width = 128; c.height = 1024; var x = c.getContext('2d'), r = P.rng(4), i, py = 1024 / len;
+    var c = document.createElement('canvas'); c.width = 256; c.height = 2048; var x = c.getContext('2d'), r = P.rng(4), i, py = 1024 / len; x.scale(2, 2);
     x.fillStyle = kind === 'grass' ? '#7f8a48' : kind === 'deck' ? '#4a4e54' : '#4b4d50'; x.fillRect(0, 0, 128, 1024);
     for (i = 0; i < 2600; i++) { x.fillStyle = r() < .5 ? 'rgba(0,0,0,.07)' : 'rgba(255,255,255,.05)'; x.fillRect(r() * 128, r() * 1024, 2 + r() * 5, 2 + r() * 18); }
     for (i = 0; i < 70; i++) { x.fillStyle = 'rgba(10,10,12,.13)'; var e = r() < .5 ? 60 + r() * 90 : 874 + r() * 90; x.fillRect(38 + r() * 46, e, 3, 30 + r() * 60); }
@@ -217,11 +217,9 @@
     // veža
     var tb = new P.Builder(), tz = 96, th = s.type === 'mesto' ? 34 : 17; tb.add(P.G.cyl, 0xe8e8e4, X, th / 2, tz, 0, 0, 0, 3.2, th, 3.2); tb.add(new T.CylinderGeometry(6, 4.4, 5, 10), 0x274a63, X, th + 2.4, tz); tb.add(P.G.cyl, 0xd8483a, X, th + 5.4, tz, 0, 0, 0, 6.6, 1, 6.6); tb.add(P.G.cyl6, 0xffffff, X, th + 10, tz, 0, 0, 0, .25, 9, .25);
     // hangáre
-    for (i = 0; i < 2; i++) { var hc = [0x8fa6b4, 0xb4a88f, 0x9ab08e, 0xb8857a][r() * 4 | 0], hg = new T.CylinderGeometry(15, 15, 34, 14, 1, false, 0, Math.PI); tb.add(hg, hc, X + 6, 0, -96 - i * 44, 0, 0, Math.PI / 2 * 0, 1, 1, 1); }
+    for (i = 0; i < 2; i++) { var hc = [0x8fa6b4, 0xb4a88f, 0x9ab08e, 0xb8857a][r() * 4 | 0], hg = new T.CylinderGeometry(15, 15, 34, 14, 1, false, 0, Math.PI).rotateZ(Math.PI / 2); tb.add(hg, hc, X + 6, 0, -96 - i * 44); tb.add(P.G.box, 0x3a4048, X - 11.2, 5, -96 - i * 44, 0, 0, 0, .4, 10, 18); }
     // veterný rukáv
     tb.add(P.G.cyl6, 0xdddddd, -s.w / 2 - 22, 4, s.len / 2 - 90, 0, 0, 0, .2, 8, .2); tb.add(new T.CylinderGeometry(.5, 1.1, 5, 8), 0xff6a1a, -s.w / 2 - 19.5, 7.6, s.len / 2 - 90, 0, 0, 1.4);
-    // hangáre: polvalce naležato
-    fixHangars(tb);
     var tm = new T.Mesh(tb.build(), P.mat.prop); tm.castShadow = true; o.add(tm);
     // mesto alebo dedina na strane -x
     var big = s.type === 'mesto', cx = -640, n = big ? 7 : 3, sp = big ? 58 : 46;
@@ -238,7 +236,6 @@
     if (P.planeModel) for (i = 0; i < (big ? 3 : 1); i++) { var sp2 = P.SPECS[big ? [3, 6, 5][i] : [0, 2][r() * 2 | 0]], pm = P.planeModel(sp2, r.pick(P.PAINTS)); pm.position.set(s.w / 2 + 84, sp2.gh + .3, big ? 90 - i * 50 - 10 : 30); if (big) pm.position.z = [100, 30, -60][i]; pm.rotation.y = -Math.PI / 2; o.add(pm); }
     W.root.add(o); buildLandmark(s);
   }
-  function fixHangars() {}
   P.LM = {
     hrad: { a: 'hrad', e: '🏰' }, majak: { a: 'maják', e: '🗼' }, veterniky: { a: 'veterné mlyny', e: '🌬️' }, pyramida: { a: 'pyramídy', e: '🔺' }, sopka: { a: 'sopku', e: '🌋' }, kolo: { a: 'ruské kolo', e: '🎡' }, dino: { a: 'sochu dinosaura', e: '🦕' }, raketa: { a: 'vesmírnu raketu', e: '🚀' }, balony: { a: 'teplovzdušné balóny', e: '🎈' }, plosina: { a: 'ropnú plošinu', e: '🛢️' }, plachetnica: { a: 'veľkú plachetnicu', e: '⛵' }
   };
