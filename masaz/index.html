@@ -1957,23 +1957,18 @@ PLANY.push({
   ],
 });
 
-/* Jednorazový plán na sedenie 30. 12. 2026: cielená športová pre vzpieračov (75 min), mäkké techniky nahradené bankami.
+/* Jednorazový plán na sedenie 30. 12. 2026: cielená športová pre vzpieračov (75 min), mäkké techniky robené posuvnou bankou s olejom (pokyn 29. 12. 2026).
    Po sedení sa vymaže (tento blok a riadok 'vzpierac' v POL0). Bez mena, stránka je verejná. */
 PLANY.push({
   id: 'vzpierac', skupina: 'klient', nazov: 'Vzpierač – cielená športová',
-  poloha: 'CIELENÁ, hlboká športová masáž svalov, ktoré vzpieranie najviac zaťažuje. Najprv sa opýtaj na zranenia, operácie, lieky na riedenie krvi, poruchu zrážanlivosti, najbližší ťažký tréning alebo súťaž a či nevadia kruhy po bankách. Tlak najviac 7 z 10: ak zadrží dych alebo stiahne sval, povoľ. Banky stredný podtlak, kde ostane tmavý kruh, tam tlak uber. Netlač na chrbticu, obličky, jabĺčko, jazvy a do zákolenia. Len obyčajný olej. Teplé, opuchnuté alebo zablokované koleno alebo jednostranne opuchnuté a teplé lýtko nemasíruj a pošli ho k lekárovi.',
+  poloha: 'CIELENÁ, hlboká športová masáž svalov, ktoré vzpieranie najviac zaťažuje. Najprv sa opýtaj na zranenia, operácie, lieky na riedenie krvi, poruchu zrážanlivosti, najbližší ťažký tréning alebo súťaž a či nevadia kruhy po bankách. Tlak najviac 7 z 10: ak zadrží dych alebo stiahne sval, povoľ. Banky posúvaj s olejom na koži aj na okraji, slabý podtlak (1 až 2 stlačenia pumpičky), pomaly, najviac 5-krát po tom istom mieste. Banka má kĺzať: ak drhne alebo bolí, pusti trochu vzduchu a pridaj olej. Nikdy ju neodtrhávaj, zlož ju ventilom. Kde koža stmavne, tam už bankou nechoď a rukami tlak uber. Nie cez kosti, znamienka, poranenú kožu a kŕčové žily. Netlač na chrbticu, obličky, jabĺčko, jazvy a do zákolenia. Len obyčajný olej. Teplé, opuchnuté alebo zablokované koleno alebo jednostranne opuchnuté a teplé lýtko nemasíruj a pošli ho k lekárovi.',
   kroky: (() => {
-    const banky = (oblast, im, z, k, kde, preco) => [
-      BK(oblast, 'Nasadenie baniek', `Prečo: ${preco} ${kde}`, 45, im, z, k),
-      BK(oblast, 'Banky pôsobia', 'Prečo: podtlak nadvihne a prekrví tkanivo. Pýtaj sa, ako to cíti. Ak ťahá príliš, pusti trochu vzduchu.', 105, im, z, k),
-      BK(oblast, 'Ťah tkaniva s bankou', 'Prečo: nahrádza mäkké techniky. Každú banku jemne nadvihni a potiahni do všetkých strán. Nesmie sa kĺzať po koži.', 60, im, z, k),
-      BK(oblast, 'Zloženie baniek', 'Ventilom pusti vzduch, banku neodtrhávaj.', 30, im, z, k),
-    ];
-    const bChrbat = obe(['banka', 396, 505, 25], ['banka', 452, 432, 25], ['banka', 394, 395, 21], ['banka', 392, 305, 21]);
-    const bNohy = obe(['banka', 425, 605, 25], ['banka', 428, 705, 25], ['banka', 422, 785, 21], ['banka', 416, 960, 18]);
-    const bStehna = obe(['banka', 308, 700, 25], ['banka', 308, 780, 25], ['banka', 256, 740, 21]);
+    const posun = (oblast, h, d, t, z, ...k) => DP(BK(oblast, h, d, t), z, ...k);
     const nohaZ = s => JEDNA(s, 'DK', ...IM('Z',
       DP(S('Zadná strana nohy', 'Olej a efloráž', 'Prečo: prekrvenie pred hlbokou prácou. Členok → sedací sval, cez zákolenie len kĺzať.', 60), ['dk'], ...DZ.trenie),
+      posun('Sedací sval', 'Posúvanie banky Ø6,8', 'Prečo: uvoľní sval pred hlbokou prácou. Krížová kosť → bedro, nie cez kosť.', 30, ['glutey'], ['banka', 398, 605, 25], ['sip', 428, 605, 478, 612]),
+      posun('Zadné stehno', 'Posúvanie banky Ø5,9', 'Prečo: uvoľní sval pred hlbokou prácou. Nad zákolením → sedacia ryha, vonkajšia a vnútorná dráha.', 60, ['stehno'], ['banka', 442, 792, 21], ['sip', 442, 764, 440, 672], ['sip', 402, 800, 404, 672]),
+      posun('Lýtko', 'Posúvanie banky Ø5,1', 'Prečo: uvoľní lýtko pre hlboký drep. Nad Achillovou šľachou → pod zákolenie.', 30, ['lytko'], ['banka', 416, 1010, 18], ['sip', 416, 986, 416, 912]),
       DP(S('Sedací sval', 'Rozotieranie', 'Prečo: hlavná sila pri vstávaní z drepu. Krížová kosť → bedro, hlboko a pomaly.', 150), ['glutey'], ['kruzky', 385, 600, 455, 605, 3, 14]),
       DP(S('Zadné stehno', 'Výter', 'Prečo: pripraví sval na hlbokú prácu. Zákolenie → sedacia ryha.', 60), ['stehno'], ['sip', 440, 830, 438, 672], ['sip', 400, 830, 402, 672]),
       DP(S('Zadné stehno', 'Hnetenie', 'Prečo: pracuje pri ťahu zo zeme. Zákolenie → sedacia ryha, hlboko a pomaly.', 150), ['stehno'], ['cik', 420, 830, 420, 675, 24, 7]),
@@ -1982,6 +1977,7 @@ PLANY.push({
     ));
     const nohaS = s => JEDNA(s, 'DK', ...IM('S',
       DP(S('Stehno spredu', 'Olej a efloráž', 'Prečo: prekrvenie pred hlbokou prácou. Koleno → bedro.', 60), ['stehno'], ['sip', 296, 850, 296, 660]),
+      posun('Stehno spredu', 'Posúvanie banky Ø5,9 v 3 dráhach', 'Prečo: uvoľní štvorhlavý sval pred hlbokou prácou. Nad kolenom → bedro: stred, vnútorná a vonkajšia strana.', 120, ['stehno'], ['banka', 296, 815, 21], ['sip', 296, 787, 296, 665], ['sip', 332, 830, 336, 685], ['sip', 260, 830, 252, 680]),
       DP(S('Stehno spredu', 'Výter v 3 dráhach', 'Prečo: pripraví všetky hlavy štvorhlavého svalu. Koleno → bedro: stred, vnútorná a vonkajšia strana.', 90), ['stehno'], ['sip', 296, 850, 296, 665], ['sip', 330, 850, 336, 680], ['sip', 264, 850, 252, 675]),
       DP(S('Stehno spredu', 'Rozotieranie v 3 dráhach', 'Prečo: v drepe najviac zaťažený sval, ťahá za jabĺčko. Koleno → bedro, hlboko a pomaly. Na jabĺčko nie.', 120), ['stehno'], ['kruzky', 296, 840, 296, 685, 4, 10], ['kruzky', 330, 840, 334, 700, 4, 9], ['kruzky', 264, 840, 254, 700, 4, 9]),
       DP(S('Stehno spredu', 'Hnetenie', 'Prečo: uvoľní celý štvorhlavý sval naraz. Koleno → bedro.', 60), ['stehno'], ['cik', 296, 845, 296, 675, 30, 8]),
@@ -1991,16 +1987,16 @@ PLANY.push({
       DP(S('Dlaň pri palci', 'Rozotieranie', 'Prečo: pri úchope je palec pod prstami a preťažuje sa. Prsty → zápästie.', 60), ['ruka'], ['kruzky', 50, 700, 62, 655, 3, 9]),
     ));
     const strana = (s, k) => JEDNA(s, 'strana', ...IM('Z', k))[0];
+    const bVzpriam = posun('Vzpriamovače', 'Posúvanie banky Ø5,9', 'Prečo: uvoľní chrbát pred hlbokou prácou. Kríže → medzi lopatky, 2 prsty od chrbtice.', 60, ['vzpriam'], ['banka', 396, 520, 21], ['sip', 396, 492, 394, 265]);
+    const bSiroky = posun('Široký sval chrbta', 'Posúvanie banky Ø6,8', 'Prečo: uvoľní bok chrbta pre vzpaženie. Bok trupu → podpazušie, nie cez okraj lopatky.', 60, ['siroky'], ['banka', 448, 500, 25], ['sip', 453, 468, 470, 380]);
     const vzpriam = DP(S('Vzpriamovače', 'Rozotieranie ruka na ruke', 'Prečo: držia rovný chrbát pri každom ťahu. Kríže → krk, hlboko a pomaly, vedľa chrbtice.', 120), ['vzpriam'], ['kruzky', 378, 535, 378, 245, 5, 10]);
     const siroky = DP(S('Široký sval chrbta', 'Hnetenie', 'Prečo: stuhnutý bráni vzpaženiu. Bok trupu → podpazušie, do jamy netlač.', 90), ['siroky'], ['cik', 456, 530, 476, 375, 15, 7]);
     return [
-      O('Na bruchu – banky na chrbát, nasucho'),
-      ...banky('Chrbát', 'Z', ['chrbat'], bChrbat, '2× Ø6,8 kríže, 2× Ø6,8 široký sval chrbta, 2× Ø5,9 stred chrbta, 2× Ø5,9 medzi lopatkami. Od chrbtice 2 prsty.', 'uvoľní chrbát pred hlbokou prácou.'),
-      O('Na bruchu – banky na obe nohy, nasucho'),
-      ...banky('Nohy zozadu', 'Z', ['glutey', 'stehno', 'lytko'], bNohy, 'Na každú nohu: Ø6,8 sedací sval, Ø6,8 a Ø5,9 zadné stehno, Ø5,1 lýtko. Zákolenie vynechaj.', 'uvoľní nohy pred hlbokou prácou.'),
-      O('Na bruchu – chrbát, olej'),
+      O('Na bruchu – chrbát, olej a posuvná banka'),
       ...IM('Z',
-        D(S('Celý chrbát', 'Olej a efloráž', 'Prečo: prekrvenie pred hlbokou prácou. Kríže → plecia, späť po bokoch.', 60), ['chrbat'], ...KZ.eflorazChrbat),
+        D(S('Celý chrbát', 'Olej a efloráž', 'Prečo: prekrvenie pred hlbokou prácou. Kríže → plecia, späť po bokoch.', 60), ['chrbat'], ...KZ.eflorazChrbat)),
+      strana('P', bVzpriam), strana('Ľ', bVzpriam), strana('P', bSiroky), strana('Ľ', bSiroky),
+      ...IM('Z',
         D(S('Vzpriamovače', 'Výter', 'Prečo: pripraví svaly, ktoré držia chrbát pri ťahu. Kríže → plecia, vedľa chrbtice.', 60), ['vzpriam'], ...KZ.vyterVzpriam)),
       strana('P', vzpriam), strana('Ľ', vzpriam),
       ...IM('Z',
@@ -2008,13 +2004,11 @@ PLANY.push({
         D(S('Lopatky', 'Rozotieranie plochy lopatky', 'Prečo: stabilizuje plece nad hlavou. Zdola nahor, nie cez okraj lopatky.', 120), ['lopatky'], ...obe(['kruzky', 428, 380, 438, 310, 3, 11])),
         D(S('Horný trapéz', 'Hnetenie', 'Prečo: pri ťahu dvíha plecia. Krk → plece.', 120), ['hornytrapez'], ...KZ.trapezVlna)),
       strana('P', siroky), strana('Ľ', siroky),
-      O('Na bruchu – pravá noha, olej'), ...nohaZ('P'),
-      O('Na bruchu – ľavá noha, olej'), ...nohaZ('Ľ'),
+      O('Na bruchu – pravá noha, olej a posuvná banka'), ...nohaZ('P'),
+      O('Na bruchu – ľavá noha, olej a posuvná banka'), ...nohaZ('Ľ'),
       P('Otočenie na chrbát', 'Podložka pod kolená.', 60),
-      O('Na chrbte – banky na obe stehná, nasucho'),
-      ...banky('Stehná spredu', 'S', ['stehno'], bStehna, 'Na každé stehno: 2× Ø6,8 stred, Ø5,9 vonkajšia strana. Koleno vynechaj.', 'uvoľní stehná pred hlbokou prácou.'),
-      O('Na chrbte – pravé stehno, olej'), ...nohaS('P'),
-      O('Na chrbte – ľavé stehno, olej'), ...nohaS('Ľ'),
+      O('Na chrbte – pravé stehno, olej a posuvná banka'), ...nohaS('P'),
+      O('Na chrbte – ľavé stehno, olej a posuvná banka'), ...nohaS('Ľ'),
       O('Na chrbte – hrudník a ruky, olej'),
       ...IM('S', D(S('Prsný sval', 'Rozotieranie', 'Prečo: stuhnutý ťahá plecia dopredu. Hrudná kosť → plece.', 120), ['prsny'], ...obe(['kruzky', 330, 300, 246, 268, 4, 12]))),
       ...ruka('P'), ...ruka('Ľ'),
