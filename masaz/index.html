@@ -215,10 +215,10 @@ body:not(.velky) .prep-velky,body:not(.hraj) .prep-velky{display:none}
       <span class="pol">Čistý čas masáže bez konkrétneho plánu. Veľké číslice, aby čas videl aj klient.</span>
       <span class="meta num" id="cKarta">Spustiť</span></button>
   </div></section>
+  <section class="sekcia"><h2>Klienti</h2><div class="zoznam" id="zKlienti"></div></section>
   <section class="sekcia"><h2>Stále zostavy – naučiť naspamäť</h2><div class="zoznam" id="zStale"></div></section>
   <section class="sekcia"><h2>Partie</h2><div class="zoznam" id="zPartie"></div></section>
   <section class="sekcia"><h2>Zostavy</h2><div class="zoznam" id="zZostavy"></div></section>
-  <section class="sekcia"><h2>Klienti</h2><div class="zoznam" id="zKlienti"></div></section>
   <section class="sekcia">
     <h2>Ovládanie</h2>
     <dl class="napoveda">
@@ -2208,7 +2208,8 @@ function domov() {
   $('zStale').innerHTML = PLANY.filter(p => p.skupina === 'stala').map(karta).join('');
   $('zPartie').innerHTML = PLANY.filter(p => p.skupina === 'partia').map(karta).join('');
   $('zZostavy').innerHTML = PLANY.filter(p => p.skupina === 'zostava').map(karta).join('');
-  const kl = PLANY.filter(p => p.skupina === 'klient');
+  // Klienti sú hneď pod časomierou, najnovší plán prvý (Andrej, 29. 12. 2026)
+  const kl = PLANY.filter(p => p.skupina === 'klient').reverse();
   $('zKlienti').innerHTML = kl.length ? kl.map(karta).join('') :
     '<div class="prazdne">Zatiaľ žiadne. Plán pre konkrétneho klienta (vlastné poradie, časy a poznámky) pridám sem na požiadanie.</div>';
   const cu = cNacitaj();
