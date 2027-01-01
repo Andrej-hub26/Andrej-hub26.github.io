@@ -1957,9 +1957,10 @@ PLANY.push({
   ],
 });
 
-/* Jednorazový plán na sedenie 4. 1. 2027: cielená pri akútne stuhnutom krku a lopatke (50 min). Dva varianty, lebo boľavá strana sa upresní;
+/* Jednorazový plán na sedenie 4. 1. 2027: cielená pri akútne stuhnutom krku a lopatke (50 min masáž a strečing + 10 min cviky). Dva varianty, lebo boľavá strana sa upresní;
    nehodiaci sa variant sa zmaže. Po sedení sa vymaže celý blok aj riadky 'krk-lopatka-…' v POL0. Bez mena, stránka je verejná. */
 OBL.Z.zdvihacz = {t: [['p', [368, 150, 382, 150, 394, 205, 414, 262, 400, 274, 382, 220, 370, 185]]]};
+OBL.S.pilovity = {t: [['p', [240, 322, 262, 340, 274, 372, 276, 420, 262, 424, 244, 384]]]};
 ['Ľ', 'P'].forEach(bol => {
   const zdr = bol === 'P' ? 'Ľ' : 'P';
   const naBok = hore => P(hore === 'P' ? 'Otočenie na ľavý bok' : 'Otočenie na pravý bok', 'Kolená pokrčené, vankúš pod hlavu, aby bol krk rovno.', 25);
@@ -1970,32 +1971,39 @@ OBL.Z.zdvihacz = {t: [['p', [368, 150, 382, 150, 394, 205, 414, 262, 400, 274, 3
       DP(S('Horný trapéz', 'Olej a efloráž', pr('zahreje sval skôr, než naň zatlačíš.', 'zahreje sval, ktorý teraz preberá prácu.') + ' Krk → plece, jemne.', t[0]), ['hornytrapez'], ['cesta', [378, 150, 386, 205, 430, 232, 482, 250]]),
       {...S('Horný trapéz', 'Trenie na boku', pr('dvíha plece a pri bolesti ho drží hore.', 'zastupuje boľavú stranu a tuhne.') + ' Plece podržané, trieš plece → ucho. Nie na bok ani prednú stranu krku.', t[1]),
         kr: {z: ['hornytrapez'], s: 'P', k: [['sip', 488, 246, 414, 222], ['sip', 394, 204, 377, 150]], f: {...POZY.trapezBok, s}}},
-      DP(S('Zdvíhač lopatky', 'Výter', pr('ide z krku na lopatku a asi najviac bráni otočeniu hlavy.', 'obe strany krku pracujú spolu.') + ' Horný roh lopatky → krk, pomaly.', t[2]), ['zdvihacz'], ['sip', 404, 258, 376, 160]),
-      DP(S('Zdvíhač lopatky', 'Rozotieranie', pr('povoľuje ochranné stiahnutie svalu.', 'zastupuje boľavú stranu.') + ' Nad rohom lopatky → krk. Na roh lopatky netlač, tlak najviac ' + (prvy ? '4' : '5') + ' z 10.', t[3]), ['zdvihacz'], ['kruzky', 400, 248, 376, 165, 4, 8]),
-      DP(S('Medzilopatková oblasť', 'Rozotieranie', pr('tieto svaly držia lopatku a po ležaní tuhnú.', 'lopatky sa hýbu lepšie, keď sú voľné obe.') + ' Dolný okraj lopatky → krk, vedľa chrbtice.', t[4]), ['medzilop'], ['kruzky', 382, 395, 382, 255, 4, 9]),
-      DP(S('Lopatka', 'Mobilizácia lopatky, pomalé krúženie', pr('lopatka sa bude ľahšie kĺzať po hrudníku, kde to puká.', 'rovnaký pohyb oboch lopatiek.') + ' Jednu ruku na plece, druhú na dolný roh lopatky. Malé kruhy, len bez bolesti.', t[5]), ['lopatky'], ['cesta', [400, 280, 455, 270, 470, 340, 452, 405, 410, 400, 398, 340, 402, 290]]),
-      DP(S('Vzpriamovače hore', 'Výter', pr('stuhnutý horný chrbát núti krk pracovať viac.', 'horný chrbát sa uvoľní na oboch stranách.') + ' Dolný okraj lopatiek → C7, vedľa chrbtice.', t[6]), ['hrudny'], ['sip', 378, 430, 378, 232]),
+      DP(S('Medzilopatková oblasť', 'Rozotieranie', pr('tieto svaly držia lopatku a pri nečinnosti tuhnú.', 'lopatky sa hýbu lepšie, keď sú voľné obe.') + ' Dolný okraj lopatky → krk, vedľa chrbtice.', t[2]), ['medzilop'], ['kruzky', 382, 395, 382, 255, 4, 9]),
+      DP(S('Lopatka', 'Mobilizácia lopatky, pomalé krúženie', pr('lopatka sa bude ľahšie kĺzať po hrudníku, kde to puká.', 'rovnaký pohyb oboch lopatiek.') + ' Jednu ruku na plece, druhú na dolný roh lopatky. Malé kruhy, len bez bolesti.', t[3]), ['lopatky'], ['cesta', [400, 280, 455, 270, 470, 340, 452, 405, 410, 400, 398, 340, 402, 290]]),
+      DP(S('Vzpriamovače hore', 'Výter', pr('stuhnutý horný chrbát núti krk pracovať viac.', 'horný chrbát sa uvoľní na oboch stranách.') + ' Dolný okraj lopatiek → C7, vedľa chrbtice.', t[4]), ['hrudny'], ['sip', 378, 430, 378, 232]),
+      prvy
+        ? DP(S('Zdvíhač lopatky', 'Jemný tlak bodovo', 'Prečo: dlhší pokojný tlak povoľuje stiahnutie a dráždi menej než trenie. Nad rohom lopatky → krk, 4 miesta, každé 20 – 30 s. Tlak najviac 4 z 10, bolesť má pri držaní klesať, inak uber.', t[5]), ['zdvihacz'], ['body', [[401, 246, 1], [393, 222, 2], [385, 196, 3], [377, 170, 4]]])
+        : DP(S('Zdvíhač lopatky', 'Rozotieranie', 'Prečo: zastupuje boľavú stranu. Nad rohom lopatky → krk. Na roh lopatky netlač.', t[5]), ['zdvihacz'], ['kruzky', 400, 248, 376, 165, 4, 8]),
     ].map(k => strana(s, k));
   };
   const prsny = s => JEDNA(s, 'strana', ...IM('S', DP(S('Malý prsný sval', 'Rozotieranie', 'Prečo: stiahnutý ťahá lopatku dopredu. Rebrá → predok pleca. Len hore pri pleci, mimo prsníka, najprv sa opýtaj.', 90), ['malyprsny'], ['kruzky', 276, 300, 250, 256, 3, 9])))[0];
   const a04 = s => AS('A04', s, {h: ' (jemne)', preco: 'ľahšie držanie pliec vzadu, pretože tento sval menej ťahá lopatku dopredu.'});
+  const a10 = s => AS('A10', s, {h: ' (jemne)', d: 'Stoj za chrbtom. Panvu drž, hornú ruku otváraj dozadu len po prvý ťah. Hlava ostáva ležať na vankúši, neotáča sa.', preco: 'ľahšie otáčanie trupu, pretože stuhnutý hrudník ho menej brzdí.'});
+  const cvik = (h, d, pol, im, z, ...k) => ({...S('Cvik', h, d, 200), cvik: true, pol, im, kr: {z, k}});
   const meno = bol === 'P' ? 'pravá' : 'ľavá';
   PLANY.push({
     id: bol === 'P' ? 'krk-lopatka-p' : 'krk-lopatka-l', skupina: 'klient', nazov: `Krk a lopatka – cielená (bolí ${meno} strana)`,
-    poloha: 'CIELENÁ, akútne stuhnutý krk. Bez ľahu na bruchu. Tlak najviac 4 z 10. Najprv otázky a testy: otočenie hlavy, zdvihnutie ramena. NEMASÍRUJ a pošli k lekárovi: horúčka alebo trvajúca choroba, mravčenie či slabosť ruky, závrat, úraz, teplé alebo opuchnuté miesto. Volaj 155: stuhnutá šija s horúčkou a silnou bolesťou hlavy, dýchavica, bolesť na hrudi alebo pod lopatkou pri nádychu. Krk neťahaj a nenaprávaj, zdvíhač lopatky nenaťahuj, bez baniek. Keď bolesť pri hmate stúpa, uber alebo prestaň.',
+    poloha: 'CIELENÁ, stuhnutý krk a lopatka. Pracuj hlavne v okolí boľavého miesta, priamo naň len jemný tlak bodovo. Bez ľahu na bruchu. Tlak najviac 4 z 10, keď bolesť pri hmate stúpa, uber. Krk neťahaj, zdvíhač lopatky nenaťahuj, bez baniek. Po masáži tri strečingy a tri cviky, ktoré si hneď vyskúšate.',
     kroky: [
       O('Na chrbte – mäkké techniky'),
       ...IM('Z',
         D(M('Krk a šija', 'Posun fascií pozdĺžne', 'Prečo: upokojí ochranné napätie pred prácou na boľavom mieste. C7 → záhlavie, pomaly, nasucho.', 150), ['krk'], ...obe(['sip', 372, 210, 372, 145])),
         D(M('Horný trapéz', 'Posun fascií do strán', 'Prečo: povolí plecia, ktoré bolesť drží hore. Krk → plece, pomaly, nasucho.', 150), ['hornytrapez'], ...obe(['sip', 396, 214, 480, 246]))),
-      naBok(bol), O(`Na boku – boľavá ${meno} strana, olej`), ...bok(bol, [60, 240, 120, 240, 240, 240, 180], true),
-      naBok(zdr), O('Na boku – zdravá strana, kratšie, olej'), ...bok(zdr, [40, 140, 60, 140, 150, 140, 110], false),
+      naBok(bol), O(`Na boku – boľavá ${meno} strana, olej`), ...bok(bol, [60, 240, 240, 240, 180, 180], true), O(O_AL), a10(bol),
+      naBok(zdr), O('Na boku – zdravá strana, kratšie, olej'), ...bok(zdr, [40, 150, 150, 150, 110, 150], false), O(O_AL), a10(zdr),
       P('Otočenie na chrbát', 'Podložka pod kolená.', 20),
       O('Na chrbte – hrudník, olej'), prsny('P'), prsny('Ľ'),
-      O(O_ACH), a04('P'), a04('Ľ'),
-      O('Na chrbte – záver'),
-      ...IM('Z', D(S('Záhlavie', 'Rozotieranie pod lebkou', 'Prečo: svaly pod lebkou pri stuhnutom krku držia hlavu napätú. Od ucha → ku stredu, jemne.', 200), ['zahlavie'], ...obe(['kruzky', 406, 126, 372, 137, 4, 7]))),
-      P('Posadenie na lehátku', 'Pomaly cez bok, chvíľu posedí. Spýtaj sa, či sa netočí hlava. Potom zopakuj testy.', 30),
+      O('Na chrbte – záhlavie'),
+      ...IM('Z', D(S('Záhlavie', 'Rozotieranie pod lebkou', 'Prečo: svaly pod lebkou pri stuhnutom krku držia hlavu napätú. Od ucha → ku stredu, jemne.', 230), ['zahlavie'], ...obe(['kruzky', 406, 126, 372, 137, 4, 7]))),
+      O(O_ACH), a04('P'), a04('Ľ'), AS('A03', undefined, {h: ' (jemne)', preco: 'ľahšie prikývnutie, pretože tieto svaly menej držia hlavu v záklone.'}),
+      O('Cviky – vyskúšať spolu'),
+      cvik('Zasúvanie brady v ľahu', 'Prečo: posilní hlboké svaly vpredu na krku. Kolená pokrčené, bradu zasunúť dozadu, zátylok sa kĺže po podložke, hlavu zatiaľ nedvíhať. 5 – 8×, výdrž 5 s, bez bolesti.', 'C', 'S', ['krk'], ...obe(['sip', 346, 178, 346, 212])),
+      P('Posadenie na lehátku', 'Pomaly cez bok, chvíľu posedí. Spýtaj sa, či sa netočí hlava.', 30),
+      cvik('Tlak hlavy do dlane', 'Prečo: posilní svaly krku bez pohybu. Dlaň na čelo, zátylok a potom nad ucho vpravo aj vľavo, hlava sa nepohne. Každý smer 3× 5 s, asi pätinou sily. Smer, ktorý bolí, vynechať.', 'S', 'Z', ['krk'], ['dvoj', 359, 150, 359, 205]),
+      cvik('Klik plus o stenu', 'Prečo: posilní sval, ktorý drží lopatku pri hrudníku. Blízko pri stene, ruky pod výškou pliec, lakte vystreté. Hrudník klesne k stene, potom stenu odtlačiť. 2× 8, bez bolesti.', 'T', 'S', ['pilovity'], ...obe(['sip', 268, 408, 250, 340])),
     ],
   });
 });
@@ -2020,7 +2028,7 @@ const POL0 = {
   'krk-lopatka-p': 'C', 'krk-lopatka-l': 'C',
   'stala-krk': 'S', 'stala-chrbat': 'B', 'stala-krize': 'B', 'stala-nohy': 'B', 'stala-ruky': 'S', 'stala-telo': 'B',
 };
-const POL_TEXT = {S: ['SED', ''], B: ['ĽAH', 'na bruchu'], C: ['ĽAH', 'na chrbte'], L: ['ĽAH', 'na boku']};
+const POL_TEXT = {T: ['STOJ', ''], S: ['SED', ''], B: ['ĽAH', 'na bruchu'], C: ['ĽAH', 'na chrbte'], L: ['ĽAH', 'na boku']};
 function polZPresunu(h) {
   if (/na (ľavý |pravý )?bok/i.test(h)) return 'L';
   if (/na bruch/i.test(h)) return 'B';
@@ -2037,7 +2045,7 @@ function priradPolohu(kroky, zac) {
     return {...k, pol: cur};
   });
 }
-const polStitok = pol => pol ? `<span class="pl ${pol === 'S' ? 'sed' : 'lah'}">${POL_TEXT[pol][0]}${pol === 'S' ? '' : ' ' + ({B: 'brucho', C: 'chrbát', L: 'bok'}[pol])}</span>` : '';
+const polStitok = pol => pol ? `<span class="pl ${'ST'.includes(pol) ? 'sed' : 'lah'}">${POL_TEXT[pol][0]}${'ST'.includes(pol) ? '' : ' ' + ({B: 'brucho', C: 'chrbát', L: 'bok'}[pol])}</span>` : '';
 
 function rozbal(plan, sOddielmi) {
   return priradPolohu(rozbal0(plan, sOddielmi), POL0[plan.id]);
@@ -2296,7 +2304,7 @@ function koniecKlik() {
 const jeML = k => !k.strec && !k.pod && /mobilizácia lopatky/i.test(k.h);
 function techniky(k) {
   if (k.pod) return [...new Set(k.pod.flatMap(techniky))];
-  if (k.presun || /kontrola|diagnostika/i.test(k.p)) return [];
+  if (k.presun || k.cvik || /kontrola|diagnostika/i.test(k.p)) return [];
   return [jeML(k) ? 'ML' : k.strec ? 'S' : k.bank ? 'B' : k.makke ? 'MT' : 'O'];
 }
 /* Nadpisy bez toho, čo je už na obrázku: druh techniky, strana a končatina. */
@@ -2356,7 +2364,7 @@ function vykresli() {
     (skry ? '' : `<div class="znaky">${techniky(k).map(x => `<span class="tech t-${x}">${x}</span>`).join('')}</div>`) + (vo.s ? `<div class="strana">${vo.s}</div>` : '') + (vo.f ? `<div class="poza">${pozaSVG(vo.f)}</div>` : '') : '';
   const pe = $('hPoloha');
   pe.hidden = !k.pol;
-  if (k.pol) { pe.className = 'poloha ' + (k.pol === 'S' ? 'sed' : 'lah'); pe.innerHTML = POL_TEXT[k.pol][0] + (POL_TEXT[k.pol][1] ? `<small>${POL_TEXT[k.pol][1]}</small>` : ''); }
+  if (k.pol) { pe.className = 'poloha ' + ('ST'.includes(k.pol) ? 'sed' : 'lah'); pe.innerHTML = POL_TEXT[k.pol][0] + (POL_TEXT[k.pol][1] ? `<small>${POL_TEXT[k.pol][1]}</small>` : ''); }
   $('hKrok').textContent = `${i + 1} / ${kroky.length}`;
   $('hCiel').textContent = fmt(k.t);
   const n = kroky[i + 1];
