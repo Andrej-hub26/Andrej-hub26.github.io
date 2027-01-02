@@ -1957,12 +1957,12 @@ PLANY.push({
   ],
 });
 
-/* Jednorazový plán na sedenie 4. 1. 2027: cielená pri akútne stuhnutom krku a lopatke (55 min masáž a strečing + 10 min cviky). Dva varianty, lebo boľavá strana sa upresní;
-   nehodiaci sa variant sa zmaže. Po sedení sa vymaže celý blok aj riadky 'krk-lopatka-…' v POL0. Bez mena, stránka je verejná. */
+/* Jednorazový plán na sedenie 4. 1. 2027: cielená pri akútne stuhnutom krku a lopatke (55 min masáž a strečing + 10 min cviky). Boľavá strana je pravá.
+   Po sedení sa vymaže celý blok aj riadky 'krk-lopatka-…' v POL0. Bez mena, stránka je verejná. */
 OBL.Z.zdvihacz = {t: [['p', [368, 150, 382, 150, 394, 205, 414, 262, 400, 274, 382, 220, 370, 185]]]};
 OBL.S.pilovity = {t: [['p', [240, 322, 262, 340, 274, 372, 276, 420, 262, 424, 244, 384]]]};
 OBL.S.prsnyhore = {t: [['p', [246, 236, 340, 238, 340, 274, 282, 284, 240, 262]]]};
-['Ľ', 'P'].forEach(bol => {
+['P'].forEach(bol => {
   const zdr = bol === 'P' ? 'Ľ' : 'P';
   const naBok = hore => P(hore === 'P' ? 'Otočenie na ľavý bok' : 'Otočenie na pravý bok', 'Kolená pokrčené, vankúš pod hlavu, aby bol krk rovno.', 25);
   const strana = (s, k) => JEDNA(s, 'strana', ...IM('Z', k))[0];
@@ -2027,7 +2027,7 @@ const minut = s => Math.round(s / 60) + ' min';
 const POL0 = {
   'chrbat-lah': 'B', 'chrbat-sed': 'S', 'brucho': 'C', 'hrudnik': 'C', 'dk-brucho': 'B', 'dk-chrbat': 'C',
   'hk-brucho': 'B', 'hk-chrbat': 'C', 'tvar': 'C', 'asistovane': 'C', 'masazne-techniky': 'L',
-  'krk-lopatka-p': 'C', 'krk-lopatka-l': 'C',
+  'krk-lopatka-p': 'C',
   'stala-krk': 'S', 'stala-chrbat': 'B', 'stala-krize': 'B', 'stala-nohy': 'B', 'stala-ruky': 'S', 'stala-telo': 'B',
 };
 const POL_TEXT = {T: ['STOJ', ''], S: ['SED', ''], B: ['ĽAH', 'na bruchu'], C: ['ĽAH', 'na chrbte'], L: ['ĽAH', 'na boku']};
